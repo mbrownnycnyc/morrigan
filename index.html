@@ -89,6 +89,8 @@
       mask-image: radial-gradient(circle 190px at var(--mouse-x) var(--mouse-y), rgba(0,0,0,1) 0%, rgba(0,0,0,0.5) 45%, transparent 100%); }
     .engraving-lens.tint-after:hover::after { opacity:.5; }
     main p strong { color:#f5ece1; font-weight:600; }
+    /* pin a lower optical size so Bodoni's hairlines stay solid on dark at display sizes */
+    h1, h2 { font-optical-sizing:auto; font-variation-settings:"opsz" 18, "wght" 650; }
     /* light scroll-lock: each full-height character section gently snaps into view */
     html { scroll-snap-type: y proximity; scroll-padding-top: 64px; }
     main > section.min-h-screen { scroll-snap-align: start; scroll-snap-stop: normal; }
