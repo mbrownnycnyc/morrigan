@@ -1,0 +1,8 @@
+# Bootstrapped product repos: private, cloned here by bootstrap.sh. Never commit them.
+/artrekha/
+/antex/
+/gtfo/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
