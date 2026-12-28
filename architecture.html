@@ -7,9 +7,11 @@
 <meta name="description" content="How ANTEX, GTFO and ARTREKHA are built and how they work together: components, data flows, and the core invariants that keep containment safe.">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/favicon-180.png">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/morrigan.css">
 </head>
 <body>
+<div aria-hidden="true" class="film-grain"></div>
+<div aria-hidden="true" class="vignette-overlay"></div>
 
 <nav class="nav">
   <a class="brand" href="index.html"><img class="brandmark" src="assets/logo/morrigan-white.png" alt="" width="26" height="26"> <b>Morrigan</b></a>
@@ -26,9 +28,9 @@
 <main>
 <div class="wrap">
 
-  <section style="padding-top:28px">
-    <p class="eyebrow" style="font-family:var(--mono);letter-spacing:2.5px;text-transform:uppercase;color:var(--ink-faint);font-size:12.5px">The how &middot; architecture &amp; components</p>
-    <h1 style="font-size:clamp(30px,5vw,44px);line-height:1.08;margin:6px 0 16px">How the apparatus is built</h1>
+  <section>
+    <p class="eyebrow">The how &middot; architecture &amp; components</p>
+    <h1>How the apparatus is built</h1>
     <p class="lede">
       Three systems, three dispositions &mdash; inline, out-of-band, and governed-adversary &mdash; wired
       so that detection, containment and proof stay in separate blast radii. The arrangement is driven
