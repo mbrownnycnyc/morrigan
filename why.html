@@ -49,6 +49,7 @@
 <nav class="nav">
   <a class="brand" href="index.html"><span class="dot" style="background:linear-gradient(90deg,#3b82f6,#a855f7,#f59e0b)"></span> AOF <b>Defense</b></a>
   <a class="lnk" href="index.html">Overview</a>
+  <a class="lnk" href="threat-landscape.html">Threat landscape</a>
   <a class="lnk" href="four-prongs.html">Four prongs</a>
   <a class="lnk" href="architecture.html">Architecture</a>
   <a class="lnk active" href="why.html">Why each system</a>
@@ -83,13 +84,18 @@
     <div class="grid c2">
       <div class="card artrekha">
         <h3>Tradecraft steering packs</h3>
-        <p>Five packs of operator-voice constraints &mdash; <code>noise</code>, <code>lateral</code>,
-        <code>credentials</code>, <code>cloud</code>, <code>artifacts</code> &mdash; pushed to every bound
-        ARTEX task. They turn raw capability into client-safe behaviour: scan only ports that make sense,
-        gate lateral movement on per-target approval, record found credentials <em>redacted</em> instead of
-        using them, treat cloud control planes as out-of-scope, and keep an artifact ledger. The rule for
-        what becomes steering is strict: a tip is adopted only if it makes an authorized test
-        <em>quieter, safer, or more accountable</em> &mdash; never to hide the tester.</p>
+        <p>Fifteen packs of operator-voice constraints &mdash; from <code>noise</code>,
+        <code>lateral</code>, <code>credentials</code>, <code>cloud</code> and <code>artifacts</code>
+        through <code>c2</code>, <code>persistence</code>, <code>collection</code>, <code>opsec</code>
+        and <code>agent_hygiene</code> &mdash; pushed to every bound ARTEX task. They turn raw
+        capability into client-safe behaviour: scan only ports that make sense, gate lateral movement
+        on per-target approval, record found credentials <em>redacted</em> instead of using them, treat
+        cloud control planes as out-of-scope, and keep an artifact ledger. Several packs are derived
+        directly from the offensive-framework research &mdash; the <code>c2</code>,
+        <code>persistence</code> and <code>collection</code> packs operationalise
+        <span class="chip artex">CyberStrikeAI</span>&rsquo;s unique coverage without running its code.
+        The rule for what becomes steering is strict: a tip is adopted only if it makes an authorized
+        test <em>quieter, safer, or more accountable</em> &mdash; never to hide the tester.</p>
       </div>
       <div class="card artrekha">
         <h3>Containment rails</h3>

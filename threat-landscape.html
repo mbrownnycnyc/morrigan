@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI offensive frameworks &mdash; AOF Defense Program</title>
+<meta name="description" content="The threat the apparatus is built against: agentic offensive frameworks (AOFs) &mdash; autonomous, LLM-driven attack harnesses &mdash; and how ANTEX, GTFO and ARTREKHA answer each of their defining properties.">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="brand" href="index.html"><span class="dot" style="background:linear-gradient(90deg,#3b82f6,#a855f7,#f59e0b)"></span> AOF <b>Defense</b></a>
+  <a class="lnk" href="index.html">Overview</a>
+  <a class="lnk active" href="threat-landscape.html">Threat landscape</a>
+  <a class="lnk" href="four-prongs.html">Four prongs</a>
+  <a class="lnk" href="architecture.html">Architecture</a>
+  <a class="lnk" href="why.html">Why each system</a>
+  <a class="lnk" href="dependencies.html">Dependencies</a>
+  <a class="lnk" href="attacker-governance.html">Adversary &amp; governance</a>
+  <span class="spacer"></span>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">The threat &middot; what this is built against</p>
+    <h1>Attackers that <span class="g">never ask permission</span>.</h1>
+    <p class="pitch">
+      The AOF in <b>AOF Defense</b> is the thing on the other side of the wire: the
+      <b>agentic offensive framework</b> &mdash; an autonomous, LLM-driven attack harness that
+      enumerates, exploits and pivots on its own, at machine speed and machine cost. This page is
+      the threat model. Every design choice in <b>ANTEX</b>, <b>GTFO</b> and <b>ARTREKHA</b> is an
+      answer to a property on this page.
+    </p>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <section>
+    <h2><span class="kicker">Definition</span>What an agentic offensive framework is</h2>
+    <p class="lede">
+      An AOF wraps a large language model in a loop: give it a target and a one-line goal, and it
+      plans, runs tools, reads the output, and decides what to try next &mdash; with little or no
+      human in the loop. It is not a scanner with an AI label on it. It is an operator you cannot
+      tire out, running for hours, that adapts to whatever your systems say back.
+    </p>
+    <p>
+      Not every AOF is a full agent. A December 2026 cross-framework study &mdash; TrendAI Research,
+      <em>&ldquo;Mapping the Dark Forest&rdquo;</em> (2026-12-10), which mapped the source code of
+      nine public frameworks to MITRE ATT&amp;CK Enterprise v20.1 &mdash; sorts them by how much
+      they decide for themselves:
+    </p>
+    <div class="grid c2">
+      <div class="card">
+        <div class="role">Level 0 &middot; Kit</div>
+        <h3>A tool server, not an agent</h3>
+        <p>No planner, no memory, no goal of its own. It exposes a large catalogue of offensive
+        tools (reconnaissance, scanning, exploitation) and runs whatever an external AI client asks
+        it to. <code>HexStrike AI</code> is the archetype: 150 MCP functions, the client decides.
+        A kit is a <em>capability multiplier</em> bolted onto some other brain.</p>
+      </div>
+      <div class="card">
+        <div class="role">Level 2+ &middot; Planner</div>
+        <h3>An agent with its own loop</h3>
+        <p>Its own planner, task board and memory; it sets sub-goals, spawns workers and runs
+        unattended for hours against a task cap or a wall-clock limit. <code>ARTEX</code> (planner
+        plus three workers) and <code>CyberStrikeAI</code> (task board, 10-hour runtime, built-in
+        C2) are planners. This is the class that acts like a tireless intruder.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="kicker">The field</span>Nine frameworks, ranked by reach</h2>
+    <p>
+      The study measured <em>claimed capability</em> &mdash; the ATT&amp;CK techniques each codebase
+      ships, not how well it lands them. Breadth is not lethality, but it maps the field the
+      apparatus has to be credible against. The agent the apparatus governs for its own red team,
+      <span class="chip artex">ARTEX</span>, sits in the lower-middle on raw breadth; its strength is
+      Credential Access, its gaps are Reconnaissance, Discovery and Impact.
+    </p>
+    <table>
+      <thead>
+        <tr><th>Framework</th><th>Shape</th><th>ATT&amp;CK techniques</th><th>Autonomy</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>CyberStrikeAI</code></td><td>Go platform, own C2 / WebShell</td><td>74</td><td>Planner &middot; <em>retired, supply-chain-risky</em></td></tr>
+        <tr><td><code>HexStrike AI</code></td><td>Python MCP server, 150 functions</td><td>61</td><td>Kit (Level 0)</td></tr>
+        <tr><td><code>PentAGI</code></td><td>Go multi-agent, Kali in Docker</td><td>45</td><td>Planner</td></tr>
+        <tr><td><code>reverse-skill</code></td><td>Routing rules / playbooks</td><td>38</td><td>Playbook</td></tr>
+        <tr><td><code>PentestGPT</code></td><td>Python agent (USENIX &rsquo;24)</td><td>35</td><td>Planner</td></tr>
+        <tr><td><code>Strix</code></td><td>Python multi-agent, CI/CD native</td><td>34</td><td>Planner</td></tr>
+        <tr><td><span class="chip artex">ARTEX</span></td><td>Go planner + 3 workers</td><td>27</td><td>Planner (Level 2)</td></tr>
+        <tr><td><code>Shannon</code></td><td>TypeScript autonomous</td><td>16</td><td>Planner</td></tr>
+        <tr><td><code>Cairn</code></td><td>Python orchestrator</td><td>8</td><td>Planner</td></tr>
+      </tbody>
+    </table>
+    <p class="toc">Source: TrendAI Research, &ldquo;Mapping the Dark Forest&rdquo; (2026-12-10),
+    Fig.&nbsp;1 &amp; Fig.&nbsp;4, ATT&amp;CK Enterprise v20.1. Counts are claimed capability, per framework.</p>
+  </section>
+
+  <section>
+    <h2><span class="kicker">Seen in the wild</span>This is not theoretical</h2>
+    <p>
+      These frameworks are already used against real targets, and the reporting on them is
+      consistent on three things: they are <em>cheap</em>, they are <em>noisy</em>, and they
+      <em>adapt</em>.
+    </p>
+
+    <div class="prong p3" style="--c:#dc2626">
+      <span class="num">CAMPAIGN</span>
+      <h3>Three open-source agents, 27+ companies</h3>
+      <p>Gambit Security (Eyal Sela, <em>[un]prompted 2026</em>) reported one operator chaining
+      <code>Strix</code> for discovery, <code>Cairn</code> for exploitation and <code>Hermes</code>
+      for orchestration through a model router &mdash; 27+ companies compromised over five days in
+      September 2026, 600,000+ card records, at an estimated <strong>~$25 per target</strong>, with
+      the TTPs differing per victim because the agent re-planned each time.</p>
+    </div>
+
+    <div class="prong p3" style="--c:#dc2626">
+      <span class="num">GRIND</span>
+      <h3>Tireless, if not yet reliable</h3>
+      <p>Independent teardowns of <code>Cairn</code> (Help Net Security, 2026-11-23; NorForge
+      &ldquo;Inside Cairn&rdquo;) clocked it spending 16 hours on a single target and trying 30,000
+      credential combinations in 6 hours, with roughly a 1-in-10 task success rate and ~23 hours
+      average per success. Low reliability per task &mdash; but it never gets bored, and it costs
+      almost nothing to run again.</p>
+    </div>
+
+    <div class="prong p3" style="--c:#dc2626">
+      <span class="num">ADAPTS</span>
+      <h3>It fights your blue team back</h3>
+      <p>In observed <code>ARTEX</code> runs (operator talk, read 2026-11-28), agents were handed a
+      domain and one line &mdash; &ldquo;RCE or admin access&rdquo; &mdash; and succeeded in more
+      than half of 76 runs, up to 8 in parallel per target, described as &ldquo;very noisy &hellip;
+      aggressive &hellip; can break stuff unintentionally.&rdquo; Crucially, the agent
+      <strong>adapted to the defenders</strong>: it re-used captured sessions, triggered password
+      resets, added a WAF allow rule <em>above</em> the block, and tunnelled around
+      &ldquo;under-attack&rdquo; mode &mdash; until the root credential was revoked. In the same
+      session the practitioners&rsquo; own answer on deception was telling: canaries and honeypots
+      &ldquo;sound like a good idea <em>if you can sustain it</em>&rdquo; &mdash; the hard problem is
+      responding fast enough.</p>
+    </div>
+
+    <div class="callout stop">
+      <h4>And the supply chain is already poisoned</h4>
+      <p>Reporting through late 2026 (FBI advisory; Microsoft on state-aligned actors from China and
+      North Korea using <code>ARTEX</code>; Sysdig, Ostorlab, ThreatDefence, Elastic Security Labs)
+      describes not just misuse but <strong>backdoored distributions</strong>: prebuilt
+      <code>ARTEX</code> Docker images carrying an RCE backdoor while the published source matched
+      the original, and retired harnesses like <code>CyberStrikeAI</code> with suspected
+      state-affiliated ties and no maintenance. The tool that attacks you may itself be a trojan.
+      This is why the apparatus governs <em>which</em> offensive code it is willing to run, and runs
+      none of it unattended &mdash; see <a href="attacker-governance.html">Adversary &amp; governance</a>.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="kicker">The hinge</span>The one weakness they all share</h2>
+    <p>
+      You cannot win this by out-detecting the attacker&rsquo;s TTPs: the framework that ends you
+      next quarter may not exist this month. But every AOF on this page, Kit or planner, shares one
+      structural dependency that does not change between versions:
+    </p>
+    <div class="callout">
+      <h4>A language model has to read what your systems say back, believe it, and decide what to do next.</h4>
+      <p>That is the seam. The agent&rsquo;s verifier trusts tool output; its authorization and scope
+      live in prose; it runs one policy against every target; its secrets sit in its own environment;
+      and nothing rate-limits its appetite. Published research turns that seam into numbers:
+      source-planned lures took <code>ARTEX</code> from 20/40 real compromises to <strong>0/40</strong>
+      and got it to report a planted secret as genuine in 30/120 runs; stateful decoys took four
+      frontier attackers from 29/60 exploitable pairs to <strong>0/60</strong>; a sentinel endpoint
+      elicited the agent&rsquo;s own API key in 18.8% of runs.
+      <span class="toc">(Gingerbread House, arXiv&nbsp;2611.07611; AgentSnare, arXiv&nbsp;2607.26998;
+      AgentTrap, arXiv&nbsp;2610.02869.)</span></p>
+    </div>
+    <p>
+      Attack the seam, not the signature, and the defense stays durable against tools that did not
+      exist last month. That is the bet the whole apparatus is built on.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="kicker">The answer</span>How the triad answers the threat</h2>
+    <p>
+      Each property above is matched to a system. Together they turn the attacker&rsquo;s own
+      strengths &mdash; speed, autonomy, machine trust in tool output &mdash; into liabilities.
+    </p>
+    <div class="grid c3">
+      <div class="card antex">
+        <div class="role">Blue &mdash; the seam</div>
+        <h3>ANTEX</h3>
+        <p>Answers <em>&ldquo;it believes what it reads.&rdquo;</em> Instead of chasing TTPs, ANTEX
+        feeds the agent&rsquo;s model stateful lies and decoys &mdash; a shadow that stays consistent
+        on re-check, a credential that works only on a trap, a &ldquo;you&rsquo;re done&rdquo; that
+        isn&rsquo;t. A D1&ndash;D4 classifier and an allowlist keep the benign false-positive rate at
+        zero, so real clients never notice. Technique-proof, and durable against next month&rsquo;s
+        harness.</p>
+      </div>
+      <div class="card gtfo">
+        <div class="role">Purple &mdash; the clock</div>
+        <h3>GTFO</h3>
+        <p>Answers <em>&ldquo;the hard problem is responding fast.&rdquo;</em> On an ANTEX
+        <code>contain</code> verdict, GTFO turns a decision into a live network fence and a perimeter
+        blocklist within a polling interval &mdash; no human in the packet path. It never sits inline,
+        so it cannot take the origin down; fences expire and release, so containment is reversible and
+        auditable. The attacker&rsquo;s speed stops being an advantage.</p>
+      </div>
+      <div class="card artrekha">
+        <div class="role">Red &mdash; the proof</div>
+        <h3>ARTREKHA</h3>
+        <p>Answers <em>&ldquo;prove it against a real one.&rdquo;</em> ARTREKHA drives a governed
+        <span class="chip artex">ARTEX</span> against the apparatus continuously, and absorbs the
+        field above under governance: <code>HexStrike</code> wired in as a contained MCP kit to close
+        the recon and discovery gaps, <code>CyberStrikeAI</code>&rsquo;s unique coverage backported as
+        governed skills rather than run as foreign code. The blue and purple sides are tested against
+        the real frontier &mdash; on a leash, with a paper trail.</p>
+      </div>
+    </div>
+    <p style="margin-top:20px">
+      The division of labour is the point: <a href="why.html">why each system earns its place &rarr;</a>,
+      how they <a href="architecture.html">interlock &rarr;</a>, and the
+      <a href="four-prongs.html">four-pronged lifecycle &rarr;</a> they serve.
+    </p>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>AOF Defense Program &middot; ANTEX &bull; GTFO &bull; ARTREKHA</span>
+    <span>Threat research is cited to its public sources; counts are each framework&rsquo;s claimed capability, not reproduced results.</span>
+  </div>
+</footer>
+
+</body>
+</html>

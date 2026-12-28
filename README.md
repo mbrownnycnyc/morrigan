@@ -4,16 +4,20 @@ A static site capturing the architecture and reasoning behind the AOF defense pr
 three cooperating systems: **ANTEX** (inline deception), **GTFO** (out-of-band containment) and
 **ARTREKHA** (governed adversary emulation driving the **ARTEX** agent).
 
-The site is built around the four-pronged premise: external attack surface control, vulnerability
-management, incident management, and deception &mdash; four elevations of one defensive lifecycle.
+The site is built around two ideas: the **threat** &mdash; agentic offensive frameworks (AOFs),
+autonomous LLM-driven attack harnesses &mdash; and the **four-pronged premise** that answers it:
+external attack surface control, vulnerability management, incident management, and deception &mdash;
+four elevations of one defensive lifecycle.
 
 ## Pages
 
 | File | Contents |
 |------|----------|
-| `index.html` | High-level intro, elevator pitch, the four-prong premise at a glance |
+| `index.html` | High-level intro, elevator pitch, the threat and the four-prong premise at a glance |
+| `threat-landscape.html` | The *threat* &mdash; what an AOF is, the nine mapped frameworks, real-world campaigns, the shared weakness, and how the triad answers each property |
 | `four-prongs.html` | The *what* &mdash; the full four-pronged framework and how the prongs relate |
 | `architecture.html` | The *how* &mdash; components of each system, topology, one attack end to end |
+| `why.html` | Why each system earns its place &mdash; ARTREKHA accountability, ANTEX detection, GTFO containment, with MITRE coverage matrices |
 | `dependencies.html` | External dependencies, trust boundaries and failure modes |
 | `attacker-governance.html` | The governed model layer, and the decision record rejecting an abliterated model |
 
