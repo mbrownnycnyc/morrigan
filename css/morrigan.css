@@ -70,8 +70,8 @@ section{margin:0 0 48px}
 .g{background:linear-gradient(90deg,var(--artrekha),var(--antex) 55%,var(--gtfo)); -webkit-background-clip:text; background-clip:text; color:transparent}
 
 /* type */
-h1{font-family:var(--serif); font-weight:500; font-size:clamp(34px,5.2vw,58px); line-height:1.03; letter-spacing:.01em; margin:8px 0 18px; color:var(--bone)}
-h2{font-family:var(--serif); font-weight:500; font-size:clamp(26px,3.4vw,38px); line-height:1.08; margin:52px 0 14px; color:var(--bone)}
+h1{font-family:var(--serif); font-weight:600; font-size:clamp(34px,5.2vw,58px); line-height:1.03; letter-spacing:.01em; margin:8px 0 18px; color:var(--bone)}
+h2{font-family:var(--serif); font-weight:600; font-size:clamp(26px,3.4vw,38px); line-height:1.08; margin:52px 0 14px; color:var(--bone)}
 h3{font-family:var(--serif); font-weight:500; font-size:22px; margin:28px 0 8px; color:var(--bone-dim)}
 h2 .kicker{display:block; font-family:var(--mono); font-size:12px; letter-spacing:.24em; text-transform:uppercase; color:var(--faint); font-weight:400; margin-bottom:8px}
 p{margin:0 0 16px; color:var(--body)}
