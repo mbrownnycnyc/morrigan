@@ -3,14 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AOF Defense Program &mdash; ANTEX / GTFO / ARTREKHA</title>
+<title>Morrigan &mdash; ANTEX / GTFO / ARTREKHA</title>
 <meta name="description" content="An always-on defensive apparatus built from three cooperating systems: ANTEX (deception), GTFO (containment) and ARTREKHA (governed adversary emulation). A four-pronged approach to the defensive lifecycle.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/favicon-180.png">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
 
 <nav class="nav">
-  <a class="brand" href="index.html"><span class="dot" style="background:linear-gradient(90deg,#3b82f6,#a855f7,#f59e0b)"></span> AOF <b>Defense</b></a>
+  <a class="brand" href="index.html"><img class="brandmark" src="assets/logo/morrigan-white.png" alt="" width="26" height="26"> <b>Morrigan</b></a>
   <a class="lnk active" href="index.html">Overview</a>
   <a class="lnk" href="threat-landscape.html">Threat landscape</a>
   <a class="lnk" href="four-prongs.html">Four prongs</a>
@@ -23,10 +25,11 @@
 
 <header class="hero">
   <div class="wrap">
+    <img class="hero-mark" src="assets/logo/morrigan-white.png" alt="Morrigan" width="84" height="84">
     <p class="eyebrow">An always-on defensive apparatus</p>
     <h1>Three systems, <span class="g">one defensive lifecycle</span>.</h1>
     <p class="pitch">
-      The <b>AOF defense program</b> turns a familiar truth &mdash; that defense is a
+      <b>Morrigan</b> &mdash; ARTREKHA, ANTEX and GTFO working as one &mdash; turns a familiar truth &mdash; that defense is a
       <b>lifecycle, not a wall</b> &mdash; into working software. Four prongs operate at four
       elevations: shrink the <b>attack surface</b>, govern the <b>vulnerabilities</b> that
       arrive through it, <b>respond</b> faster when something gets through, and run <b>deception</b>
@@ -41,7 +44,7 @@
   <section>
     <h2><span class="kicker">Elevator pitch</span>What this is, in a breath</h2>
     <p class="lede">
-      AOF is a small, opinionated apparatus for defending a service &mdash; here, a Matrix
+      Morrigan is a small, opinionated apparatus for defending a service &mdash; here, a Matrix
       (Synapse) homeserver &mdash; without ever touching the service itself. An
       inline layer of deception sits in front of the origin and decides, request by request,
       whether a caller is a normal client or an adversary. A separate, out-of-band orchestrator
@@ -76,21 +79,21 @@
     <div class="grid c3">
       <div class="card antex">
         <div class="role">Blue &mdash; inline</div>
-        <h3>ANTEX</h3>
+        <img class="cardmark" src="assets/logo/antex-white.png" alt="" width="44" height="44"><h3>ANTEX</h3>
         <p>Layer-7 deception and edge inspection that fronts the protected service. It owns
         client <em>state</em>: normal, suspect, confirmed. Real clients get real answers; an
         adversary gets breadcrumbs, traps and shadow responses.</p>
       </div>
       <div class="card gtfo">
         <div class="role">Purple &mdash; out of band</div>
-        <h3>GTFO</h3>
+        <img class="cardmark" src="assets/logo/gtfo-white.png" alt="" width="44" height="44"><h3>GTFO</h3>
         <p>Governed Threat Fence Orchestrator. Never inline. It listens for ANTEX signals and,
         on a <em>contain</em> verdict, opens a network fence and publishes a blocklist the
         perimeter reads. It also turns telemetry into reusable attacker profiles.</p>
       </div>
       <div class="card artrekha">
         <div class="role">Red &mdash; governed</div>
-        <h3>ARTREKHA</h3>
+        <img class="cardmark" src="assets/logo/artrekha-white.png" alt="" width="44" height="44"><h3>ARTREKHA</h3>
         <p>The governed fleet and evaluation harness that drives <span class="chip artex">ARTEX</span>,
         the attack agent, under signed scope. It is how the defense is exercised continuously and
         kept honest &mdash; a real adversary on a leash.</p>
@@ -166,7 +169,7 @@
 
 <footer>
   <div class="wrap">
-    <span>AOF Defense Program &middot; ANTEX &bull; GTFO &bull; ARTREKHA</span>
+    <span>Morrigan &middot; ANTEX &bull; GTFO &bull; ARTREKHA</span>
     <span>Concepts and architecture. Concrete addressing lives in the internal runbook, not here.</span>
   </div>
 </footer>

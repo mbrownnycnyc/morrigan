@@ -1,10 +1,10 @@
-# AOFD QUICKSTART — deploy ANTEX + GTFO + ARTREKHA with an agent
+# Morrigan QUICKSTART — deploy ANTEX + GTFO + ARTREKHA with an agent
 
 This is a stepped sequence for an **LLM coding agent** (e.g. Claude Code) whose working directory is
-`./AOFD/` with the three repositories checked out beneath it:
+`./morrigan/` with the three repositories checked out beneath it:
 
 ```
-AOFD/
+morrigan/
   AGENTS.md            <- the operator persona the agent adopts (read it first)
   QUICKSTART.md        <- this file
   artrekha/            <- Red: governed ARTEX fleet + evaluation harness
@@ -23,8 +23,18 @@ committed to the public repos.
 ---
 
 ## 0. Get the workspace
-Check the three repos out under `AOFD/` (as submodules or plain clones), then open the agent with
-`AOFD/` as its working directory and have it read `AGENTS.md`.
+Clone this repo and run the bootstrap; it checks the three product repos out beside this file (plain
+clones — no submodules):
+
+```sh
+git clone <morrigan-repo-url> morrigan
+cd morrigan
+./bootstrap.sh                      # clones artrekha/ antex/ gtfo/ here
+# internal mirror instead of the default GitHub base:
+#   MORRIGAN_REMOTE_BASE=https://<your-gitlab-host>/<group> ./bootstrap.sh
+```
+
+Then open your agent with `morrigan/` as its working directory and have it read `AGENTS.md`.
 
 ## 1. Discover the environment (read-only)
 Run the **`analyze-service-architecture`** skill (shared by all three repos). It inventories what is

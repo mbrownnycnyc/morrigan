@@ -1,4 +1,4 @@
-/* AOF Defense Program - command-console aesthetic
+/* Morrigan - command-console aesthetic
    ANTEX blue #3b82f6 | GTFO purple #a855f7 | ARTREKHA red #dc2626 | ARTEX amber #f59e0b
    Emerald #10b981 for real origins / healthy state. Base near-black #080b11. */
 
@@ -178,3 +178,8 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 .toc a:hover { color: var(--ink); }
 
 .note-edit { font-family: var(--mono); font-size: 12.5px; color: var(--ink-faint); border: 1px dashed var(--line); border-radius: 7px; padding: 3px 8px; display: inline-block; }
+
+/* ---- Morrigan brand + logo marks ---- */
+.brandmark { width: 26px; height: 26px; object-fit: contain; display: block; }
+.hero-mark { width: 84px; height: 84px; object-fit: contain; display: block; margin: 0 0 20px; opacity: .96; }
+.cardmark  { width: 44px; height: 44px; object-fit: contain; float: right; margin: -2px 0 6px 12px; opacity: .9; }

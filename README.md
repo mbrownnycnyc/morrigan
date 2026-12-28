@@ -1,55 +1,77 @@
-# AOF Defense Program &mdash; architecture site
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo/morrigan-white.png">
+    <img alt="Morrigan" src="assets/logo/morrigan.png" width="130">
+  </picture>
+</p>
 
-A static site capturing the architecture and reasoning behind the AOF defense program and its
-three cooperating systems: **ANTEX** (inline deception), **GTFO** (out-of-band containment) and
-**ARTREKHA** (governed adversary emulation driving the **ARTEX** agent).
+<h1 align="center">Morrigan</h1>
 
-The site is built around two ideas: the **threat** &mdash; agentic offensive frameworks (AOFs),
-autonomous LLM-driven attack harnesses &mdash; and the **four-pronged premise** that answers it:
-external attack surface control, vulnerability management, incident management, and deception &mdash;
-four elevations of one defensive lifecycle.
+<p align="center"><b>ARTREKHA · ANTEX · GTFO</b> — three cooperating defensive systems, one apparatus.</p>
 
-## Pages
+---
 
-| File | Contents |
+**Morrigan** is the combination of three systems that defend a service through its whole
+lifecycle — and the glue that ties their rationale together. It is named for the Celtic
+triple war‑goddess: three aspects, one will. This repository is that glue: the public
+architecture site, the deployment **[QUICKSTART](QUICKSTART.md)**, and the operator persona
+(**[AGENTS.md](AGENTS.md)**) an LLM coding agent adopts to stand the triad up as Infrastructure‑as‑Code.
+
+The three systems live in their own repositories; Morrigan explains how they interlock and
+scripts their deployment. It deliberately contains **no internal IPs, hostnames, or
+credentials** — concrete addressing stays in the private build‑time IaC the agent generates.
+
+## The three systems
+
+| | System | Role |
+|---|--------|------|
+| <picture><source media="(prefers-color-scheme: dark)" srcset="assets/logo/antex-white.png"><img alt="ANTEX" src="assets/logo/antex.png" width="54"></picture> | **ANTEX** — Blue, inline | Layer‑7 deception that fronts the protected service and owns client state (normal / suspect / confirmed). Real clients get real answers; an adversary gets breadcrumbs, traps and shadow responses. |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="assets/logo/gtfo-white.png"><img alt="GTFO" src="assets/logo/gtfo.png" width="54"></picture> | **GTFO** — Purple, out‑of‑band | Governed Threat Fence Orchestrator. Never inline. On an ANTEX *contain* verdict it opens a reversible network fence and publishes a blocklist the perimeter reads, and turns telemetry into reusable attacker profiles. |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="assets/logo/artrekha-white.png"><img alt="ARTREKHA" src="assets/logo/artrekha.png" width="54"></picture> | **ARTREKHA** — Red, governed | The governed fleet and evaluation harness that drives **ARTEX**, the attack agent, under a two‑person‑signed scope. It exercises the defense continuously against a real, learning adversary — on a leash. |
+
+## The threat it answers
+
+The adversary is not a person with a scanner. It is an **agentic offensive framework (AOF)** — an
+autonomous, LLM‑driven attack harness given a target and a one‑line goal that then enumerates,
+exploits and pivots on its own. Morrigan answers it with a **four‑pronged premise**: external
+attack‑surface control, vulnerability management, incident response, and deception — four
+elevations of one defensive lifecycle. See the site for the full argument.
+
+## Deploy it
+
+Morrigan is deployed by an LLM coding agent following **[QUICKSTART.md](QUICKSTART.md)**, with the
+three repos checked out beneath it:
+
+```sh
+git clone <morrigan-repo-url> morrigan
+cd morrigan
+./bootstrap.sh            # clones artrekha/ antex/ gtfo/ beside this file
+# internal mirror instead of the GitHub default:
+#   MORRIGAN_REMOTE_BASE=https://<your-gitlab-host>/<group> ./bootstrap.sh
+```
+
+Then open your agent with `morrigan/` as its working directory and have it read `AGENTS.md`.
+Each product repo ships the skills (`.claude/skills/`) and first‑class Terraform IaC the
+QUICKSTART drives. TLS is on by default — every console self‑signs on first run.
+
+## The architecture site
+
+Plain HTML + one stylesheet (`css/site.css`) and inline SVG diagrams — no build step, serves
+as‑is from any static host (GitHub Pages included; `.nojekyll` keeps every file verbatim).
+
+| Page | Contents |
 |------|----------|
-| `index.html` | High-level intro, elevator pitch, the threat and the four-prong premise at a glance |
-| `threat-landscape.html` | The *threat* &mdash; what an AOF is, the nine mapped frameworks, real-world campaigns, the shared weakness, and how the triad answers each property |
-| `four-prongs.html` | The *what* &mdash; the full four-pronged framework and how the prongs relate |
-| `architecture.html` | The *how* &mdash; components of each system, topology, one attack end to end |
-| `why.html` | Why each system earns its place &mdash; ARTREKHA accountability, ANTEX detection, GTFO containment, with MITRE coverage matrices |
+| `index.html` | Intro, elevator pitch, the threat and the four‑prong premise at a glance |
+| `threat-landscape.html` | The *threat* — what an AOF is, the mapped frameworks, real campaigns, and how the triad answers each property |
+| `four-prongs.html` | The *what* — the four‑pronged framework and how the prongs relate |
+| `architecture.html` | The *how* — components of each system, topology, one attack end to end |
+| `why.html` | Why each system earns its place, with MITRE coverage matrices |
 | `dependencies.html` | External dependencies, trust boundaries and failure modes |
 | `attacker-governance.html` | The governed model layer, and the decision record rejecting an abliterated model |
 
-No build step and no framework &mdash; plain HTML + one stylesheet (`css/site.css`) and inline SVG
-diagrams, so it serves as-is from any static host.
+### Local preview
 
-## Publishing to GitHub Pages
-
-This is a public-facing site. **It deliberately contains no internal IPs, hostnames, or credentials**
-&mdash; concrete addressing stays in the internal runbook. Keep it that way before publishing.
-
-**Option A &mdash; project repo, Pages from root:**
-
-```
-git init
-git add .
-git commit -m "AOF defense program architecture site"
-git branch -M main
-git remote add origin git@github.com:<you>/<repo>.git
-git push -u origin main
-```
-
-Then in the repo: **Settings &rarr; Pages &rarr; Source: Deploy from a branch &rarr; `main` / `/ (root)`**.
-It will serve at `https://<you>.github.io/<repo>/`.
-
-**Option B &mdash; user site:** push to a repo named `<you>.github.io` to serve at the domain root.
-
-The `.nojekyll` file is included so GitHub Pages serves every file verbatim without running Jekyll.
-
-## Local preview
-
-```
+```sh
 python3 -m http.server -d . 8000
 # open http://localhost:8000
 ```
