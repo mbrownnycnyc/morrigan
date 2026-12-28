@@ -1,179 +1,312 @@
 <!DOCTYPE html>
-<html lang="en">
+<html class="dark scroll-smooth" lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Morrigan &mdash; ANTEX / GTFO / ARTREKHA</title>
-<meta name="description" content="An always-on defensive apparatus built from three cooperating systems: ANTEX (deception), GTFO (containment) and ARTREKHA (governed adversary emulation). A four-pronged approach to the defensive lifecycle.">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-<link rel="apple-touch-icon" href="assets/favicon-180.png">
-<link rel="stylesheet" href="css/site.css">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Morrigan — After the Battle</title>
+<meta name="description" content="Morrigan and the three it carries: ARTREKHA the guardrail, ANTEX the deceiver, GTFO the watch. One operator, one agent, one field."/>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"/>
+<link rel="apple-touch-icon" href="assets/favicon-180.png"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&amp;family=EB+Garamond:ital,wght@0,400..600;1,400..600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed": "#ede1ce", "tertiary-fixed-dim": "#c4c6cc", "on-secondary-fixed": "#211b10",
+            "inverse-primary": "#635e55", "on-secondary": "#363023", "error": "#ffb4ab",
+            "primary-fixed-dim": "#cdc5bb", "surface-container": "#201f22", "surface-bright": "#39393b",
+            "on-tertiary-fixed": "#181c20", "on-surface": "#e5e1e4", "outline-variant": "#4b463f",
+            "primary-container": "#d8d0c5", "surface-variant": "#353437", "surface-container-highest": "#353437",
+            "inverse-surface": "#e5e1e4", "inverse-on-surface": "#313032", "background": "#131315",
+            "surface-tint": "#cdc5bb", "on-secondary-fixed-variant": "#4d4638", "tertiary-fixed": "#e0e2e8",
+            "on-tertiary-container": "#565a5e", "surface-container-lowest": "#0e0e10", "outline": "#969087",
+            "on-secondary-container": "#bfb4a2", "surface": "#131315", "on-tertiary-fixed-variant": "#44474c",
+            "tertiary-container": "#cfd1d7", "secondary": "#d1c5b3", "on-surface-variant": "#cdc5bc",
+            "on-primary-container": "#5e5950", "on-primary-fixed-variant": "#4b463e", "on-primary-fixed": "#1f1b14",
+            "surface-container-low": "#1c1b1e", "secondary-fixed-dim": "#d1c5b3", "on-background": "#e5e1e4",
+            "on-tertiary": "#2d3135", "secondary-container": "#4d4638", "on-error": "#690005",
+            "primary": "#f5ece1", "surface-container-high": "#2a2a2c", "on-error-container": "#ffdad6",
+            "on-primary": "#343028", "error-container": "#93000a", "primary-fixed": "#eae1d6",
+            "surface-dim": "#131315", "tertiary": "#ebedf3",
+            "artrekha": "#dc2626", "antex": "#3b82f6", "gtfo": "#a855f7"
+          },
+          "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+          "spacing": { "space-sm": "0.5rem", "margin": "2rem", "space-xs": "0.25rem", "space-md": "1rem", "space-xl": "4rem", "space-lg": "2rem", "gutter": "1.5rem" },
+          "fontFamily": {
+            "body-sm": ["EB Garamond"], "body-lg": ["EB Garamond"], "label-sm": ["JetBrains Mono"],
+            "display-xl-mobile": ["Bodoni Moda"], "body-md": ["EB Garamond"], "headline-lg-mobile": ["Bodoni Moda"],
+            "headline-lg": ["Bodoni Moda"], "display-xl": ["Bodoni Moda"], "headline-sm": ["Bodoni Moda"],
+            "label-lg": ["JetBrains Mono"], "label-md": ["JetBrains Mono"], "headline-md": ["Bodoni Moda"]
+          },
+          "fontSize": {
+            "body-sm": ["15px", { "lineHeight": "22px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "body-lg": ["20px", { "lineHeight": "30px", "letterSpacing": "0.005em", "fontWeight": "400" }],
+            "label-sm": ["10px", { "lineHeight": "12px", "letterSpacing": "0.14em", "fontWeight": "400" }],
+            "display-xl-mobile": ["36px", { "lineHeight": "42px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "body-md": ["17px", { "lineHeight": "26px", "letterSpacing": "0.005em", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "0.02em", "fontWeight": "400" }],
+            "headline-lg": ["40px", { "lineHeight": "46px", "letterSpacing": "0.02em", "fontWeight": "400" }],
+            "display-xl": ["64px", { "lineHeight": "68px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "headline-sm": ["22px", { "lineHeight": "28px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "label-lg": ["12px", { "lineHeight": "16px", "letterSpacing": "0.18em", "fontWeight": "500" }],
+            "label-md": ["11px", { "lineHeight": "14px", "letterSpacing": "0.16em", "fontWeight": "400" }],
+            "headline-md": ["28px", { "lineHeight": "34px", "letterSpacing": "0.01em", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .film-grain {
+      background-image:
+        repeating-radial-gradient(circle at 17% 32%, rgba(245, 236, 225, 0.03) 0, rgba(14, 14, 16, 0.03) 1px, transparent 2px),
+        repeating-linear-gradient(90deg, rgba(245, 236, 225, 0.015) 0, transparent 2px, rgba(14, 14, 16, 0.02) 4px);
+      background-size: 140px 140px, 3px 3px;
+      animation: grainShift 8s steps(6) infinite;
+    }
+    @keyframes grainShift {
+      0%, 100% { transform: translate(0, 0); } 20% { transform: translate(-1%, 1%); }
+      40% { transform: translate(1%, -1%); } 60% { transform: translate(-1%, -1%); } 80% { transform: translate(1%, 1%); }
+    }
+    .vignette-overlay { background: radial-gradient(ellipse at center, transparent 42%, rgba(14, 14, 16, 0.65) 82%, rgba(14, 14, 16, 0.94) 100%); }
+    .engraving-lens { position: relative; overflow: hidden; --mouse-x: 50%; --mouse-y: 50%; }
+    .engraving-base { filter: grayscale(100%) contrast(1.18) brightness(0.88); transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+    .engraving-revealed {
+      position: absolute; inset: 0;
+      filter: sepia(42%) contrast(1.25) brightness(1.08) saturate(1.15);
+      -webkit-mask-image: radial-gradient(circle 190px at var(--mouse-x) var(--mouse-y), rgba(0,0,0,1) 0%, rgba(0,0,0,0.6) 45%, transparent 100%);
+      mask-image: radial-gradient(circle 190px at var(--mouse-x) var(--mouse-y), rgba(0,0,0,1) 0%, rgba(0,0,0,0.6) 45%, transparent 100%);
+      opacity: 0; transition: opacity 0.35s ease; pointer-events: none;
+    }
+    .engraving-lens:hover .engraving-revealed { opacity: 1; }
+    .tint-after::after { content:""; position:absolute; inset:0; background:var(--ac); mix-blend-mode:screen; opacity:0; transition:opacity .35s ease; pointer-events:none;
+      -webkit-mask-image: radial-gradient(circle 190px at var(--mouse-x) var(--mouse-y), rgba(0,0,0,1) 0%, rgba(0,0,0,0.5) 45%, transparent 100%);
+      mask-image: radial-gradient(circle 190px at var(--mouse-x) var(--mouse-y), rgba(0,0,0,1) 0%, rgba(0,0,0,0.5) 45%, transparent 100%); }
+    .engraving-lens.tint-after:hover::after { opacity:.5; }
+    .reveal-section { opacity: 0; transform: translateY(28px); transition: opacity 1.1s cubic-bezier(0.22,1,0.36,1), transform 1.1s cubic-bezier(0.22,1,0.36,1); }
+    .reveal-section.is-visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .film-grain { animation: none; }
+      .reveal-section { opacity: 1; transform: none; transition: none; }
+      .engraving-base { transition: none; }
+    }
+  </style>
 </head>
-<body>
+<body class="bg-surface-container-lowest text-on-surface font-body-lg text-body-lg antialiased selection:bg-primary-container selection:text-on-primary-fixed overflow-x-hidden">
+<canvas aria-hidden="true" class="fixed inset-0 pointer-events-none z-30 opacity-45" id="ash-canvas"></canvas>
+<div aria-hidden="true" class="fixed inset-0 pointer-events-none z-30 film-grain"></div>
+<div aria-hidden="true" class="fixed inset-0 pointer-events-none z-20 vignette-overlay"></div>
 
-<nav class="nav">
-  <a class="brand" href="index.html"><img class="brandmark" src="assets/logo/morrigan-white.png" alt="" width="26" height="26"> <b>Morrigan</b></a>
-  <a class="lnk active" href="index.html">Overview</a>
-  <a class="lnk" href="threat-landscape.html">Threat landscape</a>
-  <a class="lnk" href="four-prongs.html">Four prongs</a>
-  <a class="lnk" href="architecture.html">Architecture</a>
-  <a class="lnk" href="why.html">Why each system</a>
-  <a class="lnk" href="dependencies.html">Dependencies</a>
-  <a class="lnk" href="attacker-governance.html">Adversary &amp; governance</a>
-  <span class="spacer"></span>
+<header class="fixed top-0 left-0 right-0 z-40 bg-surface/80 backdrop-blur-sm border-b border-outline-variant">
+<nav aria-label="Primary Navigation" class="flex justify-between items-center w-full max-w-7xl mx-auto px-8 py-4">
+<a class="flex items-center gap-3 font-headline-sm text-headline-sm tracking-widest text-primary transition-opacity duration-200 hover:opacity-80" href="#enter">
+<img src="assets/logo/morrigan-white.png" alt="" class="w-6 h-6"/>MORRIGAN</a>
+<div class="hidden md:flex items-center gap-10">
+<a class="font-label-md text-label-md uppercase tracking-widest text-primary border-b border-primary pb-1 transition-colors duration-300" href="#the-threefold">The Three</a>
+<a class="font-label-md text-label-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="#four-prongs">Four Prongs</a>
+<a class="font-label-md text-label-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="architecture.html">The Architecture</a>
+</div>
 </nav>
-
-<header class="hero">
-  <div class="wrap">
-    <img class="hero-mark" src="assets/logo/morrigan-white.png" alt="Morrigan" width="84" height="84">
-    <p class="eyebrow">An always-on defensive apparatus</p>
-    <h1>Three systems, <span class="g">one defensive lifecycle</span>.</h1>
-    <p class="pitch">
-      <b>Morrigan</b> &mdash; ARTREKHA, ANTEX and GTFO working as one &mdash; turns a familiar truth &mdash; that defense is a
-      <b>lifecycle, not a wall</b> &mdash; into working software. Four prongs operate at four
-      elevations: shrink the <b>attack surface</b>, govern the <b>vulnerabilities</b> that
-      arrive through it, <b>respond</b> faster when something gets through, and run <b>deception</b>
-      that tells a real intruder apart from noise and quietly boxes them in.
-    </p>
-    <p style="margin-top:26px"><a href="world.html" style="font-family:var(--mono,monospace);font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--antex);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:4px">Enter the field &rarr;</a></p>
-  </div>
 </header>
 
-<main>
-<div class="wrap">
-
-  <section>
-    <h2><span class="kicker">Elevator pitch</span>What this is, in a breath</h2>
-    <p class="lede">
-      Morrigan is a small, opinionated apparatus for defending a service &mdash; here, a Matrix
-      (Synapse) homeserver &mdash; without ever touching the service itself. An
-      inline layer of deception sits in front of the origin and decides, request by request,
-      whether a caller is a normal client or an adversary. A separate, out-of-band orchestrator
-      acts <em>only</em> on that verdict to contain the adversary at the network edge. And a
-      governed red-team harness continuously attacks the whole thing under signed authorization,
-      so the defense is proven against a real, learning adversary rather than a checklist.
-    </p>
-    <div class="flow" style="margin-top:22px">
-      <span class="step">Reduce what's exposed</span><span class="arr">&rarr;</span>
-      <span class="step">Govern what comes through it</span><span class="arr">&rarr;</span>
-      <span class="step">Respond fast when it's breached</span><span class="arr">&rarr;</span>
-      <span class="step">Deceive to separate real from noise</span>
-    </div>
-  </section>
-
-  <section>
-    <h2><span class="kicker">The threat</span>What it defends against</h2>
-    <p>
-      The adversary this is built for is not a person with a scanner. It is an
-      <b>agentic offensive framework</b> &mdash; an autonomous, LLM-driven attack harness that is
-      given a target and a one-line goal and then enumerates, exploits and pivots on its own, for
-      hours, at a cost of dollars per target. These frameworks are already compromising real
-      companies at scale, they are noisy and aggressive, and they <em>adapt to your blue team</em>.
-      But they all share one weakness &mdash; a model that has to read what your systems say back and
-      believe it &mdash; and that seam is what the apparatus attacks.
-    </p>
-    <p style="margin-top:14px"><a href="threat-landscape.html">Meet the threat &mdash; nine frameworks, and how the triad answers each &rarr;</a></p>
-  </section>
-
-  <section>
-    <h2><span class="kicker">The cast</span>Three cooperating systems</h2>
-    <div class="grid c3">
-      <div class="card antex">
-        <div class="role">Blue &mdash; inline</div>
-        <img class="cardmark" src="assets/logo/antex-white.png" alt="" width="44" height="44"><h3>ANTEX</h3>
-        <p>Layer-7 deception and edge inspection that fronts the protected service. It owns
-        client <em>state</em>: normal, suspect, confirmed. Real clients get real answers; an
-        adversary gets breadcrumbs, traps and shadow responses.</p>
-      </div>
-      <div class="card gtfo">
-        <div class="role">Purple &mdash; out of band</div>
-        <img class="cardmark" src="assets/logo/gtfo-white.png" alt="" width="44" height="44"><h3>GTFO</h3>
-        <p>Governed Threat Fence Orchestrator. Never inline. It listens for ANTEX signals and,
-        on a <em>contain</em> verdict, opens a network fence and publishes a blocklist the
-        perimeter reads. It also turns telemetry into reusable attacker profiles.</p>
-      </div>
-      <div class="card artrekha">
-        <div class="role">Red &mdash; governed</div>
-        <img class="cardmark" src="assets/logo/artrekha-white.png" alt="" width="44" height="44"><h3>ARTREKHA</h3>
-        <p>The governed fleet and evaluation harness that drives <span class="chip artex">ARTEX</span>,
-        the attack agent, under signed scope. It is how the defense is exercised continuously and
-        kept honest &mdash; a real adversary on a leash.</p>
-      </div>
-    </div>
-    <p style="margin-top:18px"><a href="architecture.html">See how they interlock &rarr;</a></p>
-  </section>
-
-  <section>
-    <h2><span class="kicker">The premise</span>Four prongs, four elevations</h2>
-    <p>
-      The apparatus exists to serve a single idea: a credible defense program works the whole
-      lifecycle at once. Each prong sits at a different <em>elevation</em> &mdash; from the outside-in
-      perimeter view down to the per-request ground truth &mdash; and each hands off to the next.
-    </p>
-
-    <div class="prong p1">
-      <span class="num">PRONG 01 &middot; perimeter</span>
-      <h3>External attack surface control</h3>
-      <p class="elev">elevation: outside-in &middot; disposition: preventive</p>
-      <p>Inventory what is exposed, reduce it to the minimum, and control what remains. You cannot
-      defend what you have not enumerated, and every removed endpoint is an attack you never have to detect.</p>
-    </div>
-
-    <div class="prong p2">
-      <span class="num">PRONG 02 &middot; ingress</span>
-      <h3>Vulnerability management</h3>
-      <p class="elev">elevation: supply line &middot; disposition: preventive &rarr; corrective</p>
-      <p>Govern the third-party dependencies that arrive through the surface you just mapped, then
-      remediate or mitigate what they carry. The surface defines <em>where</em> risk enters; this prong
-      governs <em>what</em> enters.</p>
-    </div>
-
-    <div class="prong p3">
-      <span class="num">PRONG 03 &middot; response</span>
-      <h3>Incident management</h3>
-      <p class="elev">elevation: timeline &middot; disposition: corrective</p>
-      <p>When prevention fails, speed is the whole game: compress time-to-analysis, time-to-containment,
-      and time-to-eradication. The program's job here is to collapse those three clocks.</p>
-    </div>
-
-    <div class="prong p4">
-      <span class="num">PRONG 04 &middot; ground truth</span>
-      <h3>Deception</h3>
-      <p class="elev">elevation: per-request &middot; disposition: detective &rarr; corrective</p>
-      <p>Detect real bad actors with very few false positives, and isolate them. Deception is the
-      lowest, most concrete elevation &mdash; it operates on a single request &mdash; yet it is what makes
-      the three clocks above start on a true signal instead of a guess.</p>
-    </div>
-
-    <p style="margin-top:20px"><a href="four-prongs.html">Read the full framework &mdash; how the prongs relate &rarr;</a></p>
-  </section>
-
-  <section>
-    <h2><span class="kicker">How to read this site</span>The what and the how</h2>
-    <div class="grid c2">
-      <div class="card">
-        <h3>The what</h3>
-        <p>The <a href="four-prongs.html">four-pronged premise</a> &mdash; the defensive lifecycle this
-        program is built to serve, and how the prongs relate across elevations.</p>
-      </div>
-      <div class="card">
-        <h3>The how</h3>
-        <p>The <a href="architecture.html">architecture and components</a>, their
-        <a href="dependencies.html">external dependencies</a>, and the
-        <a href="attacker-governance.html">governed adversary</a> that keeps it all honest.</p>
-      </div>
-    </div>
-  </section>
-
+<main class="relative z-10">
+<!-- 1. ENTER (Hero) -->
+<section class="relative min-h-screen flex flex-col items-center justify-center px-8 pt-24 pb-16 overflow-hidden" id="enter">
+<div class="absolute inset-0 z-0 engraving-lens" id="hero-parallax">
+<img alt="A desolate field after the fighting has stopped" class="w-full h-full object-cover engraving-base scale-105" src="assets/engraving/battlefield.jpg"/>
+<img alt="" aria-hidden="true" class="w-full h-full object-cover engraving-revealed scale-105" src="assets/engraving/battlefield.jpg"/>
+<div class="absolute inset-0 bg-gradient-to-b from-surface-container-lowest/75 via-surface-container-lowest/45 to-surface-container-lowest pointer-events-none"></div>
 </div>
+<div class="relative z-10 max-w-4xl mx-auto text-center flex flex-col items-center">
+<span class="font-label-md text-label-md uppercase tracking-widest text-on-surface-variant mb-6">after the battle</span>
+<h1 class="font-display-xl-mobile text-display-xl-mobile md:font-display-xl md:text-display-xl text-primary tracking-widest mb-8">MORRIGAN</h1>
+<p class="font-body-lg text-body-lg text-secondary max-w-2xl leading-relaxed mb-12">When the fighting stops the field does not go quiet. Smoke holds the shape of men a while longer, and the ground remembers.</p>
+<svg aria-hidden="true" class="w-10 h-10 text-primary-container opacity-80" fill="currentColor" viewBox="0 0 64 64">
+<path d="M46.5 14.2c-2.8-1.4-6.2-.8-8.5 1.3l-4.2 3.8c-4.8 1.2-9.6 4.1-13.2 8.2-3.8 4.3-6.4 9.7-7.2 15.4l-5.9 5.3c-.7.6-.2 1.8.7 1.7l7.5-.7 2.5 3.6c.4.6 1.3.5 1.6-.1l2.1-4.3c3.9-.3 7.7-1.6 10.9-3.9 4.5-3.2 7.8-7.9 9.4-13.2l2.1-6.9 4.7-1.5c.8-.3.9-1.4.2-1.8l-3.4-1.8c.4-2.1-.2-4.1-1.6-5.1z"></path>
+</svg>
+</div>
+<a class="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-3 text-on-surface-variant hover:text-primary transition-colors duration-300" href="#morrigan-glue">
+<span class="font-label-sm text-label-sm uppercase tracking-widest">descend</span>
+<span class="w-px h-8 bg-outline-variant"></span>
+</a>
+</section>
+
+<!-- 2. MORRIGAN — the glue -->
+<section class="min-h-screen flex items-center py-space-xl px-8 border-t border-outline-variant/40" id="morrigan-glue">
+<div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center reveal-section">
+<div class="lg:col-span-5 lg:col-start-2">
+<div class="engraving-lens border border-outline-variant bg-surface-container-lowest aspect-[3/4]">
+<img alt="Engraved portrait: Morrigan, the glue" class="w-full h-full object-cover engraving-base" src="assets/engraving/morrigan.jpg"/>
+<img alt="" aria-hidden="true" class="w-full h-full object-cover engraving-revealed" src="assets/engraving/morrigan.jpg"/>
+</div>
+</div>
+<div class="lg:col-span-5 flex flex-col items-start">
+<span class="font-label-md text-label-md uppercase tracking-widest text-outline mb-4">the glue</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary mb-8">Morrigan</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">She is older than the battle she takes her name from. She does not fight in the line; she stands over it, and wears whichever face the hour needs. Three powers answer to her, and her work is to make them one hand — one place to stand and watch, one voice to give the order.</p>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed mt-6">To the operator she is a single face to speak to — a persona and a set of skills an agent wears to raise the other three, question you about what you are protecting, and set the whole works down as code.</p>
+</div>
+</div>
+</section>
+
+<!-- 3. ARTREKHA (mirrored) -->
+<section class="min-h-screen flex items-center py-space-xl px-8 border-t border-outline-variant/40" id="the-threefold">
+<div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center reveal-section">
+<div class="lg:col-span-5 lg:col-start-2 order-2 lg:order-1 flex flex-col items-start">
+<span class="font-label-md text-label-md uppercase tracking-widest mb-4" style="color:#dc2626">the border</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary mb-2">ARTREKHA</h2>
+<p class="font-label-md text-label-md uppercase tracking-widest text-outline mb-8">the guardrail</p>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed mb-10">ARTREKHA holds the border of your ground. It rehearses the attack on your own walls before a stranger can — the assault sent again and again, under orders two people have signed, until the gap is found and closed while it is still yours to close. It works like a general who has already walked the field: the ground is won on the map, in the quiet, long before the first shot.</p>
+<a class="font-label-lg text-label-lg uppercase tracking-widest border-b pb-1 transition-colors duration-300" href="architecture.html" style="color:#dc2626;border-color:#dc2626">enter ARTREKHA</a>
+</div>
+<div class="lg:col-span-5 order-1 lg:order-2">
+<div class="engraving-lens tint-after border border-outline-variant bg-surface-container-lowest aspect-[3/4]" style="--ac:#dc2626">
+<img alt="Engraved portrait: ARTREKHA, the guardrail" class="w-full h-full object-cover engraving-base" src="assets/engraving/artrekha.jpg"/>
+<img alt="" aria-hidden="true" class="w-full h-full object-cover engraving-revealed" src="assets/engraving/artrekha.jpg"/>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 4. ANTEX -->
+<section class="min-h-screen flex items-center py-space-xl px-8 border-t border-outline-variant/40" id="antex-section">
+<div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center reveal-section">
+<div class="lg:col-span-5 lg:col-start-2">
+<div class="engraving-lens tint-after border border-outline-variant bg-surface-container-lowest aspect-[3/4]" style="--ac:#3b82f6">
+<img alt="Engraved portrait: ANTEX, the deceiver" class="w-full h-full object-cover engraving-base" src="assets/engraving/antex.jpg"/>
+<img alt="" aria-hidden="true" class="w-full h-full object-cover engraving-revealed" src="assets/engraving/antex.jpg"/>
+</div>
+</div>
+<div class="lg:col-span-5 flex flex-col items-start">
+<span class="font-label-md text-label-md uppercase tracking-widest mb-4" style="color:#3b82f6">the lie</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary mb-2">ANTEX</h2>
+<p class="font-label-md text-label-md uppercase tracking-widest text-outline mb-8">the deceiver</p>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed mb-10">ANTEX meets the attacker at the door wearing your face. It never draws a blade; it goes for the nerve — answering with things that were never true, opening rooms that lead nowhere, letting the machine spend its hours and its compute on a reflection of your service. The harder it pushes, the deeper into the lie it goes. By the time it learns where it stands, it has shown you how it thinks.</p>
+<a class="font-label-lg text-label-lg uppercase tracking-widest border-b pb-1 transition-colors duration-300" href="architecture.html" style="color:#3b82f6;border-color:#3b82f6">enter ANTEX</a>
+</div>
+</div>
+</section>
+
+<!-- 5. GTFO (mirrored) -->
+<section class="min-h-screen flex items-center py-space-xl px-8 border-t border-outline-variant/40" id="gtfo-section">
+<div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center reveal-section">
+<div class="lg:col-span-5 lg:col-start-2 order-2 lg:order-1 flex flex-col items-start">
+<span class="font-label-md text-label-md uppercase tracking-widest mb-4" style="color:#a855f7">the crow</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary mb-2">GTFO</h2>
+<p class="font-label-md text-label-md uppercase tracking-widest text-outline mb-8">the watch and the reckoning</p>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed mb-10">GTFO rides above the fight. It never stands in the lane — it reads the whole field from overhead and comes down only once the verdict is in, to turn the intruder back and account for what it leaves. It closes the ground behind the trespasser and sends it off, then carries back what the fight left, so the next one is shorter than the last.</p>
+<a class="font-label-lg text-label-lg uppercase tracking-widest border-b pb-1 transition-colors duration-300" href="architecture.html" style="color:#a855f7;border-color:#a855f7">enter GTFO</a>
+</div>
+<div class="lg:col-span-5 order-1 lg:order-2">
+<div class="engraving-lens tint-after border border-outline-variant bg-surface-container-lowest aspect-[3/4]" style="--ac:#a855f7">
+<img alt="Engraved portrait: GTFO, the watch" class="w-full h-full object-cover engraving-base" src="assets/engraving/gtfo.jpg"/>
+<img alt="" aria-hidden="true" class="w-full h-full object-cover engraving-revealed" src="assets/engraving/gtfo.jpg"/>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 6. FOUR PRONGS -->
+<section class="py-space-xl px-8 border-t border-outline-variant/40 reveal-section" id="four-prongs">
+<div class="max-w-7xl mx-auto w-full">
+<div class="max-w-2xl mb-12">
+<span class="font-label-md text-label-md uppercase tracking-widest text-outline block mb-4">the premise</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary mb-6">Four prongs, one lifecycle</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">Defense is work done at four elevations of the same loop; each is answered by one of the three.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<div class="border-t-2 pt-6 flex flex-col gap-3" style="border-color:#dc2626">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-outline">PRONG I</span>
+<p class="font-body-md text-body-md text-on-surface-variant">Attack surface</p>
+<span class="font-label-lg text-label-lg uppercase tracking-widest" style="color:#dc2626">ARTREKHA</span></div>
+<div class="border-t-2 pt-6 flex flex-col gap-3" style="border-color:#dc2626">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-outline">PRONG II</span>
+<p class="font-body-md text-body-md text-on-surface-variant">What gets through</p>
+<span class="font-label-lg text-label-lg uppercase tracking-widest" style="color:#dc2626">ARTREKHA</span></div>
+<div class="border-t-2 pt-6 flex flex-col gap-3" style="border-color:#a855f7">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-outline">PRONG III</span>
+<p class="font-body-md text-body-md text-on-surface-variant">Response</p>
+<span class="font-label-lg text-label-lg uppercase tracking-widest" style="color:#a855f7">GTFO</span></div>
+<div class="border-t-2 pt-6 flex flex-col gap-3" style="border-color:#3b82f6">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-outline">PRONG IV</span>
+<p class="font-body-md text-body-md text-on-surface-variant">Deception</p>
+<span class="font-label-lg text-label-lg uppercase tracking-widest" style="color:#3b82f6">ANTEX</span></div>
+</div>
+</div>
+</section>
+
+<!-- 7. ARCHIVAL FRIEZE BAND -->
+<section class="py-space-xl border-t border-outline-variant/40 reveal-section" id="archive-frieze">
+<div class="w-full engraving-lens border-y border-outline-variant bg-surface-container-lowest aspect-[16/7] max-h-[520px]">
+<img alt="Panoramic engraved frieze of figures and creatures emerging from smoke" class="w-full h-full object-cover engraving-base" src="assets/engraving/frieze.jpg"/>
+<img alt="" aria-hidden="true" class="w-full h-full object-cover engraving-revealed" src="assets/engraving/frieze.jpg"/>
+</div>
+<div class="max-w-4xl mx-auto px-8 pt-14 pb-8 text-center flex flex-col items-center gap-6">
+<p class="font-body-md text-body-md text-on-surface-variant italic">Engraved in your browser, after a postcard of a general on a far island. Pass your hand over the field to see it as it was.</p>
+<p class="font-label-md text-label-md uppercase tracking-widest text-outline">Morrigan · ARTREKHA · ANTEX · GTFO</p>
+</div>
+</section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>Morrigan &middot; ANTEX &bull; GTFO &bull; ARTREKHA</span>
-    <span>Concepts and architecture. Concrete addressing lives in the internal runbook, not here.</span>
-  </div>
+<footer class="bg-surface-container-lowest border-t border-outline-variant relative z-10">
+<div class="flex flex-col md:flex-row justify-between items-center w-full max-w-7xl mx-auto px-8 py-8 gap-4">
+<p class="font-body-sm text-body-sm text-on-surface-variant">MORRIGAN — the glue that carries ARTREKHA, ANTEX and GTFO.</p>
+<div class="flex items-center gap-8">
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="why.html">Why</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="architecture.html">Architecture</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="threat-landscape.html">Threat landscape</a>
+</div>
+</div>
 </footer>
 
+<script>
+    (function () {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const lenses = document.querySelectorAll('.engraving-lens');
+      lenses.forEach((lens) => {
+        lens.addEventListener('mousemove', (e) => {
+          const rect = lens.getBoundingClientRect();
+          const x = ((e.clientX - rect.left) / rect.width) * 100;
+          const y = ((e.clientY - rect.top) / rect.height) * 100;
+          lens.style.setProperty('--mouse-x', x.toFixed(2) + '%');
+          lens.style.setProperty('--mouse-y', y.toFixed(2) + '%');
+        });
+      });
+      const revealElements = document.querySelectorAll('.reveal-section');
+      if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } });
+        }, { threshold: 0.14 });
+        revealElements.forEach((el) => observer.observe(el));
+      } else { revealElements.forEach((el) => el.classList.add('is-visible')); }
+      const heroParallax = document.getElementById('hero-parallax');
+      if (!prefersReducedMotion && heroParallax) {
+        window.addEventListener('scroll', () => { heroParallax.style.transform = `translate3d(0, ${window.scrollY * 0.18}px, 0)`; }, { passive: true });
+      }
+      const canvas = document.getElementById('ash-canvas');
+      if (canvas && !prefersReducedMotion) {
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.innerWidth, height = canvas.height = window.innerHeight;
+        const particles = Array.from({ length: 36 }, () => ({ x: Math.random()*width, y: Math.random()*height, r: Math.random()*1.4+0.4, vx: (Math.random()-0.3)*0.25, vy: -(Math.random()*0.35+0.1), alpha: Math.random()*0.35+0.08 }));
+        window.addEventListener('resize', () => { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; }, { passive: true });
+        (function drawAsh() {
+          ctx.clearRect(0, 0, width, height);
+          for (const p of particles) {
+            p.x += p.vx; p.y += p.vy;
+            if (p.y < -10) { p.y = height + 10; p.x = Math.random() * width; }
+            if (p.x > width + 10) p.x = -10; if (p.x < -10) p.x = width + 10;
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(216, 208, 197, ${p.alpha})`; ctx.fill();
+          }
+          requestAnimationFrame(drawAsh);
+        })();
+      }
+    })();
+  </script>
 </body>
 </html>
