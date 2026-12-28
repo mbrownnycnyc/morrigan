@@ -170,8 +170,8 @@
       through a signed egress gateway that enforces the scope at the network layer. Its state must read
       <code>ENFORCING</code> before any exploration runs.</p></div>
       <div class="card artex"><h3>ARTEX agent</h3><p>The Go attack agent itself: it explores, finds and exploits
-      under direction, and reports findings. Its reasoning runs on a <strong>governed model</strong> &mdash; see
-      <a href="attacker-governance.html">Adversary &amp; governance</a>.</p></div>
+      under direction, and reports findings. Its reasoning runs on a <strong>governed model</strong> under a
+      two-person-signed scope.</p></div>
       <div class="card artrekha"><h3>Enforcer</h3><p>The in-cell policy point that checks each intended action
       against the signed scope before it leaves the gateway.</p></div>
     </div>
@@ -237,7 +237,7 @@
 
 <footer>
   <div class="wrap">
-    <span>Morrigan &middot; architecture</span>
+    <span class="toc"><a href="why.html">Why</a> &middot; <a href="architecture.html">Architecture</a> &middot; <a href="threat-landscape.html">Threat landscape</a></span>
     <span>Inline detection &bull; out-of-band action &bull; governed proof</span>
   </div>
 </footer>
