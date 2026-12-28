@@ -1,97 +1,88 @@
-# Morrigan — lore
+# Morrigan — the field of the three
 
-Source text for the immersive site. Voice: plain, concrete, a little cold. No marketing
-abstractions, no triads-for-rhythm, no "stands as a testament." The equation (that she is the
-sum of the three) is never written down; it is left for the reader to assemble.
+Source copy for `world.html`. The characters are the **named services**. The old Celtic
+aspects (Macha, Nemain, Badb) are private inspiration only and never appear in the copy,
+the asset names, or the art prompts. The "equation" — that Morrigan is the three together —
+is only ever implied, never stated.
 
----
-
-## 0 — The field (enter)
-
-**Eyebrow:** after the battle
-**Line:**
-When the fighting stops the field does not go quiet. Smoke holds the shape of men a while longer,
-and the ground keeps score. Something with wings is already counting.
-
-**Scroll cue:** descend
+Tone: concrete, a little cold, lighter on death than a battlefield usually is. No AI-slop
+tells (delve, tapestry, testament, realm, seamless, robust, "stands as a", the reflexive
+rule-of-three, "not just X but Y", em-dash overuse, hedging).
 
 ---
 
-## 1 — Morrigan (the one who holds the three)
+## 0 · Enter — after the battle
 
-**Kicker:** the glue
-**Title:** Morrigan
-
-She is older than the battle she takes her name from. She does not fight in the line. She stands
-over it, and she wears whichever face the hour needs.
-
-Three powers answer to her, and left alone each would run its own way and speak its own tongue.
-Her work is to make them one hand. An operator never has to learn three machines and three
-vocabularies. They meet her, she speaks for the others, and the others move.
-
-That is the whole trick of her, and it is not a small one: she is the single place you stand to
-watch the field, and the single voice that gives the order.
+> When the fighting stops the field does not fall quiet. Smoke keeps the shape of things a
+> while longer, and the ground remembers. Something with wings is already circling.
 
 ---
 
-## 2 — Macha (ARTREKHA)
+## 1 · Morrigan — the glue · the hand over the field
 
-**Kicker:** the border
-**Title:** Macha · ARTREKHA
-**Reveal colour:** ARTREKHA red
+She does not fight in the line. She stands over it, and makes three separate powers move as
+one hand — one place to watch from, one voice to give the order.
 
-Macha carried the border of the land in her own body. Cross it without leave and you sickened on
-the far side; she cursed trespass into the bones of whoever tried it.
-
-ARTREKHA is that border discipline turned inward, onto your own walls. It is a commander who
-rehearses the attack on your ground before a stranger can — the campaign mapped, the assault sent
-again and again under orders two people have signed, until the gap is found and closed while it is
-still yours to close.
-
-She studied the old generals. She knows a position is won on the map, in the quiet, long before
-the first shot. Nothing moves against the line without her warrant.
+To the operator she is a single face to speak to: a persona and a set of skills an agent
+wears to raise the other three, question you about what you are protecting, and set the whole
+works into the ground as code.
 
 ---
 
-## 3 — Nemain (ANTEX)
+## 2 · ARTREKHA — the border · the guardrail  *(red)*
 
-**Kicker:** the venom
-**Title:** Nemain · ANTEX
-**Reveal colour:** ANTEX blue
+ARTREKHA holds the border of your ground. It rehearses the attack on your own walls before a
+stranger can — the assault sent again and again, under orders two people have signed, until
+the gap is found and closed while it is still yours to close.
 
-Nemain never drew a blade. Her name means something close to venom, and she broke armies by
-breaking their nerve: a cry out of the dark, a road that was not there a moment before, a certainty
-that curdled into panic down a whole rank at once.
+It works like a general who has already walked the field: the ground is won on the map, in
+the quiet, long before the first shot.
 
-ANTEX meets the machine at the door wearing your face. It answers with things that were never true,
-opens rooms that go nowhere, and lets the attacker pour its hours and its compute into chasing a
-reflection of your service. The harder the thing pushes, the deeper into the lie it goes.
-
-By the time it works out where it is, it has shown you how it thinks — and spent itself doing it.
+*Prongs I & II — the surface, and what gets through it.*
 
 ---
 
-## 4 — Badb (GTFO)
+## 3 · ANTEX — the lie · the deceiver  *(blue)*
 
-**Kicker:** the crow
-**Title:** Badb · GTFO
-**Reveal colour:** GTFO purple
+ANTEX meets the attacker at the door wearing your face. It never draws a blade; it goes for
+the nerve — answering with things that were never true, opening rooms that lead nowhere,
+letting the machine spend its hours and its compute on a reflection of your service.
 
-Badb Catha is the battle-crow. She rides the air above the fight, reads the whole field at a glance,
-and knows the ending before the men below do. She comes down only once it is decided — to drive off
-what is still moving and to take account of the dead.
+The harder it pushes, the deeper into the lie it goes. By the time it learns where it stands,
+it has shown you how it thinks.
 
-GTFO never stands in the lane. It watches from overhead, and when Nemain's work gives the word it
-closes the ground behind the intruder and puts it out. Then it does what the crow does after:
-it goes over what the fight left on the ground, and carries the pieces back, so the next fight is
-shorter than the last.
+*Prong IV — deception, the real told from the noise.*
 
-She is patient in the way only something that always eats can afford to be.
+---
+
+## 4 · GTFO — the crow · the watch and the reckoning  *(purple)*
+
+GTFO rides above the fight. It never stands in the lane — it reads the whole field from
+overhead and comes down only once the verdict is in, to turn the intruder back and account
+for what it leaves.
+
+It closes the ground behind the trespasser and sends it off, then gathers what the fight left
+and carries it home, so the next one is shorter than the last.
+
+*Prong III — response, contain and carry the lesson back.*
+
+---
+
+## 5 · The premise — four prongs, one lifecycle
+
+Defense is work done at four elevations of the same loop. Each prong hands to the next, and
+each is answered by one of the three.
+
+| Prong | | Answered by |
+|---|---|---|
+| I | Attack surface — know what is exposed, keep it small | ARTREKHA |
+| II | What gets through — find the weaknesses before a stranger does | ARTREKHA |
+| III | Response — contain out of band, put it out, carry the lesson back | GTFO |
+| IV | Deception — tell a real caller from an adversary, request by request | ANTEX |
 
 ---
 
 ## Footer — the frieze
 
-**Caption:** Engraved in your browser, after a postcard of a general on a far island.
-Pass your hand over the field to see it as it was.
-**Credits:** Morrigan · ARTREKHA · ANTEX · GTFO
+> Engraved in your browser, after a postcard of a general on a far island.
+> Pass your hand over the field to see it as it was.
