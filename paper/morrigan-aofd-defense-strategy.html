@@ -163,8 +163,8 @@ recurs once established); both are planning estimates for a small team and shoul
   <thead><tr><th>#</th><th>Strategy</th><th>Posture</th><th>Prong</th><th>Framework</th><th>Morrigan's part</th></tr></thead>
   <tbody>
     <tr><td>1</td><td>External attack-surface knowledge &amp; reduction</td><td>Proactive</td><td>I</td><td>EASM, CAASM, CTEM</td><td>ARTREKHA proves reachability</td></tr>
-    <tr><td>2</td><td>Appsec third-party dependency ingress (libraries, container images)</td><td>Proactive</td><td>II</td><td>SBOM, SLSA, SCA</td><td>&mdash;</td></tr>
-    <tr><td>3</td><td>SaaS exposure &amp; risk management</td><td>Proactive</td><td>I</td><td>SSPM</td><td>&mdash;</td></tr>
+    <tr><td>2</td><td>SaaS exposure &amp; risk management</td><td>Proactive</td><td>I</td><td>SSPM</td><td>&mdash;</td></tr>
+    <tr><td>3</td><td>Appsec third-party dependency ingress (libraries, container images)</td><td>Proactive</td><td>II</td><td>SBOM, SLSA, SCA</td><td>&mdash;</td></tr>
     <tr><td>4</td><td>Time to vulnerability mitigation &amp; remediation</td><td>Reactive</td><td>II</td><td>KEV, EPSS, SSVC</td><td>Ranks by exploitability</td></tr>
     <tr><td>5</td><td>Time to incident-response analysis</td><td>Reactive</td><td>III</td><td>NIST SP 800-61r3</td><td>ANTEX verdicts (ground truth)</td></tr>
     <tr><td>6</td><td>Time to incident-response containment</td><td>Reactive</td><td>III</td><td>NIST SP 800-61r3</td><td>GTFO reversible fence</td></tr>
@@ -191,7 +191,7 @@ and deliberate reduction as the scope-and-discover phases of CTEM.</p>
 <p class="small"><strong>Timeline.</strong> Stand-up 2&ndash;4 weeks (first full external inventory + reconciliation);
 steady-state: discovery continuous, reconciliation weekly, reduction tracked as a monthly burndown.</p>
 
-<h4>Strategy 3 &mdash; SaaS exposure &amp; risk management (proactive)</h4>
+<h4>Strategy 2 &mdash; SaaS exposure &amp; risk management (proactive)</h4>
 <ol>
   <li>Enumerate sanctioned and shadow SaaS; connect an SSPM tool via vendor APIs (read-only).</li>
   <li>Baseline each tenant against CIS/vendor benchmarks; flag misconfigurations, excessive permissions, and dormant
@@ -208,7 +208,7 @@ review monthly, benchmark drift reviewed quarterly.</p>
 <p>Most compromise arrives through trusted inputs. Prong&nbsp;II governs what enters the build and compresses the time
 between &ldquo;a vulnerability exists&rdquo; and &ldquo;it no longer matters.&rdquo;</p>
 
-<h4>Strategy 2 &mdash; Third-party dependency ingress (proactive)</h4>
+<h4>Strategy 3 &mdash; Third-party dependency ingress (proactive)</h4>
 <ol>
   <li>Generate an SBOM (SPDX or CycloneDX) <em>at build time</em>, not by scanning the finished image; build-time
   capture records transitive and multi-stage dependencies that post-hoc scans miss.</li>
@@ -336,11 +336,11 @@ first building the full apparatus.</p>
   <tbody>
     <tr><td>KEV/EPSS/SSVC vulnerability prioritization (4)</td><td>5</td><td>2</td><td>2.5</td><td class="nowb">Now</td></tr>
     <tr><td>External attack-surface discovery (1)</td><td>5</td><td>2</td><td>2.5</td><td class="nowb">Now</td></tr>
-    <tr><td>Build-time SBOM + SCA gate (2)</td><td>4</td><td>2</td><td>2.0</td><td class="nowb">Now</td></tr>
+    <tr><td>Build-time SBOM + SCA gate (3)</td><td>4</td><td>2</td><td>2.0</td><td class="nowb">Now</td></tr>
     <tr><td>IR runbooks + pre-authorized containment (5,6)</td><td>5</td><td>3</td><td>1.7</td><td class="nowb">Soon</td></tr>
-    <tr><td>SaaS posture + OAuth review (3)</td><td>4</td><td>3</td><td>1.3</td><td class="nowb">Soon</td></tr>
+    <tr><td>SaaS posture + OAuth review (2)</td><td>4</td><td>3</td><td>1.3</td><td class="nowb">Soon</td></tr>
     <tr><td>Observability baseline + hunting (8)</td><td>4</td><td>3</td><td>1.3</td><td class="nowb">Soon</td></tr>
-    <tr><td>SLSA provenance + signature admission (2)</td><td>3</td><td>3</td><td>1.0</td><td class="nowb">Later</td></tr>
+    <tr><td>SLSA provenance + signature admission (3)</td><td>3</td><td>3</td><td>1.0</td><td class="nowb">Later</td></tr>
     <tr><td>Morrigan triad: ANTEX + GTFO + ARTREKHA (IV, 6, 7)</td><td>5</td><td>5</td><td>1.0</td><td class="nowb">Later</td></tr>
   </tbody>
 </table>
