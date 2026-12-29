@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Morrigan and the Agentic-Offensive-Framework Defense Programme</title>
+<style>
+  :root{ --ink:#141414; --muted:#555; --rule:#c9c9c9; --accent:#7a1f1f; --code:#f4f3f0; }
+  *{box-sizing:border-box}
+  html{font-size:10.8pt}
+  body{
+    font-family:"Georgia","Times New Roman",serif; color:var(--ink);
+    line-height:1.5; margin:0; text-align:justify; hyphens:auto;
+  }
+  /* ---- title block ---- */
+  .masthead{text-align:center; border-bottom:2px solid var(--ink); padding-bottom:14px; margin-bottom:6px}
+  .venue{font-variant:small-caps; letter-spacing:.14em; font-size:8.6pt; color:var(--muted); margin:0 0 10px}
+  h1.title{font-size:19pt; line-height:1.2; margin:0 0 6px; font-weight:700}
+  .subtitle{font-size:11.5pt; color:#333; font-style:italic; margin:0 0 12px}
+  .byline{font-size:9.6pt; color:#333; margin:0}
+  .meta{font-size:8.6pt; color:var(--muted); margin:8px 0 0; font-variant:small-caps; letter-spacing:.06em}
+  .tlp{display:inline-block; border:1.5px solid var(--ink); background:#fff; color:#000;
+    font-family:"Courier New",monospace; font-weight:700; font-size:9pt; letter-spacing:.12em; padding:2px 8px; margin-top:10px}
+  /* ---- abstract ---- */
+  .abstract{margin:16px 2.2em 6px; font-size:9.9pt; line-height:1.45}
+  .abstract h3{font-variant:small-caps; letter-spacing:.1em; font-size:9.4pt; text-align:center; margin:0 0 6px}
+  .keywords{margin:8px 2.2em 0; font-size:9.2pt}
+  /* ---- headings ---- */
+  h2{font-size:12.4pt; margin:22px 0 7px; padding-bottom:3px; border-bottom:1px solid var(--rule)}
+  h3{font-size:10.9pt; margin:15px 0 4px}
+  h4{font-size:10pt; margin:12px 0 3px; font-variant:small-caps; letter-spacing:.05em; color:#333}
+  p{margin:0 0 8px}
+  .lead{font-size:10.9pt}
+  ol,ul{margin:4px 0 8px; padding-left:1.5em}
+  li{margin:3px 0}
+  ol.steps{counter-reset:none}
+  dl{margin:6px 0}
+  dt{font-weight:700; margin-top:7px}
+  dd{margin:0 0 4px 1.4em; font-size:10pt}
+  code,.mono{font-family:"Courier New",monospace; font-size:9.2pt}
+  .prompt{font-family:"Courier New",monospace; font-size:8.7pt; line-height:1.4; white-space:pre-wrap;
+    background:var(--code); border:1px solid var(--rule); border-left:3px solid var(--accent);
+    border-radius:2px; padding:10px 12px; margin:8px 0; text-align:left}
+  table{width:100%; border-collapse:collapse; margin:10px 0; font-size:9.1pt}
+  caption{caption-side:top; text-align:left; font-size:8.8pt; font-style:italic; color:var(--muted); margin-bottom:4px}
+  th,td{border:1px solid var(--rule); padding:5px 7px; text-align:left; vertical-align:top}
+  th{background:#efece7; font-variant:small-caps; letter-spacing:.04em; font-size:8.8pt}
+  .nowb{white-space:nowrap}
+  .tag{font-family:"Courier New",monospace; font-size:8.4pt; background:#eee; border:1px solid var(--rule); padding:0 4px; border-radius:2px}
+  .refs{font-size:9pt}
+  .refs ol{padding-left:1.8em}
+  .refs li{margin:4px 0; line-height:1.4}
+  .small{font-size:8.8pt; color:var(--muted)}
+  hr.sec{border:none; border-top:1px solid var(--rule); margin:18px 0}
+  .callout{border:1px solid var(--rule); border-left:3px solid var(--accent); background:#faf8f5; padding:8px 12px; margin:10px 0; font-size:9.7pt}
+  @page{ size:Letter; }
+  h2,h3,h4{break-after:avoid}
+  table,figure,.prompt,.callout{break-inside:avoid}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <p class="venue">The Morrigan Project &middot; Homelab Security Research &middot; Working Paper</p>
+  <h1 class="title">Morrigan and the Agentic-Offensive-Framework Defense Programme</h1>
+  <p class="subtitle">A four-pronged strategy for proactive and reactive defense against AI-driven offense</p>
+  <p class="byline">The Morrigan Project</p>
+  <p class="meta">Working Paper v1.0 &middot; December 2026 &middot; Classification below</p>
+  <span class="tlp">TLP:WHITE</span>
+</header>
+
+<section class="abstract">
+  <h3>Abstract</h3>
+  <p>The maturation of autonomous, large-language-model (LLM) driven offense &mdash; here termed the
+  <em>Agentic Offensive Framework</em> (AOF) &mdash; compresses the time between reconnaissance and exploitation to
+  machine speed and lowers the cost of a sustained campaign to near zero. This paper argues that defending against such
+  an adversary is not a single control but one lifecycle worked at four elevations: knowing and reducing the attack
+  surface, hardening what is admitted, answering what gets through, and turning the attacker's own effort against them
+  through deception and active defense. We define eight concrete strategies &mdash; four proactive, four reactive &mdash;
+  and ground each in an established public framework (EASM/CAASM/CTEM, SBOM/SLSA/SCA, CISA&nbsp;KEV/EPSS/SSVC,
+  NIST&nbsp;SP&nbsp;800-61r3, PEAK/TaHiTI with OpenTelemetry, and MITRE&nbsp;ATT&amp;CK/Engage). We then position
+  <em>Morrigan</em> &mdash; a defensive harness comprising a governed red capability (ARTREKHA), an inline deception
+  layer (ANTEX), and an out-of-band containment orchestrator (GTFO), operated through a single subagent persona &mdash;
+  as one instrument <em>inside</em> this programme rather than a replacement for it. We close with a phased project plan,
+  measurement guidance, a &ldquo;bang-for-the-buck&rdquo; Now/Soon/Later ranking, and two reusable LLM prompts: one to
+  stand up the work as Jira Epics, Tasks and Subtasks, and one to generate an executive briefing.</p>
+  <p class="keywords"><strong>Keywords:</strong> active defense; adversary engagement; attack surface management;
+  vulnerability prioritization; incident response; threat hunting; software supply chain; LLM security; MITRE Engage.</p>
+</section>
+
+<hr class="sec">
+
+<h2>1&ensp;Introduction</h2>
+<p class="lead">An <strong>Agentic Offensive Framework</strong> is an AI system that plans and executes offensive
+operations with limited human direction: it enumerates a target, reasons about weaknesses, selects and runs tooling,
+and adapts from the results. Three properties make it a distinct defensive problem rather than merely a faster version
+of an old one. It is <em>tireless</em> &mdash; it does not fatigue across a long campaign; it is <em>cheap</em> &mdash;
+marginal cost per additional probe approaches the price of inference; and it is <em>adaptive</em> &mdash; it changes
+tactics from feedback within a single engagement. A defense posture tuned to human attacker economics &mdash; periodic
+scans, quarterly patch cycles, ticket-queue response &mdash; is mismatched to an adversary that operates continuously.</p>
+<p>This paper frames the response as four prongs of one lifecycle and names eight strategies that populate them. It is
+deliberately framework-anchored: each strategy is expressed in the vocabulary of a published standard so that coverage
+can be audited, benchmarked against peers, and communicated to non-specialist stakeholders. The <em>Morrigan</em>
+apparatus is introduced not as the programme itself but as a force multiplier within it &mdash; it supplies ground
+truth (what is actually exploitable), reversible response (containment that cannot cause an outage), and deception
+(engagement that costs the attacker more than the defender). Section&nbsp;2 defines terms; Section&nbsp;3 details the
+prongs and strategies with concrete steps and timelines; Section&nbsp;4 relates the whole to MITRE's active-defense
+model; Sections&nbsp;5&ndash;7 give a project plan, measurement, and execution aids.</p>
+
+<div class="callout"><strong>Scope and handling.</strong> This is an unclassified strategy working paper intended for
+open sharing (<span class="tag">TLP:WHITE</span>; equivalent to <span class="tag">TLP:CLEAR</span> under FIRST TLP&nbsp;2.0).
+It contains no environment-specific values, credentials, or network details. Operational scopes, targets, and
+infrastructure belong only in private, access-controlled infrastructure-as-code, never in this document or in any
+public repository.</p></div>
+
+<h2>2&ensp;Definitions</h2>
+<dl>
+  <dt>Agentic Offensive Framework (AOF)</dt><dd>An autonomous or semi-autonomous LLM-driven system that conducts
+  offensive security operations &mdash; reconnaissance, exploitation, and adaptation &mdash; under minimal human control.</dd>
+  <dt>Active defense</dt><dd>The use of limited offensive and deceptive action for defensive purposes: detecting,
+  engaging, and manipulating an adversary inside one's own environment to raise their cost and learn their intent.
+  Distinguished from &ldquo;hacking back,&rdquo; which acts outside one's own environment.</dd>
+  <dt>Morrigan</dt><dd>A defensive harness against the AOF, operated through a single subagent persona that wears an
+  ordered set of skills. It comprises three systems: ARTREKHA, ANTEX, and GTFO.</dd>
+  <dt>ARTREKHA</dt><dd>A continuous, governed red-team capability. It drives an attack agent (ARTEX) against the
+  defender's own apparatus under a two-person-signed scope, proving which exposures are reachable and which fixes hold.</dd>
+  <dt>ANTEX</dt><dd>An inline, layer-7 deception layer that fronts a protected service, inspects requests, decides a
+  caller's state, and serves real, shadowed, or decoy responses accordingly.</dd>
+  <dt>GTFO</dt><dd>The Governed Threat Fence Orchestrator: an out-of-band containment system that acts only on an ANTEX
+  verdict, publishing a reversible blocklist the perimeter polls. It never sits in the live request path.</dd>
+  <dt>EASM / CAASM / CTEM</dt><dd>External Attack Surface Management (the outside-in view of internet-facing assets);
+  Cyber Asset Attack Surface Management (the inside-out asset inventory); Continuous Threat Exposure Management (the
+  programme that scopes, discovers, validates, and prioritizes exposure reduction).</dd>
+  <dt>SBOM / SLSA / SCA</dt><dd>Software Bill of Materials (an inventory of components, e.g., SPDX or CycloneDX);
+  Supply-chain Levels for Software Artifacts (a provenance and integrity assurance framework with graded build levels);
+  Software Composition Analysis (scanning dependencies for known vulnerabilities and license risk).</dd>
+  <dt>CISA KEV / EPSS / SSVC</dt><dd>The CISA Known Exploited Vulnerabilities catalog (vulnerabilities with confirmed
+  active exploitation and remediation deadlines for U.S. federal civilian agencies under BOD&nbsp;22-01); the Exploit
+  Prediction Scoring System (a probability of exploitation in the wild); the Stakeholder-Specific Vulnerability
+  Categorization decision model (prioritization by exposure and impact).</dd>
+  <dt>NIST SP 800-61r3</dt><dd>Incident Response Recommendations and Considerations for Cybersecurity Risk Management
+  (April&nbsp;2025), which aligns incident response to the six NIST CSF&nbsp;2.0 Functions: Govern, Identify, Protect,
+  Detect, Respond, Recover.</dd>
+  <dt>PEAK / TaHiTI / OpenTelemetry</dt><dd>PEAK (Prepare, Execute, Act with Knowledge) a threat-hunting framework with
+  hypothesis-driven, baseline, and model-assisted hunts; TaHiTI (Targeted Hunting integrating Threat Intelligence); and
+  OpenTelemetry, an open standard for traces, metrics, and logs that makes modern systems observable and huntable.</dd>
+  <dt>MITRE ATT&amp;CK / Engage</dt><dd>ATT&amp;CK, a knowledge base of adversary tactics and techniques; Engage, MITRE's
+  framework for adversary engagement and deception (goals: Expose, Affect, Elicit), which superseded MITRE Shield and
+  maps to ATT&amp;CK.</dd>
+  <dt>SSPM</dt><dd>SaaS Security Posture Management: continuous assessment of SaaS configuration and of the third-party
+  applications connected to it.</dd>
+  <dt>TLP</dt><dd>Traffic Light Protocol, a set of sharing designations maintained by FIRST. <span class="tag">TLP:WHITE</span>
+  (now <span class="tag">TLP:CLEAR</span>) permits unrestricted disclosure.</dd>
+</dl>
+
+<h2>3&ensp;The four prongs and eight strategies</h2>
+<p>Table&nbsp;1 summarizes the eight strategies, their posture, the prong they populate, the governing framework, and
+Morrigan's contribution. The subsections give concrete steps and expected timelines. Timelines are expressed as a
+<em>stand-up</em> window (to reach a first working iteration) and a <em>steady-state</em> cadence (how often the work
+recurs once established); both are planning estimates for a small team and should be tuned to local capacity.</p>
+
+<table>
+  <caption>Table 1. Eight strategies across four prongs.</caption>
+  <thead><tr><th>#</th><th>Strategy</th><th>Posture</th><th>Prong</th><th>Framework</th><th>Morrigan's part</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>External attack-surface knowledge &amp; reduction</td><td>Proactive</td><td>I</td><td>EASM, CAASM, CTEM</td><td>ARTREKHA proves reachability</td></tr>
+    <tr><td>2</td><td>Appsec third-party dependency ingress (libraries, container images)</td><td>Proactive</td><td>II</td><td>SBOM, SLSA, SCA</td><td>&mdash;</td></tr>
+    <tr><td>3</td><td>SaaS exposure &amp; risk management</td><td>Proactive</td><td>I</td><td>SSPM</td><td>&mdash;</td></tr>
+    <tr><td>4</td><td>Time to vulnerability mitigation &amp; remediation</td><td>Reactive</td><td>II</td><td>KEV, EPSS, SSVC</td><td>Ranks by exploitability</td></tr>
+    <tr><td>5</td><td>Time to incident-response analysis</td><td>Reactive</td><td>III</td><td>NIST SP 800-61r3</td><td>ANTEX verdicts (ground truth)</td></tr>
+    <tr><td>6</td><td>Time to incident-response containment</td><td>Reactive</td><td>III</td><td>NIST SP 800-61r3</td><td>GTFO reversible fence</td></tr>
+    <tr><td>7</td><td>Time to incident-response eradication</td><td>Reactive</td><td>III</td><td>NIST SP 800-61r3</td><td>Profiles + re-verification</td></tr>
+    <tr><td>8</td><td>Threat-hunting preparedness &amp; observability</td><td>Proactive</td><td>III</td><td>PEAK, TaHiTI, OpenTelemetry</td><td>Synthesizer feeds the hunt</td></tr>
+  </tbody>
+</table>
+
+<h3>3.1&ensp;Prong I &mdash; Know the ground (attack-surface knowledge &amp; reduction)</h3>
+<p>You cannot defend what you cannot see, and the external surface drifts daily. Prong&nbsp;I runs continuous discovery
+and deliberate reduction as the scope-and-discover phases of CTEM.</p>
+
+<h4>Strategy 1 &mdash; External attack-surface knowledge &amp; reduction (proactive)</h4>
+<ol>
+  <li>Seed discovery from known domains, IP ranges, and cloud accounts; expand passively via DNS, WHOIS, and
+  certificate-transparency logs to find unknown and historical assets (EASM).</li>
+  <li>Reconcile the outside-in view against an inside-out inventory (CAASM/CMDB, EDR, cloud APIs) to label each asset
+  as known-managed, known-unmanaged, or unknown.</li>
+  <li>Reduce: decommission shadow and legacy assets; move required services behind the perimeter; remove default and
+  orphaned exposures.</li>
+  <li>Validate which remaining exposures are actually reachable and exploitable; route confirmed findings to Prong&nbsp;II
+  with an SSVC decision attached.</li>
+</ol>
+<p class="small"><strong>Timeline.</strong> Stand-up 2&ndash;4 weeks (first full external inventory + reconciliation);
+steady-state: discovery continuous, reconciliation weekly, reduction tracked as a monthly burndown.</p>
+
+<h4>Strategy 3 &mdash; SaaS exposure &amp; risk management (proactive)</h4>
+<ol>
+  <li>Enumerate sanctioned and shadow SaaS; connect an SSPM tool via vendor APIs (read-only).</li>
+  <li>Baseline each tenant against CIS/vendor benchmarks; flag misconfigurations, excessive permissions, and dormant
+  admin accounts.</li>
+  <li>Inventory OAuth grants and connected third-party apps; revoke scopes beyond least privilege; alert on every new
+  integration.</li>
+  <li>Carry two companions SSPM does not cover: identity threat detection (ITDR) for valid-but-malicious sessions, and
+  third-party/vendor risk management (TPRM) for the supply-chain exposure behind each integration.</li>
+</ol>
+<p class="small"><strong>Timeline.</strong> Stand-up 2&ndash;3 weeks; steady-state: posture continuous, OAuth-grant
+review monthly, benchmark drift reviewed quarterly.</p>
+
+<h3>3.2&ensp;Prong II &mdash; Harden what comes in (ingress &amp; vulnerability velocity)</h3>
+<p>Most compromise arrives through trusted inputs. Prong&nbsp;II governs what enters the build and compresses the time
+between &ldquo;a vulnerability exists&rdquo; and &ldquo;it no longer matters.&rdquo;</p>
+
+<h4>Strategy 2 &mdash; Third-party dependency ingress (proactive)</h4>
+<ol>
+  <li>Generate an SBOM (SPDX or CycloneDX) <em>at build time</em>, not by scanning the finished image; build-time
+  capture records transitive and multi-stage dependencies that post-hoc scans miss.</li>
+  <li>Run SCA against dependencies and base images; fail the build on policy violations (known-exploited components,
+  disallowed licenses).</li>
+  <li>Pin dependencies and images to immutable digests, never mutable tags; prefer minimal, hardened base images.</li>
+  <li>Require provenance and signatures: record build provenance to a graded SLSA build level, attach in-toto
+  attestations, and sign artifacts (e.g., Cosign); verify signatures at deploy admission.</li>
+</ol>
+<p class="small"><strong>Timeline.</strong> Stand-up 3&ndash;6 weeks (pipeline integration + policy gate); steady-state:
+every build; base-image refresh weekly; attestation policy reviewed quarterly.</p>
+
+<h4>Strategy 4 &mdash; Time to vulnerability mitigation &amp; remediation (reactive)</h4>
+<ol>
+  <li>Aggregate findings from SCA, infrastructure scanners, and EASM into one queue with asset context.</li>
+  <li>Prioritize with a layered decision, not raw CVSS: if a CVE is in CISA&nbsp;KEV, treat it as highest urgency; else
+  apply an EPSS probability threshold; resolve residual cases with an SSVC decision tree on exposure and impact.</li>
+  <li>Set tiered service-level objectives and mitigate with a compensating control (virtual patch, WAF rule, isolation)
+  when a vendor fix lags; remediate at the source as soon as one is available.</li>
+  <li>Measure mean-time-to-remediate (MTTR) per tier and feed overruns back into scoping.</li>
+</ol>
+<p class="small"><strong>Example SLOs (organization-set, illustrative).</strong> KEV-listed: by the CISA deadline;
+actively-exploited or critical &amp; reachable: &le;&nbsp;7 days; high: &le;&nbsp;30 days; medium: &le;&nbsp;90 days.
+These are planning defaults, not a mandate; KEV deadlines are the only externally fixed dates.</p>
+
+<h3>3.3&ensp;Prong III &mdash; Answer what gets through (response &amp; hunting)</h3>
+<p>Something always gets through. The programme is measured by how quickly it understands, contains, and eradicates,
+and by how ready it was to hunt. Response follows NIST&nbsp;SP&nbsp;800-61r3, which organizes incident response around
+the CSF&nbsp;2.0 Functions rather than the older four-phase lifecycle.</p>
+
+<h4>Strategy 5 &mdash; Time to analysis (reactive)</h4>
+<ol>
+  <li>Pre-stage detections, enrichment, and runbooks mapped to likely ATT&amp;CK techniques (Govern/Identify/Protect
+  preparation).</li>
+  <li>Centralize telemetry so an analyst triages from one place; baseline normal to make anomalies legible (Detect).</li>
+  <li>Enrich alerts with ANTEX verdicts: a decoy interaction is intent, not accident, which collapses triage time and
+  false positives (Respond).</li>
+</ol>
+<p class="small"><strong>Timeline.</strong> Stand-up 4&ndash;8 weeks (detections + central telemetry); steady-state:
+runbook and detection review monthly. Track mean-time-to-detect and mean-time-to-acknowledge.</p>
+
+<h4>Strategy 6 &mdash; Time to containment (reactive)</h4>
+<ol>
+  <li>Pre-authorize a set of reversible containment actions and their blast-radius limits (Govern).</li>
+  <li>Automate containment on a confirmed verdict: GTFO opens an out-of-band fence and publishes it to a feed the
+  perimeter polls &mdash; action never sits in the live request path (Respond).</li>
+  <li>Ensure every fence carries a TTL and a release path so containment cannot become an outage.</li>
+</ol>
+<p class="small"><strong>Timeline.</strong> Stand-up 2&ndash;4 weeks once ANTEX/GTFO exist; steady-state: continuous.
+Track mean-time-to-contain from confirmation.</p>
+
+<h4>Strategy 7 &mdash; Time to eradication (reactive)</h4>
+<ol>
+  <li>Use attacker profiles from GTFO's synthesizer to locate every foothold, not just the first (Respond).</li>
+  <li>Eradicate across the identified footprint; restore from known-good (Recover).</li>
+  <li>Re-run ARTREKHA against the affected path to <em>verify</em> the hole is closed before declaring eradication
+  complete (Identify/Improvement).</li>
+</ol>
+<p class="small"><strong>Timeline.</strong> Per-incident; the re-verification step is the control that prevents
+premature closure. Track reopen rate as the quality signal.</p>
+
+<h4>Strategy 8 &mdash; Threat-hunting preparedness &amp; observability (proactive)</h4>
+<ol>
+  <li>Instrument systems with OpenTelemetry so traces, metrics, and logs are available and consistent &mdash; document
+  data sources and run a gap analysis.</li>
+  <li>Establish baselines (PEAK baseline hunts) so later deviations are detectable.</li>
+  <li>Run hypothesis-driven and model-assisted hunts (PEAK), folding threat intelligence into scoping (TaHiTI);
+  convert durable findings into detections.</li>
+</ol>
+<p class="small"><strong>Timeline.</strong> Stand-up 4&ndash;8 weeks (observability baseline + first hunts); steady-state:
+baseline refresh monthly, hunts on a standing calendar, findings promoted to detections each cycle.</p>
+
+<h3>3.4&ensp;Prong IV &mdash; Turn effort against the attacker (deception &amp; active defense)</h3>
+<p>Because the adversary is an LLM-driven agent, its tirelessness is a weakness that can be priced: make it spend its
+hours on a reflection of your service. Prong&nbsp;IV is deliberate active defense &mdash; adversary engagement and
+deception &mdash; planned against MITRE Engage and scoped to the threats described by the OWASP Top&nbsp;10 for LLM
+Applications (prompt injection, LLM01) and the OWASP Top&nbsp;10 for Agentic Applications (tool misuse, agent identity).</p>
+<ol>
+  <li><strong>Expose.</strong> Stand up decoys and trap services that nothing legitimate ever addresses, so any
+  interaction is a high-fidelity alert.</li>
+  <li><strong>Elicit.</strong> Serve breadcrumbs and shadow responses that let the agent act against nothing while it
+  reveals how it reasons; capture TTPs for ATT&amp;CK mapping.</li>
+  <li><strong>Affect.</strong> On a confirmed verdict, change the attacker's cost with reversible, out-of-band
+  containment (GTFO) &mdash; never inline, so availability is never the price of aggression.</li>
+  <li><strong>Validate.</strong> Use ARTREKHA to confirm that exposure and fences behave as intended, closing the loop.</li>
+</ol>
+<p class="small"><strong>Timeline.</strong> Stand-up 6&ndash;12 weeks for a first protected service end-to-end; steady-state:
+continuous operate-and-learn.</p>
+
+<h2>4&ensp;Morrigan as active defense</h2>
+<p>Read as a loop, the three systems execute MITRE Engage's <em>prepare&nbsp;&rarr;&nbsp;operate&nbsp;&rarr;&nbsp;understand</em>
+cycle continuously: ANTEX exposes and elicits, GTFO affects, and ARTREKHA validates. Crucially, this is <em>active
+defense</em>, not &ldquo;hacking back&rdquo;: every action occurs inside the defender's own environment and inside a
+two-person-signed scope. ARTREKHA's technique coverage is expressed in MITRE ATT&amp;CK and curated into tradecraft
+packs; ANTEX's activities map to Engage's Expose and Elicit; GTFO realizes Engage's Affect. The apparatus therefore
+does not invent a private taxonomy &mdash; it executes recognized frameworks, which is what lets its coverage be audited
+and compared. Morrigan sharpens the eight strategies by supplying what they most lack individually: ground truth about
+exploitability, response that cannot cause an outage, and engagement that costs the adversary more than the defender.</p>
+
+<h2>5&ensp;Project plan</h2>
+<p>The programme is delivered in overlapping phases. Phase&nbsp;0 establishes governance and visibility; proactive
+prongs precede reactive ones because knowing and shrinking the surface reduces the volume the response capability must
+later absorb. Morrigan is introduced once telemetry and scopes exist to drive it safely.</p>
+
+<table>
+  <caption>Table 2. Phased roadmap (planning estimate for a small team).</caption>
+  <thead><tr><th>Phase</th><th>Weeks</th><th>Focus</th><th>Key outcomes</th></tr></thead>
+  <tbody>
+    <tr><td>0 &mdash; Foundations</td><td>0&ndash;2</td><td>Governance, inventory, handling</td><td>CAASM baseline; TLP/handling rules; two-person-sign process; metrics defined</td></tr>
+    <tr><td>1 &mdash; Know the ground</td><td>2&ndash;6</td><td>Prong I (strategies 1, 3)</td><td>EASM discovery live; SaaS posture baselined; reduction burndown started</td></tr>
+    <tr><td>2 &mdash; Harden ingress</td><td>4&ndash;8</td><td>Prong II (strategies 2, 4)</td><td>Build-time SBOM + SCA gate; signed provenance; KEV/EPSS/SSVC prioritization with SLOs</td></tr>
+    <tr><td>3 &mdash; Be ready to answer</td><td>6&ndash;12</td><td>Prong III (strategies 5&ndash;8)</td><td>OpenTelemetry baseline; IR runbooks; hunting cadence; MTTR/MTTC instrumented</td></tr>
+    <tr><td>4 &mdash; Engage</td><td>8&ndash;16</td><td>Prong IV + Morrigan triad</td><td>ANTEX fronting one service; GTFO containment verified; ARTREKHA signed engagement loop</td></tr>
+    <tr><td>5 &mdash; Operate</td><td>16+</td><td>Continuous loop</td><td>Measured operate-and-learn; quarterly coverage review vs ATT&amp;CK/Engage</td></tr>
+  </tbody>
+</table>
+
+<h3>5.1&ensp;Now / Soon / Later by &ldquo;bang for the buck&rdquo;</h3>
+<p>We rank initiatives by a simple heuristic, <em>bang-for-the-buck = impact &divide; effort</em>, scored 1&ndash;5 each.
+The ranking favors controls that remove the most attacker opportunity per unit of work and that can be stood up without
+first building the full apparatus.</p>
+<table>
+  <caption>Table 3. Prioritization (impact and effort on a 1&ndash;5 scale; BFB = impact &divide; effort).</caption>
+  <thead><tr><th>Initiative</th><th>Impact</th><th>Effort</th><th>BFB</th><th>When</th></tr></thead>
+  <tbody>
+    <tr><td>KEV/EPSS/SSVC vulnerability prioritization (4)</td><td>5</td><td>2</td><td>2.5</td><td class="nowb">Now</td></tr>
+    <tr><td>External attack-surface discovery (1)</td><td>5</td><td>2</td><td>2.5</td><td class="nowb">Now</td></tr>
+    <tr><td>Build-time SBOM + SCA gate (2)</td><td>4</td><td>2</td><td>2.0</td><td class="nowb">Now</td></tr>
+    <tr><td>IR runbooks + pre-authorized containment (5,6)</td><td>5</td><td>3</td><td>1.7</td><td class="nowb">Soon</td></tr>
+    <tr><td>SaaS posture + OAuth review (3)</td><td>4</td><td>3</td><td>1.3</td><td class="nowb">Soon</td></tr>
+    <tr><td>Observability baseline + hunting (8)</td><td>4</td><td>3</td><td>1.3</td><td class="nowb">Soon</td></tr>
+    <tr><td>SLSA provenance + signature admission (2)</td><td>3</td><td>3</td><td>1.0</td><td class="nowb">Later</td></tr>
+    <tr><td>Morrigan triad: ANTEX + GTFO + ARTREKHA (IV, 6, 7)</td><td>5</td><td>5</td><td>1.0</td><td class="nowb">Later</td></tr>
+  </tbody>
+</table>
+<p class="small">The triad scores highest impact but highest effort, so it is sequenced <em>Later</em> &mdash; after the
+cheaper proactive controls have already shrunk the surface it must defend. &ldquo;Later&rdquo; means
+higher-investment, not lower-value.</p>
+
+<h2>6&ensp;Execution aids (reusable LLM prompts)</h2>
+<p>The two prompts below are written to be pasted into a capable LLM. Replace bracketed placeholders. They assume the
+operator will review all output before acting; neither prompt should be wired to take action autonomously.</p>
+
+<h3>6.1&ensp;Prompt A &mdash; stand up the work in Jira (Epics / Tasks / Subtasks)</h3>
+<div class="prompt">You are a program manager for a security engineering team. Using the strategy below, produce a complete
+Jira work breakdown as structured output.
+
+STRATEGY: [paste one row from Table 1 — e.g., "Strategy 4: Time to vulnerability mitigation & remediation
+(reactive; Prong II; frameworks CISA KEV, EPSS, SSVC)"]
+CONTEXT: team size [N], stack [e.g., GitLab CI, Kubernetes, pfSense], current maturity [1-5], constraints [list].
+
+Produce exactly:
+1. ONE Epic: summary, description (problem, outcome, definition of done), the governing framework, and the
+   success metric (e.g., MTTR by tier).
+2. 4-8 Tasks under the Epic, each the concrete implementation steps from the strategy, with: summary, description,
+   acceptance criteria, estimate (story points), dependencies, and the framework control it satisfies.
+3. For each Task, 2-5 Subtasks: atomic, assignable units with a one-line "done when ..." check.
+4. Labels for every item: prong (I-IV), posture (proactive/reactive), and framework tag.
+
+Output as a JSON array of issues with fields: {issueType, summary, description, acceptanceCriteria,
+storyPoints, parentKeyRef, labels, metric}. Use parentKeyRef to express hierarchy (Epic -> Task -> Subtask).
+Do not invent environment-specific values; where one is required, insert a [PLACEHOLDER] and list it under a
+final "assumptions" object. Then stop and ask me to confirm the assumptions before I import.</div>
+<p class="small">Run once per strategy row, or paste the whole of Table&nbsp;1 and ask for one Epic per row under a
+single programme initiative.</p>
+
+<h3>6.2&ensp;Prompt B &mdash; generate the leadership briefing</h3>
+<div class="prompt">You are briefing executive leadership. From the material I provide, produce a concise slide deck (speaker-ready,
+one idea per slide) with these sections, in order:
+
+1. BLUF (Bottom Line Up Front) - ONE slide: in 3 bullets, what we are doing and the single sentence outcome.
+2. SO WHAT - ONE slide per prong (max 4): the impact each prong has on reducing Agentic-Offensive-Framework
+   risk, stated as a business outcome (downtime avoided, exposure removed, time-to-contain cut), not a feature.
+3. PLAN ON A PAGE - ONE slide: the phased roadmap (Table 2) as a simple timeline.
+4. PRIORITIES - ONE slide: a Now / Soon / Later list ranked by "bang for the buck" (impact divided by effort),
+   using Table 3; show the BFB score and one-line rationale per item.
+5. ASK - ONE slide: the decision, budget, or headcount required to start the "Now" items.
+
+INPUT: [paste Tables 1-3 and any local numbers]. Audience: [CISO / CFO / board]. Tone: plain, quantified,
+no jargon on first use. For every claim, cite the governing framework in parentheses. Output as slide titles
+with bullet text and presenter notes; keep each slide to <= 5 bullets.</div>
+
+<h2>7&ensp;Measurement</h2>
+<p>Each prong carries a small number of durable metrics so progress is legible without re-litigating strategy.</p>
+<table>
+  <caption>Table 4. Representative metrics by prong.</caption>
+  <thead><tr><th>Prong</th><th>Leading metric</th><th>Lagging metric</th></tr></thead>
+  <tbody>
+    <tr><td>I &mdash; Surface</td><td>Unknown assets discovered / week</td><td>Internet-exposed services (trend &darr;)</td></tr>
+    <tr><td>II &mdash; Ingress</td><td>% builds with signed SBOM; KEV backlog</td><td>MTTR by severity tier</td></tr>
+    <tr><td>III &mdash; Response</td><td>Detection coverage vs ATT&amp;CK; hunts / quarter</td><td>MTTD, MTTC, eradication reopen rate</td></tr>
+    <tr><td>IV &mdash; Deception</td><td>Decoy interactions (high-fidelity alerts)</td><td>Attacker dwell in deception vs real surface</td></tr>
+  </tbody>
+</table>
+
+<h2>8&ensp;Conclusion</h2>
+<p>An adversary that operates continuously must be met by a programme that operates continuously. The four prongs
+convert that principle into work: know and shrink the surface, harden what is admitted, answer what gets through, and
+turn the attacker's effort against them. The eight strategies make the work concrete and framework-anchored, and the
+Morrigan apparatus supplies the three capabilities those strategies most need &mdash; proof, reversible response, and
+deception. None of it is novel in isolation; the contribution is the arrangement, run as one measured loop, and the
+discipline of keeping every environment-specific value out of the shared record.</p>
+
+<hr class="sec">
+<section class="refs">
+<h2>References</h2>
+<ol>
+  <li>NIST. <em>SP 800-61 Rev. 3: Incident Response Recommendations and Considerations for Cybersecurity Risk
+  Management &mdash; A CSF 2.0 Community Profile.</em> April 2025. csrc.nist.gov/pubs/sp/800/61/r3/final</li>
+  <li>MITRE. <em>ATT&amp;CK.</em> attack.mitre.org</li>
+  <li>MITRE. <em>Engage</em> (adversary engagement and deception; successor to Shield). engage.mitre.org</li>
+  <li>MITRE. <em>Active Defense Strategy.</em> mitre.org/sites/default/files/publications/active_defense_strategy.pdf</li>
+  <li>CISA. <em>Known Exploited Vulnerabilities (KEV) Catalog</em> and Binding Operational Directive 22-01.
+  cisa.gov/known-exploited-vulnerabilities-catalog</li>
+  <li>CISA. <em>Stakeholder-Specific Vulnerability Categorization (SSVC).</em> cisa.gov/ssvc</li>
+  <li>FIRST. <em>Exploit Prediction Scoring System (EPSS).</em> first.org/epss</li>
+  <li>OpenSSF. <em>Supply-chain Levels for Software Artifacts (SLSA).</em> slsa.dev</li>
+  <li>Linux Foundation. <em>SPDX</em> (spdx.dev) and OWASP. <em>CycloneDX</em> (cyclonedx.org) &mdash; SBOM formats.</li>
+  <li>Splunk / SURGe. <em>PEAK Threat Hunting Framework.</em> 2023.</li>
+  <li>Dutch Payments Association. <em>TaHiTI: Targeted Hunting integrating Threat Intelligence.</em> 2018.</li>
+  <li>CNCF. <em>OpenTelemetry.</em> opentelemetry.io</li>
+  <li>OWASP. <em>Top 10 for LLM Applications</em> (2025). genai.owasp.org</li>
+  <li>OWASP. <em>Top 10 for Agentic Applications</em> (December 2025). genai.owasp.org</li>
+  <li>Gartner. <em>Continuous Threat Exposure Management (CTEM).</em></li>
+  <li>FIRST. <em>Traffic Light Protocol (TLP) 2.0.</em> first.org/tlp</li>
+</ol>
+<p class="small">Framework names and marks are the property of their respective owners and are cited for reference only.
+This paper is an independent working document of the Morrigan Project and is not endorsed by any cited organization.</p>
+</section>
+
+</body>
+</html>
