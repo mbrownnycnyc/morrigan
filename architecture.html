@@ -124,26 +124,33 @@
     <strong>a set of skills an agent wears</strong> &mdash; that raises the other three and sets the whole works
     down as code. The operator speaks to a single face; behind it the skills run <em>in a fixed order</em>, each
     pausing to interview the operator where it must, so nothing is guessed and nothing is deployed unseen.</p>
-    <ol class="steps">
-      <li><strong>Discover.</strong> A read-only survey of the environment &mdash; what is present, what is missing,
-      what would block a deployment. Nothing is changed.<span class="skill">analyze-service-architecture</span></li>
-      <li><strong>Scope the deception.</strong> The services ANTEX will front, their upstreams and paths, and the
-      allowlist of legitimate clients.<span class="skill">antex-protected-services</span></li>
-      <li><strong>Scope the fence.</strong> Firewall type, feed polling, and the management safe-set that can never
-      be fenced.<span class="skill">gtfo-firewall-integration</span></li>
-      <li><strong>Scope the adversary.</strong> Authorized targets, techniques, TTL and egress &mdash; drafted by one
-      person and signed by a second.<span class="skill">artrekha-engagement-scope</span></li>
-      <li><strong>Configure.</strong> Drive each first-run wizard from those scopes, TLS on by default.</li>
-      <li><strong>Capture as IaC.</strong> Write every environment-specific value into the operator's private deploy
-      location, never the public repos.</li>
-      <li><strong>Deploy &amp; verify.</strong> Apply, then confirm all three consoles answer over HTTPS and the
-      purple-team loop completes once, end to end.</li>
-      <li><strong>Teardown on request.</strong> Everything is declarative, so the triad tears down cleanly and the
-      protected service is never touched.</li>
-    </ol>
-    <p style="margin-top:16px">The order is the point: discovery before scope, scope before configuration,
-    configuration before deploy, proof before trust. The three systems below are what she stands up &mdash; in the
-    same order the operator meets them.</p>
+    <div class="grid c2">
+      <div class="card morrigan"><span class="seq">Step 1 &middot; discover</span><h3>Read the ground</h3><p>A
+      read-only survey of the environment &mdash; what is present, what is missing, and what would block a
+      deployment. Nothing is changed until the operator has seen the picture.</p></div>
+      <div class="card morrigan"><span class="seq">Step 2 &middot; scope</span><h3>Draw the three boundaries</h3><p>The
+      services ANTEX will front and their client allowlist; the firewall, feed and management safe-set GTFO may never
+      fence; and the authorized targets, techniques and TTL for ARTREKHA &mdash; drafted by one person, signed by a
+      second.</p></div>
+      <div class="card morrigan"><span class="seq">Step 3 &middot; configure &amp; capture</span><h3>Set it down as code</h3><p>Drive
+      each first-run wizard from those scopes, TLS on by default, then write every environment-specific value into the
+      operator's private IaC &mdash; never the public repos.</p></div>
+      <div class="card morrigan"><span class="seq">Step 4 &middot; deploy &amp; tear down</span><h3>Prove, then release</h3><p>Apply,
+      and confirm all three consoles answer over HTTPS and one purple-team loop completes end to end. Everything is
+      declarative, so the triad tears down cleanly on request and the protected service is never touched.</p></div>
+    </div>
+    <div class="flow">
+      <span class="step">analyze-service-architecture</span><span class="arr">&rarr;</span>
+      <span class="step">antex-protected-services</span><span class="arr">&middot;</span>
+      <span class="step">gtfo-firewall-integration</span><span class="arr">&middot;</span>
+      <span class="step">artrekha-engagement-scope</span><span class="arr">&rarr;</span>
+      <span class="step">first-run wizards + IaC</span><span class="arr">&rarr;</span>
+      <span class="step">apply + verify</span>
+    </div>
+    <p style="margin-top:14px"><strong>The order is the point.</strong> Discovery before scope, scope before
+    configuration, configuration before deploy, proof before trust &mdash; the skills run in that sequence and pause
+    to interview the operator where they must, so nothing is guessed and nothing is deployed unseen. The three
+    systems below are what she stands up, in the same order the operator meets them.</p>
   </section>
 
   <section id="artrekha">
@@ -164,6 +171,11 @@
       <div class="card artrekha"><h3>Enforcer</h3><p>The in-cell policy point that checks each intended action
       against the signed scope before it leaves the gateway.</p></div>
     </div>
+    <p style="margin-top:14px"><strong>Continuous, bounded proof.</strong> ARTREKHA re-runs the signed engagement on
+    a schedule, so coverage tracks the live attack surface rather than a point-in-time snapshot. Confirmed-actor
+    profiles from the response side feed the next scope, and every action stays inside the two-person-signed boundary
+    &mdash; a real adversary that is never a liability. Its technique set maps to <strong>MITRE ATT&amp;CK</strong>,
+    curated into tradecraft packs.</p>
   </section>
 
   <section id="antex">
@@ -203,6 +215,45 @@
       <div class="card gtfo"><h3>Synthesizer</h3><p>Turns accumulated telemetry into reusable attacker
       profiles &mdash; the mechanism of the learning loop that feeds the upper prongs.</p></div>
     </div>
+    <p style="margin-top:14px"><strong>Reversible by construction.</strong> Every fence carries a TTL and a release
+    path, and containment is a published fact the perimeter pulls &mdash; not a command it must obey. If GTFO stops,
+    the worst case is a stale list that expires on its own, never an outage. In adversary-engagement terms it is the
+    <em>Affect</em> move: it changes the attacker's cost without ever meeting them in the request path.</p>
+  </section>
+
+  <!-- ===================== FRAMEWORK COVERAGE ===================== -->
+  <section id="coverage">
+    <h2><span class="kicker">Standing on public ground</span>Framework coverage &amp; active defense</h2>
+    <p>The apparatus is not a private language. Each system is anchored to a public framework, so coverage can be
+    audited and compared, and so the whole works reads as a deliberate act of <strong>active defense</strong> rather
+    than a bag of tricks. Attack is measured against <strong>MITRE ATT&amp;CK</strong>; engagement and deception are
+    planned against <strong>MITRE Engage</strong>; together they run the operate loop MITRE calls adversary
+    engagement &mdash; active defense.</p>
+    <table>
+      <thead><tr><th>Framework</th><th>Mapped by</th><th>What it covers</th></tr></thead>
+      <tbody>
+        <tr><td><span class="chip artrekha">MITRE ATT&amp;CK</span></td><td>ARTREKHA &middot; tradecraft packs</td>
+        <td>The emulated adversary's techniques are expressed as ATT&amp;CK tactics and techniques; tradecraft packs
+        are curated, signed technique sets, so a run reports coverage in the vocabulary the blue team already uses.</td></tr>
+        <tr><td><span class="chip antex">MITRE Engage</span></td><td>ANTEX</td>
+        <td>Adversary-engagement and deception activities &mdash; <em>Expose</em> (high-fidelity alerts from decoys) and
+        <em>Elicit</em> (learn the adversary's TTPs), executed inline at layer&nbsp;7.</td></tr>
+        <tr><td><span class="chip gtfo">Engage &middot; Affect</span></td><td>GTFO</td>
+        <td>The <em>Affect</em> outcome &mdash; changing the attacker's cost with reversible, out-of-band containment,
+        driven only by an ANTEX verdict.</td></tr>
+        <tr><td><span class="chip">OWASP LLM &amp; Agentic</span></td><td>the threat it answers</td>
+        <td>The adversary is an LLM-driven agent; the surface it attacks and the deception it meets are framed by the
+        OWASP Top&nbsp;10 for LLM Applications and the OWASP Top&nbsp;10 for Agentic Applications.</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:14px">Read as a loop: <strong>ANTEX</strong> exposes and elicits, <strong>GTFO</strong>
+    affects, and <strong>ARTREKHA</strong> validates that the exposure and the fence actually hold &mdash; the
+    prepare&nbsp;&rarr;&nbsp;operate&nbsp;&rarr;&nbsp;understand cycle of MITRE Engage, run continuously. For the wider
+    programme these systems sit inside &mdash; attack-surface reduction, dependency and SaaS exposure, vulnerability and
+    incident-response velocity, and threat-hunting readiness &mdash; see the <a href="four-prongs.html">four prongs
+    &rarr;</a> and the strategy paper linked there.</p>
+    <p class="eyebrow" style="margin-top:12px">References: MITRE ATT&amp;CK &middot; <a href="https://engage.mitre.org/">MITRE Engage</a>
+    &middot; MITRE, <em>Active Defense Strategy</em> &middot; OWASP Top&nbsp;10 for LLM &amp; Agentic Applications.</p>
   </section>
 
   <hr>
