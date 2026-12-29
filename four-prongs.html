@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Four Prongs &mdash; Morrigan</title>
+<meta name="description" content="Defense against the Agentic Offensive Framework as four prongs of one lifecycle — attack surface, ingress, response, and deception — grounded in EASM/CTEM, SBOM/SLSA, SSVC/EPSS/KEV, NIST SP 800-61r3, PEAK/TaHiTI and MITRE Engage. Morrigan is one instrument inside the programme.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/favicon-180.png">
+<link rel="stylesheet" href="css/morrigan.css">
+</head>
+<body>
+<div aria-hidden="true" class="film-grain"></div>
+<div aria-hidden="true" class="vignette-overlay"></div>
+
+<nav class="nav">
+  <a class="brand" href="index.html"><img class="brandmark" src="assets/logo/morrigan-white.png" alt="" width="26" height="26"> MORRIGAN</a>
+  <span class="spacer"></span>
+  <a class="lnk" href="index.html#the-threefold">The Three</a>
+  <a class="lnk active" href="four-prongs.html">Four Prongs</a>
+  <a class="lnk" href="architecture.html">The Architecture</a>
+</nav>
+
+<main>
+<div class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">The strategy &middot; four prongs, one lifecycle</p>
+    <h1>The Four Prongs</h1>
+    <p class="pitch">Defending against an <b>Agentic Offensive Framework</b> is not one control; it is the same loop
+    worked at four elevations &mdash; <b>know the ground, harden what comes in, answer what gets through, and turn the
+    attacker's own effort against them</b>. Morrigan is not the whole programme. It is the instrument that <em>proves</em>
+    and <em>automates</em> several of these prongs; the rest are disciplines a defender already owns, named here so the
+    pieces fit together.</p>
+  </section>
+
+  <div class="callout">
+    <h4>Where Morrigan sits</h4>
+    <p>Morrigan &mdash; ARTREKHA (governed red), ANTEX (inline deception) and GTFO (out-of-band containment), raised and
+    operated through one subagent persona &mdash; is a <strong>force multiplier inside</strong> a complete defense
+    programme, not a replacement for it. It carries the proof, the deception and the reversible response; it sharpens
+    the other prongs by giving them ground truth. Read it as one part of the strategy below, not the strategy itself.</p>
+  </div>
+
+  <!-- ===================== MAP ===================== -->
+  <section>
+    <h2><span class="kicker">At a glance</span>Eight strategies across four prongs</h2>
+    <p>Four proactive, four reactive. Each is grounded in a public framework so progress can be measured in a language
+    auditors and peers already speak. The detailed steps, timelines and project plan for every row live in the
+    strategy paper &mdash; <a href="paper/morrigan-aofd-defense-strategy.pdf">Morrigan &amp; the AOFD programme (TLP:WHITE PDF) &rarr;</a></p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Strategy</th><th>Posture</th><th>Prong</th><th>Framework</th><th>Morrigan's part</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>External attack-surface knowledge &amp; reduction</td><td>proactive</td><td>I</td><td>EASM &middot; CAASM &middot; CTEM</td><td>ARTREKHA proves what is reachable</td></tr>
+        <tr><td>2</td><td>Appsec third-party dependency ingress &mdash; libraries &amp; container images</td><td>proactive</td><td>II</td><td>SBOM &middot; SLSA &middot; SCA</td><td>&mdash;</td></tr>
+        <tr><td>3</td><td>SaaS exposure &amp; risk management</td><td>proactive</td><td>I</td><td>SSPM</td><td>&mdash;</td></tr>
+        <tr><td>4</td><td>Time to vulnerability mitigation &amp; remediation</td><td>reactive</td><td>II</td><td>CISA KEV &middot; EPSS &middot; SSVC</td><td>ARTREKHA ranks by exploitability</td></tr>
+        <tr><td>5</td><td>Time to incident-response analysis</td><td>reactive</td><td>III</td><td>NIST SP 800-61r3</td><td>ANTEX verdicts give ground truth</td></tr>
+        <tr><td>6</td><td>Time to incident-response containment</td><td>reactive</td><td>III</td><td>NIST SP 800-61r3</td><td>GTFO fences, reversibly, out of band</td></tr>
+        <tr><td>7</td><td>Time to incident-response eradication</td><td>reactive</td><td>III</td><td>NIST SP 800-61r3</td><td>profiles + ARTREKHA re-verify</td></tr>
+        <tr><td>8</td><td>Threat-hunting preparedness &amp; observability</td><td>proactive</td><td>III</td><td>PEAK &middot; TaHiTI &middot; OpenTelemetry</td><td>synthesizer feeds the hunt</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- ===================== PRONG I ===================== -->
+  <section id="prong-1">
+    <div class="prong" style="--c:#dc2626">
+      <span class="num">PRONG I</span>
+      <h3>Know the ground &mdash; attack-surface knowledge &amp; reduction</h3>
+      <span class="elev">proactive &middot; EASM / CAASM / CTEM / SSPM</span>
+    </div>
+    <p>You cannot defend what you cannot see, and the external surface drifts every day &mdash; a forgotten subdomain, a
+    staging box, a SaaS tenant someone wired up on a Friday. The first prong is continuous discovery and deliberate
+    reduction, run as the scope-and-discover phases of <strong>continuous threat exposure management (CTEM)</strong>.</p>
+    <div class="grid c2">
+      <div class="card artrekha"><h3>1 &middot; External attack-surface knowledge &amp; reduction</h3>
+        <p>Discover internet-facing assets before an attacker does, then shrink the set. <strong>Steps:</strong>
+        passive discovery from DNS, WHOIS and certificate-transparency; reconcile the outside view (EASM) against an
+        internal inventory (CAASM/CMDB); retire shadow and legacy assets; validate which exposures are actually
+        reachable and hand those to Prong II. <strong>Cadence:</strong> discovery continuous, reconciliation weekly.</p></div>
+      <div class="card"><h3>3 &middot; SaaS exposure &amp; risk management</h3>
+        <p>Watch SaaS configuration and the third-party apps bolted onto it. <strong>Steps:</strong> connect
+        <strong>SSPM</strong> through vendor APIs; baseline settings against CIS/vendor benchmarks; review OAuth grants
+        and revoke over-broad scopes; alert on every new integration; carry vendor risk (TPRM) and identity threat
+        detection as companions &mdash; SSPM hardens config, it does not vet the vendor. <strong>Cadence:</strong>
+        posture continuous, OAuth review monthly.</p></div>
+    </div>
+    <p style="margin-top:14px"><strong>Morrigan's part.</strong> ARTREKHA reaches the external surface through a signed
+    egress <em>exactly like an outsider</em>, so the inventory is not just catalogued but <em>tested</em> &mdash; the
+    difference between "exposed" and "exploitable" is settled by a real, governed attempt.</p>
+  </section>
+
+  <!-- ===================== PRONG II ===================== -->
+  <section id="prong-2">
+    <div class="prong" style="--c:#f59e0b">
+      <span class="num">PRONG II</span>
+      <h3>Harden what comes in &mdash; ingress &amp; vulnerability velocity</h3>
+      <span class="elev">proactive + reactive &middot; SBOM / SLSA / SCA / KEV / EPSS / SSVC</span>
+    </div>
+    <p>Most compromise arrives through things you chose to trust: an open-source library, a base image, an
+    unpatched service. This prong controls what enters the build and compresses the time between "a vulnerability
+    exists" and "it no longer matters."</p>
+    <div class="grid c2">
+      <div class="card"><h3>2 &middot; Third-party dependency ingress</h3>
+        <p>Govern libraries and container images at the door. <strong>Steps:</strong> generate an <strong>SBOM</strong>
+        (SPDX/CycloneDX) at build time rather than scanning the finished image &mdash; build-time capture catches
+        transitive and multi-stage dependencies a post-hoc scan misses; run SCA on dependencies and images; pin to
+        digests, never mutable tags; require provenance and signatures (<strong>SLSA</strong> build level, in-toto,
+        Cosign); gate the pipeline on policy; prefer hardened, minimal base images. <strong>Cadence:</strong> every
+        build; base-image refresh weekly.</p></div>
+      <div class="card artrekha"><h3>4 &middot; Vulnerability mitigation &amp; remediation velocity</h3>
+        <p>Fix what truly matters, fast. <strong>Steps:</strong> prioritize with <strong>CISA KEV</strong> (confirmed
+        exploitation, fixed deadlines), <strong>EPSS</strong> (exploit probability) and <strong>SSVC</strong> (a decision
+        tree on exposure and impact) rather than raw CVSS; set tiered SLAs; apply a compensating control or virtual
+        patch when the real fix lags; track MTTR. <strong>Target windows:</strong> KEV by CISA's date; actively-exploited
+        or critical &le;&nbsp;7 days; high &le;&nbsp;30 days; the rest by tier.</p></div>
+    </div>
+    <p style="margin-top:14px"><strong>Morrigan's part.</strong> ARTREKHA settles the argument scanners cannot: it
+    attempts the exploit in context, under signed scope, so remediation is ranked by <em>reachable</em> risk, not a
+    theoretical score &mdash; and re-runs confirm the fix actually closed the hole.</p>
+  </section>
+
+  <!-- ===================== PRONG III ===================== -->
+  <section id="prong-3">
+    <div class="prong" style="--c:#a855f7">
+      <span class="num">PRONG III</span>
+      <h3>Answer what gets through &mdash; response &amp; hunting</h3>
+      <span class="elev">reactive + proactive &middot; NIST SP 800-61r3 / PEAK / TaHiTI / OpenTelemetry</span>
+    </div>
+    <p>Something always gets through. The measure of a programme is how fast it understands, contains, and eradicates
+    &mdash; and how ready it was to hunt in the first place. The response steps follow <strong>NIST SP&nbsp;800-61
+    Revision&nbsp;3</strong> (2025), which organises incident response around the CSF&nbsp;2.0 functions
+    (Govern, Identify, Protect, Detect, Respond, Recover) rather than the old four-phase lifecycle.</p>
+    <div class="grid c2">
+      <div class="card"><h3>5 &middot; Time to analysis</h3>
+        <p>Shorten "what is happening." <strong>Steps:</strong> pre-stage detections and runbooks; centralize
+        telemetry; triage against known-good baselines; enrich with ANTEX verdicts so an alert carries intent, not just
+        a signature. <em>Detect &rarr; Respond (NIST 800-61r3).</em></p></div>
+      <div class="card gtfo"><h3>6 &middot; Time to containment</h3>
+        <p>Shorten "make it stop." <strong>Steps:</strong> pre-authorize reversible containment; automate on a confirmed
+        verdict. GTFO opens an out-of-band fence and publishes it to a feed the perimeter polls &mdash; sub-minute, and
+        never in the live request path. <em>Respond (NIST 800-61r3).</em></p></div>
+      <div class="card"><h3>7 &middot; Time to eradication</h3>
+        <p>Shorten "get it out, for good." <strong>Steps:</strong> use attacker profiles from the synthesizer to find
+        every foothold; eradicate; then re-run ARTREKHA to <em>verify</em> the path is closed before you call it done.
+        <em>Respond &rarr; Recover (NIST 800-61r3).</em></p></div>
+      <div class="card"><h3>8 &middot; Hunting preparedness &amp; observability</h3>
+        <p>Be ready before the alert. <strong>Steps:</strong> build baselines and run hypothesis-driven, baseline and
+        model-assisted hunts (<strong>PEAK</strong>: Prepare, Execute, Act with Knowledge); fold threat intelligence into
+        scoping (<strong>TaHiTI</strong>); instrument with <strong>OpenTelemetry</strong> so traces and metrics are
+        huntable; document data sources and run a gap analysis. <strong>Cadence:</strong> baseline refresh monthly,
+        hunts on a standing calendar.</p></div>
+    </div>
+    <p style="margin-top:14px"><strong>Morrigan's part.</strong> ANTEX's decoys produce low-false-positive signal that
+    shortens analysis; GTFO turns a confirmed verdict into reversible containment in seconds; the synthesizer hands
+    hunting a profile instead of a blank page; and ARTREKHA closes the loop by proving eradication held.</p>
+  </section>
+
+  <!-- ===================== PRONG IV ===================== -->
+  <section id="prong-4">
+    <div class="prong" style="--c:#3b82f6">
+      <span class="num">PRONG IV</span>
+      <h3>Turn effort against the attacker &mdash; deception &amp; active defense against LLMs</h3>
+      <span class="elev">proactive &middot; MITRE Engage / OWASP LLM &amp; Agentic / MITRE active defense</span>
+    </div>
+    <p>The adversary on the other side of the wire is an LLM-driven agent. It is tireless and cheap to run, which is a
+    weakness you can price: make it spend its hours on a reflection of your service. This prong is deliberate
+    <strong>active defense</strong> &mdash; adversary engagement and deception &mdash; planned against
+    <strong>MITRE Engage</strong> and scoped to the threats the <strong>OWASP Top&nbsp;10 for LLM Applications</strong>
+    (prompt injection, LLM01) and the <strong>OWASP Top&nbsp;10 for Agentic Applications</strong> (tool misuse, agent
+    identity) describe.</p>
+    <div class="grid c2">
+      <div class="card antex"><h3>Deceive inline (Expose &amp; Elicit)</h3>
+        <p>ANTEX meets the caller at the door wearing your face: decoys that nothing legitimate ever addresses
+        (<em>Expose</em> &mdash; high-fidelity alerts), breadcrumbs and shadow responses that let the agent spend
+        compute on nothing while it reveals how it thinks (<em>Elicit</em>). The harder it pushes, the deeper into the
+        lie it goes.</p></div>
+      <div class="card gtfo"><h3>Change the cost (Affect)</h3>
+        <p>Once ANTEX confirms, GTFO executes the <em>Affect</em> outcome &mdash; reversible, out-of-band containment
+        that raises the attacker's cost without ever meeting them in the request path, so availability is never the
+        price of aggression.</p></div>
+    </div>
+    <p style="margin-top:14px"><strong>Why it is active defense, not just a honeypot.</strong> The three systems run a
+    loop &mdash; <em>prepare &rarr; operate &rarr; understand</em>, in MITRE Engage's terms: ANTEX exposes and elicits,
+    GTFO affects, ARTREKHA validates that the exposure and the fence hold. That continuous operate-and-learn cycle is
+    exactly the posture MITRE describes in its work on active defense and adversary engagement
+    (<a href="https://engage.mitre.org/">MITRE Engage</a>; MITRE, <em>Active Defense Strategy</em>). Framework coverage
+    for each system is detailed on the <a href="architecture.html#coverage">architecture page &rarr;</a>.</p>
+  </section>
+
+  <hr>
+
+  <!-- ===================== PAPER ===================== -->
+  <section>
+    <h2><span class="kicker">Go deeper</span>The strategy paper</h2>
+    <p>The companion paper takes every strategy above and gives it exact, concise steps, expected timelines, a phased
+    project plan, and ready-to-use LLM prompts for standing up the work in Jira and briefing it to leadership. It is
+    marked <strong>TLP:WHITE</strong> and includes definitions and external references.</p>
+    <p><a href="paper/morrigan-aofd-defense-strategy.pdf"><strong>Morrigan &amp; the AOFD programme</strong> &mdash; a defense strategy against the Agentic Offensive Framework (PDF) &rarr;</a></p>
+    <p class="eyebrow" style="margin-top:16px">References: MITRE ATT&amp;CK &middot; <a href="https://engage.mitre.org/">MITRE Engage</a>
+    &middot; MITRE, <em>Active Defense Strategy</em> &middot; NIST SP&nbsp;800-61r3 &middot; CISA KEV / SSVC &middot; FIRST EPSS
+    &middot; SLSA &middot; SPDX / CycloneDX (SBOM) &middot; PEAK / TaHiTI &middot; OWASP Top&nbsp;10 for LLM &amp; Agentic Applications.</p>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="toc"><a href="why.html">Why</a> &middot; <a href="architecture.html">Architecture</a> &middot; <a href="threat-landscape.html">Threat landscape</a></span>
+    <span>Proactive knowledge &bull; hardened ingress &bull; fast response &bull; active deception</span>
+  </div>
+</footer>
+
+</body>
+</html>
