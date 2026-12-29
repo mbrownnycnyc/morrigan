@@ -158,6 +158,25 @@ th,td{text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); v
 th{color:var(--faint); font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; font-weight:500}
 td code{white-space:nowrap}
 /* dense tables scroll horizontally on narrow screens instead of clipping */
+/* coverage heatmaps */
+.cov-heat{margin:30px 0 8px}
+.cov-h{font-family:var(--serif); font-size:20px; margin:0 0 4px; font-variation-settings:"opsz" 18,"wght" 650}
+.cov-heat .sub{color:var(--faint); font-size:13.5px; max-width:70ch; margin:0 0 16px}
+.cov-controls{display:flex; flex-wrap:wrap; gap:16px 22px; margin:0 0 22px}
+.cov-controls label{display:flex; flex-direction:column; gap:6px; font-family:var(--mono); font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--faint)}
+.cov-controls select{appearance:none; -webkit-appearance:none; background:var(--card); color:var(--bone); border:1px solid var(--line-strong); border-radius:3px; padding:9px 34px 9px 12px; font-family:var(--mono); font-size:12px; letter-spacing:.04em; min-width:210px; cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,var(--faint) 50%),linear-gradient(135deg,var(--faint) 50%,transparent 50%); background-position:calc(100% - 17px) 55%,calc(100% - 12px) 55%; background-size:5px 5px,5px 5px; background-repeat:no-repeat}
+.cov-controls select:hover{border-color:var(--bone-dim)}
+.cov-controls select:disabled{opacity:.5; cursor:not-allowed}
+.hm-card{background:var(--card); border:1px solid var(--line); border-radius:4px; padding:16px 16px 6px; margin:16px 0}
+.hm-card h4{margin:0 0 6px; font-family:var(--mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--body); font-weight:500; display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.hm-by{font-size:9px; letter-spacing:.12em; padding:2px 7px; border-radius:999px; border:1px solid var(--line-strong); color:var(--faint)}
+.hm-by.artrekha{color:#f0a3a3; border-color:rgba(220,38,38,.5)}
+.hm-by.antex{color:#a9c7fb; border-color:rgba(59,130,246,.5)}
+.hm-by.gtfo{color:#d6b4fb; border-color:rgba(168,85,247,.5)}
+.hm{width:100%}
+.hm-empty{display:none; color:var(--faint); font-family:var(--mono); font-size:12px; padding:18px 4px}
+.hm-empty a{color:var(--bone-dim)}
 .table-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:22px 0}
 .table-wrap > table{margin:0; min-width:620px}
 

@@ -266,6 +266,42 @@
     program these systems sit inside &mdash; attack-surface reduction, dependency and SaaS exposure, vulnerability and
     incident-response velocity, and threat-hunting readiness &mdash; see the <a href="four-prongs.html">four prongs
     &rarr;</a> and the strategy paper linked there.</p>
+
+    <div class="cov-heat">
+      <h3 class="cov-h">Coverage heatmaps</h3>
+      <p class="sub">Drawn from the coverage data each system ships. Filter by system, then by a tradecraft pack
+      within it. ATT&amp;CK cells are techniques per tactic; Engage and OWASP cells are coverage depth. For ARTREKHA a
+      cell is how hard a pack <em>exercises</em> the framework; for ANTEX and GTFO, how well it <em>answers</em> it.</p>
+      <div class="cov-controls">
+        <label>System / tool
+          <select id="cov-service">
+            <option value="all">All systems</option>
+            <option value="ARTREKHA">ARTREKHA &middot; red</option>
+            <option value="ANTEX">ANTEX &middot; blue</option>
+            <option value="GTFO">GTFO &middot; purple</option>
+          </select>
+        </label>
+        <label>Tradecraft pack
+          <select id="cov-pack" disabled><option value="all">All tradecraft packs</option></select>
+        </label>
+      </div>
+
+      <div class="hm-card" id="hmcard-attack">
+        <h4>MITRE ATT&amp;CK &mdash; techniques per tactic <span class="hm-by artrekha">ARTREKHA</span></h4>
+        <div class="hm" id="hm-attack"></div>
+        <p class="hm-empty" id="empty-attack">No ATT&amp;CK packs under this filter &mdash; ATT&amp;CK coverage is ARTREKHA's. <a href="#coverage" class="cov-reset">Reset filter</a></p>
+      </div>
+      <div class="hm-card" id="hmcard-engage">
+        <h4>MITRE Engage &mdash; activities covered <span class="hm-by antex">ANTEX</span> <span class="hm-by gtfo">GTFO</span></h4>
+        <div class="hm" id="hm-engage"></div>
+        <p class="hm-empty" id="empty-engage">No Engage packs under this filter &mdash; Engage coverage is ANTEX and GTFO's. <a href="#coverage" class="cov-reset">Reset filter</a></p>
+      </div>
+      <div class="hm-card" id="hmcard-owasp">
+        <h4>OWASP Top 10 for Agentic Applications <span class="hm-by">all systems</span></h4>
+        <div class="hm" id="hm-owasp"></div>
+        <p class="hm-empty" id="empty-owasp">No packs under this filter. <a href="#coverage" class="cov-reset">Reset filter</a></p>
+      </div>
+    </div>
     <p class="eyebrow" style="margin-top:12px">References: MITRE ATT&amp;CK &middot; <a href="https://engage.mitre.org/">MITRE Engage</a>
     &middot; MITRE, <em>Active Defense Strategy</em> &middot; OWASP Top&nbsp;10 for LLM &amp; Agentic Applications.</p>
   </section>
@@ -335,5 +371,8 @@
   </div>
 </footer>
 
+<script src="https://cdn.plot.ly/plotly-cartesian-2.35.2.min.js" charset="utf-8"></script>
+<script src="js/coverage-data.js"></script>
+<script src="js/coverage-heatmaps.js"></script>
 </body>
 </html>
