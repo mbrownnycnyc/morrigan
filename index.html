@@ -92,9 +92,11 @@
     /* pin a lower optical size so Bodoni's hairlines stay solid on dark at display sizes */
     h1, h2 { font-optical-sizing:auto; font-variation-settings:"opsz" 18, "wght" 650; }
     a.font-headline-sm { font-optical-sizing:auto; font-variation-settings:"opsz" 18, "wght" 550; }
-    /* light scroll-lock: each full-height character section gently snaps into view */
+    /* scroll-lock: snap firmly to each full-height character section (desktop); softer on mobile so tall stacked content never traps */
     html { scroll-snap-type: y proximity; scroll-padding-top: 64px; }
-    main > section.min-h-screen { scroll-snap-align: start; scroll-snap-stop: normal; }
+    @media (min-width: 768px) { html { scroll-snap-type: y mandatory; } }
+    main > section { scroll-snap-align: start; }
+    main > section.min-h-screen { scroll-snap-stop: always; }
     @media (prefers-reduced-motion: reduce) { html { scroll-snap-type: none; } }
     .reveal-section { opacity: 0; transform: translateY(28px); transition: opacity 1.1s cubic-bezier(0.22,1,0.36,1), transform 1.1s cubic-bezier(0.22,1,0.36,1); }
     .reveal-section.is-visible { opacity: 1; transform: translateY(0); }
@@ -160,7 +162,7 @@
 <p class="font-label-md text-label-md uppercase tracking-widest text-outline mb-3">the glue</p>
 <p class="font-body-md text-body-md leading-snug mb-8 max-w-xl" style="font-style:italic;color:#d1c5b3">Founded to make three powers answer as one — so a single operator can raise them, and never lose the thread.</p>
 <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed mb-10">Morrigan is <strong>a persona</strong> — and <strong>a set of skills an agent wears</strong>. Older than the battle she takes her name from, she does not fight in the line; she stands over it, and wears whichever face the hour needs. Three powers answer to her, and her work is to make them one hand — one face to speak to, one place to stand and watch, one voice to give the order. She raises the other three, asks you what you are protecting, and sets the whole works down as code.</p>
-<a class="font-label-lg text-label-lg uppercase tracking-widest border-b pb-1 transition-colors duration-300" href="architecture.html" style="color:#d8d0c5;border-color:#d8d0c5">enter the apparatus</a>
+<a class="font-label-lg text-label-lg uppercase tracking-widest border-b pb-1 transition-colors duration-300" href="architecture.html#morrigan" style="color:#d8d0c5;border-color:#d8d0c5">enter the apparatus</a>
 </div>
 </div>
 </section>
@@ -174,7 +176,7 @@
 <p class="font-label-md text-label-md uppercase tracking-widest text-outline mb-3">the guardrail</p>
 <p class="font-body-md text-body-md leading-snug mb-8 max-w-xl" style="font-style:italic;color:#d1c5b3">Founded after a general who won on the map before the first shot — a standing army you keep turned against your own walls.</p>
 <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed mb-10">ARTREKHA is <strong>a continuous, governed red team</strong>, and it holds the border of your ground. It rehearses the attack on your own walls before a stranger can — the assault sent again and again, under orders two people have signed, until the gap is found and closed while it is still yours to close. It works like a general who has already walked the field: the ground is won on the map, in the quiet, long before the first shot.</p>
-<a class="font-label-lg text-label-lg uppercase tracking-widest border-b pb-1 transition-colors duration-300" href="architecture.html" style="color:#dc2626;border-color:#dc2626">enter ARTREKHA</a>
+<a class="font-label-lg text-label-lg uppercase tracking-widest border-b pb-1 transition-colors duration-300" href="architecture.html#artrekha" style="color:#dc2626;border-color:#dc2626">enter ARTREKHA</a>
 </div>
 <div class="lg:col-span-5 order-1 lg:order-2">
 <div class="engraving-lens tint-after border border-outline-variant bg-surface-container-lowest aspect-[3/4]" style="--ac:#dc2626">
@@ -200,7 +202,7 @@
 <p class="font-label-md text-label-md uppercase tracking-widest text-outline mb-3">the deceiver</p>
 <p class="font-body-md text-body-md leading-snug mb-8 max-w-xl" style="font-style:italic;color:#d1c5b3">Founded on one idea: the surest wall is the one the attacker never believes is there.</p>
 <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed mb-10">ANTEX is <strong>an inline, layer-7 deception layer</strong>: it meets the attacker at the door wearing your face. It never draws a blade; it goes for the nerve — answering with things that were never true, opening rooms that lead nowhere, letting the machine spend its hours and its compute on a reflection of your service. The harder it pushes, the deeper into the lie it goes. By the time it learns where it stands, it has shown you how it thinks.</p>
-<a class="font-label-lg text-label-lg uppercase tracking-widest border-b pb-1 transition-colors duration-300" href="architecture.html" style="color:#3b82f6;border-color:#3b82f6">enter ANTEX</a>
+<a class="font-label-lg text-label-lg uppercase tracking-widest border-b pb-1 transition-colors duration-300" href="architecture.html#antex" style="color:#3b82f6;border-color:#3b82f6">enter ANTEX</a>
 </div>
 </div>
 </section>
@@ -214,7 +216,7 @@
 <p class="font-label-md text-label-md uppercase tracking-widest text-outline mb-3">the watch and the reckoning</p>
 <p class="font-body-md text-body-md leading-snug mb-8 max-w-xl" style="font-style:italic;color:#d1c5b3">Founded as a watch, never a wall — it stands in no lane; it lays the rail and springs the fence from above.</p>
 <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed mb-10">GTFO — <strong>the Governed Threat Fence Orchestrator</strong> — rides above the fight. It never stands in the lane — it reads the whole field from overhead and comes down only once the verdict is in, to turn the intruder back and account for what it leaves. It closes the ground behind the trespasser and sends it off, then carries back what the fight left, so the next one is shorter than the last.</p>
-<a class="font-label-lg text-label-lg uppercase tracking-widest border-b pb-1 transition-colors duration-300" href="architecture.html" style="color:#a855f7;border-color:#a855f7">enter GTFO</a>
+<a class="font-label-lg text-label-lg uppercase tracking-widest border-b pb-1 transition-colors duration-300" href="architecture.html#gtfo" style="color:#a855f7;border-color:#a855f7">enter GTFO</a>
 </div>
 <div class="lg:col-span-5 order-1 lg:order-2">
 <div class="engraving-lens tint-after border border-outline-variant bg-surface-container-lowest aspect-[3/4]" style="--ac:#a855f7">

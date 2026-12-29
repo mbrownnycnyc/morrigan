@@ -97,6 +97,16 @@ code{font-family:var(--mono); font-size:.82em; background:rgba(216,208,197,.07);
 .card.artrekha{border-top:2px solid var(--artrekha)} .card.artex{border-top:2px solid var(--artex)}
 .card .role{font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--faint)}
 
+/* ordered skill sequence (Morrigan the subagent) */
+.steps{list-style:none; counter-reset:step; margin:18px 0 0; padding:0}
+.steps li{position:relative; padding:14px 0 14px 52px; border-top:1px solid var(--line); margin:0}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps li::before{counter-increment:step; content:counter(step,decimal-leading-zero);
+  position:absolute; left:0; top:15px; font-family:var(--mono); font-size:13px; color:var(--bone-dim); letter-spacing:.06em}
+.steps li strong{color:var(--bone); font-weight:600}
+.steps li .skill{display:inline-block; margin-top:3px; font-family:var(--mono); font-size:10.5px;
+  letter-spacing:.06em; color:var(--faint)}
+
 /* system chips */
 .chip{display:inline-flex; align-items:center; gap:7px; font-family:var(--mono); font-size:11.5px; font-weight:500;
   letter-spacing:.08em; padding:3px 10px; border-radius:20px; border:1px solid var(--line); background:rgba(216,208,197,.05); white-space:nowrap}

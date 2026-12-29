@@ -117,9 +117,57 @@
     </figure>
   </section>
 
-  <!-- ===================== SYSTEMS ===================== -->
-  <section>
-    <h2><span class="kicker">System 1 &middot; blue, inline</span>ANTEX &mdash; deception &amp; edge inspection</h2>
+  <!-- ===================== SYSTEMS (order mirrors the landing: Morrigan, ARTREKHA, ANTEX, GTFO) ===================== -->
+  <section id="morrigan">
+    <h2><span class="kicker">The subagent &middot; the glue</span>Morrigan &mdash; the persona you deploy through</h2>
+    <p>Morrigan is not a fourth thing on the wire. She is <strong>a subagent</strong> &mdash; one persona, and
+    <strong>a set of skills an agent wears</strong> &mdash; that raises the other three and sets the whole works
+    down as code. The operator speaks to a single face; behind it the skills run <em>in a fixed order</em>, each
+    pausing to interview the operator where it must, so nothing is guessed and nothing is deployed unseen.</p>
+    <ol class="steps">
+      <li><strong>Discover.</strong> A read-only survey of the environment &mdash; what is present, what is missing,
+      what would block a deployment. Nothing is changed.<span class="skill">analyze-service-architecture</span></li>
+      <li><strong>Scope the deception.</strong> The services ANTEX will front, their upstreams and paths, and the
+      allowlist of legitimate clients.<span class="skill">antex-protected-services</span></li>
+      <li><strong>Scope the fence.</strong> Firewall type, feed polling, and the management safe-set that can never
+      be fenced.<span class="skill">gtfo-firewall-integration</span></li>
+      <li><strong>Scope the adversary.</strong> Authorized targets, techniques, TTL and egress &mdash; drafted by one
+      person and signed by a second.<span class="skill">artrekha-engagement-scope</span></li>
+      <li><strong>Configure.</strong> Drive each first-run wizard from those scopes, TLS on by default.</li>
+      <li><strong>Capture as IaC.</strong> Write every environment-specific value into the operator's private deploy
+      location, never the public repos.</li>
+      <li><strong>Deploy &amp; verify.</strong> Apply, then confirm all three consoles answer over HTTPS and the
+      purple-team loop completes once, end to end.</li>
+      <li><strong>Teardown on request.</strong> Everything is declarative, so the triad tears down cleanly and the
+      protected service is never touched.</li>
+    </ol>
+    <p style="margin-top:16px">The order is the point: discovery before scope, scope before configuration,
+    configuration before deploy, proof before trust. The three systems below are what she stands up &mdash; in the
+    same order the operator meets them.</p>
+  </section>
+
+  <section id="artrekha">
+    <h2><span class="kicker">System 1 &middot; red, governed</span>ARTREKHA &mdash; governed fleet &amp; harness</h2>
+    <p>ARTREKHA is how the defense is proven. It drives <span class="chip artex">ARTEX</span>, the attack
+    agent, against the apparatus continuously &mdash; but every action is bounded by signed authorization, so
+    the adversary is real without being a liability.</p>
+    <div class="grid c2">
+      <div class="card artrekha"><h3>Console &amp; scope wizard</h3><p>Where an operator defines and an approver
+      signs the engagement scope &mdash; which endpoints, which techniques, for how long. Out-of-scope action is
+      refused at the harness, not merely discouraged.</p></div>
+      <div class="card artrekha"><h3>Cell &amp; gateway</h3><p>An isolated execution cell reaches the target only
+      through a signed egress gateway that enforces the scope at the network layer. Its state must read
+      <code>ENFORCING</code> before any exploration runs.</p></div>
+      <div class="card artex"><h3>ARTEX agent</h3><p>The Go attack agent itself: it explores, finds and exploits
+      under direction, and reports findings. Its reasoning runs on a <strong>governed model</strong> under a
+      two-person-signed scope.</p></div>
+      <div class="card artrekha"><h3>Enforcer</h3><p>The in-cell policy point that checks each intended action
+      against the signed scope before it leaves the gateway.</p></div>
+    </div>
+  </section>
+
+  <section id="antex">
+    <h2><span class="kicker">System 2 &middot; blue, inline</span>ANTEX &mdash; deception &amp; edge inspection</h2>
     <p>ANTEX is the only thing that touches live traffic to the protected surface. It is a layer-7
     reverse layer that inspects every request, decides the caller's state, and serves accordingly.</p>
     <div class="grid c2">
@@ -140,8 +188,8 @@
     stage on confirmation (open a fence now). Suspicion informs; confirmation acts.</p>
   </section>
 
-  <section>
-    <h2><span class="kicker">System 2 &middot; purple, out of band</span>GTFO &mdash; governed threat fence orchestrator</h2>
+  <section id="gtfo">
+    <h2><span class="kicker">System 3 &middot; purple, out of band</span>GTFO &mdash; governed threat fence orchestrator</h2>
     <p>GTFO is the response system, and it is deliberately boring by design: it never sits inline, it holds
     no opinion of its own about who is bad, and it acts only on an ANTEX verdict.</p>
     <div class="grid c2">
@@ -154,26 +202,6 @@
       interval. No human stands in the packet path; the perimeter simply reads and enforces.</p></div>
       <div class="card gtfo"><h3>Synthesizer</h3><p>Turns accumulated telemetry into reusable attacker
       profiles &mdash; the mechanism of the learning loop that feeds the upper prongs.</p></div>
-    </div>
-  </section>
-
-  <section>
-    <h2><span class="kicker">System 3 &middot; red, governed</span>ARTREKHA &mdash; governed fleet &amp; harness</h2>
-    <p>ARTREKHA is how the defense is proven. It drives <span class="chip artex">ARTEX</span>, the attack
-    agent, against the apparatus continuously &mdash; but every action is bounded by signed authorization, so
-    the adversary is real without being a liability.</p>
-    <div class="grid c2">
-      <div class="card artrekha"><h3>Console &amp; scope wizard</h3><p>Where an operator defines and an approver
-      signs the engagement scope &mdash; which endpoints, which techniques, for how long. Out-of-scope action is
-      refused at the harness, not merely discouraged.</p></div>
-      <div class="card artrekha"><h3>Cell &amp; gateway</h3><p>An isolated execution cell reaches the target only
-      through a signed egress gateway that enforces the scope at the network layer. Its state must read
-      <code>ENFORCING</code> before any exploration runs.</p></div>
-      <div class="card artex"><h3>ARTEX agent</h3><p>The Go attack agent itself: it explores, finds and exploits
-      under direction, and reports findings. Its reasoning runs on a <strong>governed model</strong> under a
-      two-person-signed scope.</p></div>
-      <div class="card artrekha"><h3>Enforcer</h3><p>The in-cell policy point that checks each intended action
-      against the signed scope before it leaves the gateway.</p></div>
     </div>
   </section>
 
