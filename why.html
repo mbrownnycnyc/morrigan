@@ -56,7 +56,19 @@
   <a class="lnk" href="index.html#the-threefold">The Three</a>
   <a class="lnk" href="four-prongs.html">Four Prongs</a>
   <a class="lnk" href="architecture.html">The Architecture</a>
+  <details class="menu">
+    <summary aria-label="Open menu">
+      <svg class="ico-bars" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5"/></svg>
+      <svg class="ico-x" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+    </summary>
+    <div class="sheet">
+      <a href="index.html#the-threefold">The Three</a>
+      <a href="four-prongs.html">Four Prongs</a>
+      <a href="architecture.html">The Architecture</a>
+    </div>
+  </details>
 </nav>
+<script>(function(){var m=document.querySelector('.nav .menu');if(!m)return;m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.removeAttribute('open')})});document.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.removeAttribute('open')})})();</script>
 
 <main>
 <div class="wrap">

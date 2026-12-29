@@ -56,6 +56,23 @@ body{
 .nav a.lnk.active{color:var(--bone); border-bottom:1px solid var(--bone); padding-bottom:5px}
 .nav .spacer{flex:1}
 .brandmark{width:24px; height:24px; object-fit:contain; display:block}
+/* mobile hamburger menu — hidden on desktop, replaces the wrapped links under 760px */
+.nav .menu{display:none; position:relative}
+.nav .menu>summary{list-style:none; cursor:pointer; color:var(--faint); padding:4px; display:flex; align-items:center; transition:color .25s}
+.nav .menu>summary::-webkit-details-marker{display:none}
+.nav .menu>summary:hover{color:var(--bone)}
+.nav .menu .ico-x{display:none}
+.nav .menu[open] .ico-bars{display:none}
+.nav .menu[open] .ico-x{display:block}
+.nav .menu .sheet{position:absolute; right:0; top:calc(100% + 12px); min-width:220px; background:var(--raise); border:1px solid var(--line-strong); box-shadow:0 18px 50px rgba(0,0,0,.55); display:flex; flex-direction:column; padding:6px 0}
+.nav .menu .sheet a{color:var(--faint); text-decoration:none; padding:12px 22px; font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; transition:color .2s, background .2s}
+.nav .menu .sheet a:hover{color:var(--bone); background:rgba(245,236,225,.05)}
+.nav .menu .sheet a.active{color:var(--bone)}
+@media (max-width:760px){
+  .nav{flex-wrap:nowrap}
+  .nav a.lnk{display:none}
+  .nav .menu{display:block}
+}
 
 /* layout */
 .wrap{max-width:var(--maxw); margin:0 auto; padding:0 clamp(18px,4vw,40px)}
