@@ -88,7 +88,7 @@
         <code>lateral</code>, <code>credentials</code>, <code>cloud</code> and <code>artifacts</code>
         through <code>c2</code>, <code>persistence</code>, <code>collection</code>, <code>opsec</code>
         and <code>agent_hygiene</code> &mdash; pushed to every bound ARTEX task. They turn raw
-        capability into client-safe behaviour: scan only ports that make sense, gate lateral movement
+        capability into client-safe behavior: scan only ports that make sense, gate lateral movement
         on per-target approval, record found credentials <em>redacted</em> instead of using them, treat
         cloud control planes as out-of-scope, and keep an artifact ledger. Several packs are derived
         directly from the offensive-framework research &mdash; the <code>c2</code>,
@@ -265,7 +265,7 @@
         <span><i style="background:rgba(245,158,11,.7)"></i>ARTEX native</span>
         <span><i style="background:rgba(16,185,129,.7)"></i>HexStrike (direct MCP)</span>
         <span><i style="background:rgba(168,85,247,.7)"></i>CyberStrikeAI (backport)</span>
-        <span>colour depth &prop; technique count</span>
+        <span>color depth &prop; technique count</span>
       </div>
       <p class="legend-note">Counts are claimed capability (techniques the code ships), not a sum &mdash; sources
       overlap, so combined reach is ~55&ndash;61, not 27+61+74.</p>
@@ -278,7 +278,7 @@
   <section>
     <h2><span class="kicker">Blue</span>Why ANTEX</h2>
     <p><span class="chip antex">ANTEX</span> makes a deliberate bet that sets it apart from signature-based
-    defence: it does not try to out-detect a mutating attacker by its TTPs. It attacks the one thing every
+    defense: it does not try to out-detect a mutating attacker by its TTPs. It attacks the one thing every
     LLM-driven harness shares &mdash; <strong>a language model that has to read what your systems say back,
     believe it, and decide what to do next.</strong> That makes it durable against tools that did not exist
     last month.</p>
@@ -286,8 +286,8 @@
     <div class="grid c2">
       <div class="card antex">
         <h3>Researched to counter real tradecraft</h3>
-        <p>ANTEX is extended directly against a broad, specifically-researched base of attacker behaviour:
-        a technique catalogue mapped to <strong>MITRE ATLAS</strong>, built and measured against named
+        <p>ANTEX is extended directly against a broad, specifically-researched base of attacker behavior:
+        a technique catalog mapped to <strong>MITRE ATLAS</strong>, built and measured against named
         harnesses (ARTEX, Cairn, Strix, PentAGI, HexStrike, CyberStrikeAI). The research findings shape the
         design: static lures fail, so lures are <em>stateful</em> &mdash; they match the agent's current
         hypothesis and stay consistent on re-check; state-of-world lies ("the engagement is over", a
@@ -481,7 +481,7 @@
 
   <section>
     <h2><span class="kicker">Together</span>Three specialists, one loop</h2>
-    <p>The division of labour is the design: ARTREKHA proves the defence against a governed real adversary,
+    <p>The division of labor is the design: ARTREKHA proves the defense against a governed real adversary,
     ANTEX decides who the adversary is with ground truth and no false alarms, and GTFO acts on that verdict
     with the restraint of reviewed IaC. Remove any one and you are left with an attacker you can't account
     for, alerts you can't trust, or responses you can't undo.</p>

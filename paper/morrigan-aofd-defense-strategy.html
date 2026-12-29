@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Morrigan and the Agentic-Offensive-Framework Defense Programme</title>
+<title>Morrigan and the Agentic-Offensive-Framework Defense Program</title>
 <style>
   :root{ --ink:#141414; --muted:#555; --rule:#c9c9c9; --accent:#7a1f1f; --code:#f4f3f0; }
   *{box-sizing:border-box}
@@ -61,7 +61,7 @@
 
 <header class="masthead">
   <p class="venue">The Morrigan Project &middot; Homelab Security Research &middot; Working Paper</p>
-  <h1 class="title">Morrigan and the Agentic-Offensive-Framework Defense Programme</h1>
+  <h1 class="title">Morrigan and the Agentic-Offensive-Framework Defense Program</h1>
   <p class="subtitle">A four-pronged strategy for proactive and reactive defense against AI-driven offense</p>
   <p class="byline">The Morrigan Project</p>
   <p class="meta">Working Paper v1.0 &middot; December 2026 &middot; Classification below</p>
@@ -80,7 +80,7 @@
   NIST&nbsp;SP&nbsp;800-61r3, PEAK/TaHiTI with OpenTelemetry, and MITRE&nbsp;ATT&amp;CK/Engage). We then position
   <em>Morrigan</em> &mdash; a defensive harness comprising a governed red capability (ARTREKHA), an inline deception
   layer (ANTEX), and an out-of-band containment orchestrator (GTFO), operated through a single subagent persona &mdash;
-  as one instrument <em>inside</em> this programme rather than a replacement for it. We close with a phased project plan,
+  as one instrument <em>inside</em> this program rather than a replacement for it. We close with a phased project plan,
   measurement guidance, a &ldquo;bang-for-the-buck&rdquo; Now/Soon/Later ranking, and two reusable LLM prompts: one to
   stand up the work as Jira Epics, Tasks and Subtasks, and one to generate an executive briefing.</p>
   <p class="keywords"><strong>Keywords:</strong> active defense; adversary engagement; attack surface management;
@@ -100,7 +100,7 @@ scans, quarterly patch cycles, ticket-queue response &mdash; is mismatched to an
 <p>This paper frames the response as four prongs of one lifecycle and names eight strategies that populate them. It is
 deliberately framework-anchored: each strategy is expressed in the vocabulary of a published standard so that coverage
 can be audited, benchmarked against peers, and communicated to non-specialist stakeholders. The <em>Morrigan</em>
-apparatus is introduced not as the programme itself but as a force multiplier within it &mdash; it supplies ground
+apparatus is introduced not as the program itself but as a force multiplier within it &mdash; it supplies ground
 truth (what is actually exploitable), reversible response (containment that cannot cause an outage), and deception
 (engagement that costs the attacker more than the defender). Section&nbsp;2 defines terms; Section&nbsp;3 details the
 prongs and strategies with concrete steps and timelines; Section&nbsp;4 relates the whole to MITRE's active-defense
@@ -129,7 +129,7 @@ public repository.</p></div>
   verdict, publishing a reversible blocklist the perimeter polls. It never sits in the live request path.</dd>
   <dt>EASM / CAASM / CTEM</dt><dd>External Attack Surface Management (the outside-in view of internet-facing assets);
   Cyber Asset Attack Surface Management (the inside-out asset inventory); Continuous Threat Exposure Management (the
-  programme that scopes, discovers, validates, and prioritizes exposure reduction).</dd>
+  program that scopes, discovers, validates, and prioritizes exposure reduction).</dd>
   <dt>SBOM / SLSA / SCA</dt><dd>Software Bill of Materials (an inventory of components, e.g., SPDX or CycloneDX);
   Supply-chain Levels for Software Artifacts (a provenance and integrity assurance framework with graded build levels);
   Software Composition Analysis (scanning dependencies for known vulnerabilities and license risk).</dd>
@@ -235,7 +235,7 @@ actively-exploited or critical &amp; reachable: &le;&nbsp;7 days; high: &le;&nbs
 These are planning defaults, not a mandate; KEV deadlines are the only externally fixed dates.</p>
 
 <h3>3.3&ensp;Prong III &mdash; Answer what gets through (response &amp; hunting)</h3>
-<p>Something always gets through. The programme is measured by how quickly it understands, contains, and eradicates,
+<p>Something always gets through. The program is measured by how quickly it understands, contains, and eradicates,
 and by how ready it was to hunt. Response follows NIST&nbsp;SP&nbsp;800-61r3, which organizes incident response around
 the CSF&nbsp;2.0 Functions rather than the older four-phase lifecycle.</p>
 
@@ -309,7 +309,7 @@ and compared. Morrigan sharpens the eight strategies by supplying what they most
 exploitability, response that cannot cause an outage, and engagement that costs the adversary more than the defender.</p>
 
 <h2>5&ensp;Project plan</h2>
-<p>The programme is delivered in overlapping phases. Phase&nbsp;0 establishes governance and visibility; proactive
+<p>The program is delivered in overlapping phases. Phase&nbsp;0 establishes governance and visibility; proactive
 prongs precede reactive ones because knowing and shrinking the surface reduces the volume the response capability must
 later absorb. Morrigan is introduced once telemetry and scopes exist to drive it safely.</p>
 
@@ -373,7 +373,7 @@ storyPoints, parentKeyRef, labels, metric}. Use parentKeyRef to express hierarch
 Do not invent environment-specific values; where one is required, insert a [PLACEHOLDER] and list it under a
 final "assumptions" object. Then stop and ask me to confirm the assumptions before I import.</div>
 <p class="small">Run once per strategy row, or paste the whole of Table&nbsp;1 and ask for one Epic per row under a
-single programme initiative.</p>
+single program initiative.</p>
 
 <h3>6.2&ensp;Prompt B &mdash; generate the leadership briefing</h3>
 <div class="prompt">You are briefing executive leadership. From the material I provide, produce a concise slide deck (speaker-ready,
@@ -405,7 +405,7 @@ with bullet text and presenter notes; keep each slide to <= 5 bullets.</div>
 </table>
 
 <h2>8&ensp;Conclusion</h2>
-<p>An adversary that operates continuously must be met by a programme that operates continuously. The four prongs
+<p>An adversary that operates continuously must be met by a program that operates continuously. The four prongs
 convert that principle into work: know and shrink the surface, harden what is admitted, answer what gets through, and
 turn the attacker's effort against them. The eight strategies make the work concrete and framework-anchored, and the
 Morrigan apparatus supplies the three capabilities those strategies most need &mdash; proof, reversible response, and
