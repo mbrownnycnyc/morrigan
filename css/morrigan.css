@@ -14,7 +14,10 @@
   --maxw:1000px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth; scroll-padding-top:80px}
+html{scroll-behavior:smooth; scroll-padding-top:80px; scroll-snap-type:y proximity}
+/* gentle snap to each major section start; proximity so long sections never trap the scroll */
+main section, .hero{scroll-snap-align:start}
+@media (max-width:760px){html{scroll-snap-type:none}}
 body{
   margin:0; background:var(--ink); color:var(--body);
   font-family:var(--sans); font-size:19px; line-height:1.62;
