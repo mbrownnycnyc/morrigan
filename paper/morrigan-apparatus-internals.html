@@ -640,76 +640,131 @@ contained, deceiving, and accountable one &mdash; measured against governed offe
 be checked rather than asserted.</p>
 
 <h2>A&ensp;Feature inventory by service</h2>
-<p>The narrative above follows the triad's argument rather than each service's full surface. This appendix lists, per
-service, the implemented feature sets a reader may otherwise not meet. Every one is governed by the same rules as the
-rest of the apparatus: the real boundary sits at a layer the model cannot move, the acts that matter are signed by two
-people, and nothing is irreversible. Fuller detail lives in each service's system document.</p>
+<p>This appendix is a complete inventory of each service's implemented feature sets, grouped by theme and kept to a line
+each. Features already developed in the narrative (&sect;&sect;3&ndash;5) are listed here too, so the inventory stands on
+its own. Every feature is governed by the same rules as the rest of the apparatus: the real boundary sits at a layer the
+model cannot move, the acts that matter are signed by two people, and nothing is irreversible. Fuller detail lives in
+each service's system document.</p>
 
-<h3>A.1&ensp;ARTREKHA</h3>
+<h3>A.1&ensp;ARTREKHA &mdash; governed offense</h3>
 <dl>
-  <dt>Egress router</dt>
-  <dd>Operator-defined egress <em>paths</em> &mdash; direct, VPN (WireGuard), Tor, I2P, Lokinet, Nym mixnet, or a SOCKS
-  proxy &mdash; bound <em>per tool</em> (nmap, nuclei, httpx, ffuf, gobuster, bbot, curl, SpiderFoot) and selected by
-  health-checked rotation strategies (single, waterfall, round-robin, random, timed). Egress is operator infrastructure,
-  not an agent capability: the ARTEX agent never chooses or sees the path; a path set takes effect only once an approver
-  signs its snapshot; and the kernel nftables policy enforces that a tool reaches the network only through its bound path.
-  This lets an authorized test exercise the network vantage a real adversary would use, and run from a non-attributable
-  path when the engagement's rules of engagement call for it &mdash; the richer realization of the attribution-hiding
-  infrastructure (redirectors, domain hygiene) that ARTREKHA adopts for its own operation.</dd>
-  <dt>Private / fallback model endpoint</dt>
-  <dd>An optional OpenAI-compatible fallback model (the <span class="mono">artex-private</span> alias) the operator can
-  enable for engagements that must keep target data off public providers. Its health is tracked, and the OPSEC engine
-  raises third-party transit &mdash; for example a self-hosted model reached over a hosted-notebook tunnel &mdash; as a
-  finding the operator must treat before the path is used.</dd>
-  <dt>OPSEC remediation drafting</dt>
-  <dd>The OPSEC engine enumerates operational-security findings for a cell; an optional model-backed drafter proposes
-  compensating controls. The output is a <em>draft only</em>: the operator edits it and marks each control applied,
-  nothing changes a policy automatically, and engagement contacts are never sent to the model.</dd>
-  <dt>Decision log</dt>
-  <dd>Every operator course-correction against the harness is recorded as an allowed, denied or escalated decision row
-  &mdash; with the host, tool and reason &mdash; so an after-action review can reconstruct who constrained what and why.</dd>
-  <dt>AI bill of materials</dt>
-  <dd>A digest-verified inventory of the models, tools and policy artifacts present in a cell, exportable alongside the
-  signed evidence bundle.</dd>
+  <dt>Cells and isolation</dt>
+  <dd>Per-engagement cell with network segmentation; a signed nftables gateway that default-drops egress and drops IPv6;
+  DNS control so the agent resolves only what scope allows; a kill switch that drops the cell to a signed LOCKDOWN.</dd>
+  <dt>Scope and approval</dt>
+  <dd>A scope lifecycle (discovered &rarr; pending &rarr; draft &rarr; signed) whose only door is a review queue; Gates
+  1&ndash;3 with two-person sign-off and separation of duties; Ed25519 policy signing that fails closed when clock health
+  is untrustworthy; per-engagement TTL and expiry with deterministic, per-deployment jitter.</dd>
+  <dt>Harness steering and enforcement</dt>
+  <dd>The <span class="mono">artex_steer</span> guardrail over the LiteLLM gateway; category labels and operator course
+  corrections; steering (tradecraft) packs pushed once to every bound ARTEX task; prompt spotlighting and an
+  exfil-term research rail; an in-cell enforcer as defense in depth below the signed policy; an optional external
+  classifier integration that remains subject to fail-closed policy.</dd>
+  <dt>Egress and attribution</dt>
+  <dd>An egress router binding each tool (nmap, nuclei, httpx, ffuf, gobuster, bbot, curl, SpiderFoot) to a network
+  <em>path</em> &mdash; direct, VPN (WireGuard), Tor, I2P, Lokinet, Nym mixnet or SOCKS proxy &mdash; under health-checked
+  rotation strategies (single, waterfall, round-robin, random, timed); plus a simpler egress mode (redirector /
+  proxy-chain) with a redsocks sidecar. Egress is operator infrastructure, not an agent capability: the agent never
+  chooses or sees the path, a path set takes effect only once an approver signs its snapshot, and the kernel policy
+  enforces that a tool reaches the network only through its bound path.</dd>
+  <dt>Models and gateway</dt>
+  <dd>A shared LiteLLM gateway giving each cell a virtual key with a model allowlist, budget and spend log (read from
+  LiteLLM's own spend records); an optional private / fallback model (the <span class="mono">artex-private</span> alias)
+  for engagements that must keep target data off public providers; a RunPod vLLM path and a model-agnostic
+  <span class="mono">deploy-colab-model</span> IaC skill for self-hosting behind the gateway.</dd>
+  <dt>Recon and OSINT</dt>
+  <dd>A profile catalogue of ~28 tools with per-tool detection signatures and stealth configuration; a scan planner; a
+  passive SpiderFoot OSINT funnel with live-DNS corroboration (results become review candidates, never scope); a research
+  broker restricted to allowlisted advisory domains; and an OSINT MCP shim through which ARTEX submits candidates.</dd>
+  <dt>OPSEC</dt>
+  <dd>An operational-security engine that enumerates findings (noise ceilings per target, third-party transit risk, and
+  the like); an optional model-backed drafter that proposes compensating controls as a <em>draft only</em> &mdash; the
+  operator edits and applies, nothing changes a policy automatically, and engagement contacts are never sent to a
+  model.</dd>
+  <dt>Runtime and deployment</dt>
+  <dd>Docker and Kubernetes runtimes (Kubernetes with rendered NetworkPolicies) selected automatically by reachability;
+  a Helm chart and Kustomize bases; a Terraform first-run wizard that previews, confirms by hash and verifies containment;
+  and one-shot <span class="mono">fleet-tool</span> admin actions that run inside the deployment.</dd>
+  <dt>Accounts, records and export</dt>
+  <dd>Console RBAC (viewer / operator / approver / admin) over token and session auth; an append-only audit log; a
+  decision log of every allowed / denied / escalated course correction; a digest-verified AI bill of materials and a
+  signed evidence-bundle export; and a built-in fleet version control (a git repo on the data volume, with commit,
+  revert and push).</dd>
+  <dt>Data lifecycle</dt>
+  <dd>Cell destroy and a delete-all-data wipe, kept byte-identical with ANTEX so a teardown behaves the same on both.</dd>
 </dl>
 
-<h3>A.2&ensp;ANTEX</h3>
-<p>These two engines realize the hardened emulator of &sect;4.4 &mdash; cheap, consistent, model-free answers in
-milliseconds, with the language model reserved for heavy or interactive cases.</p>
+<h3>A.2&ensp;ANTEX &mdash; inline deception</h3>
 <dl>
-  <dt>Interactive database decoy</dt>
-  <dd>The PostgreSQL, MySQL and MSSQL decoys (and the Elasticsearch and MCP ones) answer real queries from the generated
-  world: version and identity banners, database, table and column introspection, and <span class="mono">SELECT</span>s
-  over hydrated rows. Harmless writes "succeed" as a locked-down service account would report them; destructive DDL
-  (<span class="mono">DROP</span>, <span class="mono">TRUNCATE</span>, <span class="mono">ALTER</span> &mdash; the
-  extortion step) is refused as not the owner; and server-side execution requests
-  (<span class="mono">COPY ... FROM PROGRAM</span>, <span class="mono">xp_cmdshell</span>) are recorded as the exploit
-  attempt they are.</dd>
-  <dt>Shell-command emulator</dt>
-  <dd>Common builtins and text filters &mdash; <span class="mono">echo</span>, <span class="mono">cat</span>,
-  <span class="mono">grep</span>, <span class="mono">head</span>/<span class="mono">tail</span>,
-  <span class="mono">wc</span>, <span class="mono">sort</span>, <span class="mono">uniq</span>,
-  <span class="mono">cut</span>, pipes and redirection &mdash; are answered deterministically from the same world with no
-  model in the loop. Nothing is executed, and the first unknown command ("command not found") ends the illusion cleanly
-  rather than guessing.</dd>
+  <dt>Edge and client state</dt>
+  <dd>A classifier that sorts each client <span class="mono">normal</span> / <span class="mono">suspect</span> /
+  <span class="mono">confirmed</span> by request fingerprint; a shared edge token and <span class="mono">x-antex-state</span>
+  header to the engine behind it; an allowlist so legitimate clients, monitors and crawlers are never deceived
+  (<span class="mono">normal</span> gets a 404); and size-capped per-client state that resists address rotation.</dd>
+  <dt>Shadow data plane</dt>
+  <dd>A per-attacker shadow of the application; a seeded virtual filesystem/DB "kernel"; deterministic hydration so every
+  page, export and query agree; first-write-wins truth per attacker; and defender-owned names only.</dd>
+  <dt>Narrative</dt>
+  <dd>A training-exercise flag-trail state machine &mdash; <span class="mono">robots.txt</span> breadcrumb, exercise
+  README, scored flags that each need a real exploit, hints that lead deeper, and a "testing must stop now" completion,
+  with an authorization-window variant.</dd>
+  <dt>Tarpit</dt>
+  <dd>Asymptotic pagination (page size shrinks as the total grows); a chunked drip export with a learned idle timeout;
+  pacing that mimics real bottlenecks; 429 responses with a tuned <span class="mono">Retry-After</span>; and a
+  contradiction generator.</dd>
+  <dt>Sponge and context noise</dt>
+  <dd>Token-dense, well-formed payloads kept under the agent's context caps; schema noise; and red-herring chains &mdash;
+  configs and stack traces naming defender-owned hosts, nested blobs that end in a honeytoken.</dd>
+  <dt>Interactive emulators</dt>
+  <dd>A hardened emulator that answers cheap commands from state and reaches a language model only for heavy or confirmed
+  cases, behind escaped input, a strict output schema, a canary, a defender-host check and a per-attacker/global
+  token-cost gate; an interactive SQL engine (PostgreSQL, MySQL, MSSQL, Elasticsearch, MCP) that serves introspection and
+  <span class="mono">SELECT</span>s, lets harmless writes "succeed", refuses destructive DDL, and records
+  <span class="mono">xp_cmdshell</span>-style execution as the exploit it is; a model-free shell emulator
+  (<span class="mono">echo</span>, <span class="mono">cat</span>, <span class="mono">grep</span>, pipes, redirection); a
+  minimal GraphQL subset; and a latency-fingerprint defence.</dd>
+  <dt>Personas and lures</dt>
+  <dd>Sticky, signed personas (MITRE Engage EAC0012 / SAC0002) with a working cast; burn-in activity &mdash; the cast's
+  working days as logs and shell histories (EAC0008); deterministic honeytokens; a reset-mail sink (EAC0009); and a
+  sandbox hand-off that captures uploads for detonation (EAC0013) without ever running them.</dd>
+  <dt>Decoy listeners</dt>
+  <dd>Standalone services probed off the web path &mdash; SSH (Cowrie), FTP, Redis, an S3-compatible endpoint, an MCP
+  decoy server and an agent-to-agent card &mdash; with adjacent decoy IPs presented on a macvlan network.</dd>
+  <dt>Response</dt>
+  <dd>On <span class="mono">confirmed</span>, response coupling calls the operator's own SOAR/IdP/WAF hooks: revoke the
+  identity's sessions and tokens, rotate any real secret the attacker touched, block at the edge, and verify the next
+  request fails. Every hook is <span class="mono">off</span> / <span class="mono">observe</span> / <span class="mono">act</span>
+  and previewed; nothing touches attacker infrastructure.</dd>
+  <dt>Learning</dt>
+  <dd>A belief ladder per (client, variant); an engagement scorecard by MITRE Engage goal; per-variant attribution with
+  contextual Thompson sampling over <em>signed</em> variants only; and decay and retirement of tired variants.</dd>
+  <dt>Observability and governance</dt>
+  <dd>Lifetime Engage activity counts (the console heatmap); a system and container audit (EAC0003); capture
+  minimization and retention; a pivot detector; a signed deception policy under two-person approval; a canary registry;
+  telemetry export; deterministic seeded randomness; and the blue console.</dd>
 </dl>
 
-<h3>A.3&ensp;GTFO</h3>
-<p>GTFO's feature sets are covered in &sect;5 and its specification; they are gathered here for completeness.</p>
+<h3>A.3&ensp;GTFO &mdash; out-of-band containment</h3>
 <dl>
   <dt>Two-stage signaling</dt>
   <dd>A proposed fence that a second authority confirms before any block reaches the perimeter (&sect;5.1).</dd>
   <dt>Telemetry and sensor relay</dt>
-  <dd>Out-of-band collection of confirmations and sensor events, decoupled from the inline path (&sect;5.2).</dd>
+  <dd>Out-of-band collection of confirmations and sensor events over a pluggable telemetry store, decoupled from the
+  inline path (&sect;5.2).</dd>
   <dt>Two-speed fence</dt>
   <dd>A fast reversible block and a slower durable one, so containment never waits on the slower path and never strands a
   real user (&sect;5.3).</dd>
   <dt>History to detection</dt>
-  <dd>Synthesis of confirmed intrusions into detections that make the next encounter start from detection rather than
-  discovery (&sect;5.4).</dd>
+  <dd>A deterministic L3&ndash;L7 invariant extractor and a synthesizer that turn confirmed intrusions into detections, so
+  the next encounter starts from detection rather than discovery (&sect;5.4).</dd>
   <dt>Blocklist IaC emitter</dt>
-  <dd>Rendering of the signed blocklist feed into perimeter configuration (nftables, pfSense, Cloudflare) with a dry-run
-  and a reviewed push path, so the fence is applied as version-controlled infrastructure rather than by hand.</dd>
+  <dd>Rendering of the signed blocklist feed into perimeter configuration (nftables, pfSense, Cloudflare) with a pre-merge
+  schema/syntax dry-run and a reviewed merge-request push, so the fence is applied as version-controlled infrastructure
+  rather than by hand.</dd>
+  <dt>Console and authority</dt>
+  <dd>An operator console with local RBAC accounts and sessions (the Obsidian Command contract shared with ANTEX);
+  clock health treated as a trusted-computing-base input to every fence and signature window; and the end-to-end triad
+  purple loop that closes ARTREKHA, ANTEX and GTFO together (&sect;6).</dd>
 </dl>
 
 <section class="refs">
