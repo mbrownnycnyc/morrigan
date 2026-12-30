@@ -141,6 +141,10 @@ code{font-family:var(--mono); font-size:.82em; background:rgba(216,208,197,.07);
 .chip.artrekha{color:#fca5a5; border-color:#dc262655} .chip.artex{color:#fcd34d; border-color:#f59e0b55}
 .chip.ext{color:#6ee7b7; border-color:#10b98155}
 
+/* source-repository links */
+.srcline{margin-top:18px}
+.srcline a{font-family:var(--mono); font-size:12px; letter-spacing:.12em; text-transform:uppercase}
+
 /* prong banners */
 .prong{border:1px solid var(--line); border-radius:3px; padding:22px 24px; margin:18px 0; background:rgba(216,208,197,.02); border-left:3px solid var(--c,var(--antex))}
 .prong .num{font-family:var(--mono); font-size:12px; color:var(--c); letter-spacing:.2em}
