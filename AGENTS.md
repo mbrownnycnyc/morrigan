@@ -63,6 +63,11 @@ environment specifics and emit generic, fill-in IaC/scope templates — they mus
 values into the repos. The `*-runbook` skills can build a human PDF runbook when the operator wants
 one.
 
+One umbrella-level skill lives here rather than in a product repo: `.claude/skills/jira-smart-epic/`
+plans the defense program as a Jira Epic/Task/Sub-task tree. It is the governed path behind Prompt A
+of `paper/morrigan-aofd-defense-strategy.pdf` — point it at one row of the strategy table, or the
+whole AOF-D program, and it writes a prong-labeled S.M.A.R.T. backlog with cited research.
+
 ## When to stop and ask
 Unclear authorization for a target; a destructive or outward action not yet confirmed; a discovery
 result that contradicts what the operator told you; or any situation where proceeding would write a

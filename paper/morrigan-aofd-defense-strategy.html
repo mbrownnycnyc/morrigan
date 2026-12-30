@@ -383,6 +383,15 @@ higher-investment, not lower-value.</p>
 operator will review all output before acting; neither prompt should be wired to take action autonomously.</p>
 
 <h3>6.1&ensp;Prompt A &mdash; stand up the work in Jira (Epics / Tasks / Subtasks)</h3>
+<p class="small" style="margin-top:0"><strong>If an agent with the <code>jira-smart-epic</code> skill is available</strong> (it ships in the Morrigan
+repository under <code>.claude/skills/jira-smart-epic/</code>), prefer it to pasting this prompt by hand. The skill writes the
+same Epic&nbsp;&rarr;&nbsp;Task&nbsp;&rarr;&nbsp;Subtask tree directly into Jira in a fixed S.M.A.R.T. form &mdash; Epics with
+OBJECTIVE/SPECIFIC/MEASURABLE/ACHIEVABLE/RELEVANT/TIME-BOUND, Tasks with GOAL/DONE&nbsp;WHEN/REFERENCES, Subtasks with
+STEPS/DONE&nbsp;WHEN &mdash; and it is built for this program: its default task list is the four prongs and their strategies,
+its research briefs cite the same public frameworks this paper is anchored to (EASM/CTEM, CISA&nbsp;KEV, EPSS, SSVC, MITRE
+ATT&amp;CK/Engage, OWASP&nbsp;LLM &amp; Agentic), and it validates and reviews the plan before any write, then reads each issue
+back. Point it at one strategy row from Table&nbsp;1 (or the whole table) and it runs the breakdown below as a governed,
+reviewed workflow. The prompt here is the fallback for when no Jira interface is reachable.</p>
 <div class="prompt">You are a program manager for a security engineering team. Using the strategy below, produce a complete
 Jira work breakdown as structured output.
 

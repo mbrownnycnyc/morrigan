@@ -41,19 +41,10 @@
     <h1>How the apparatus is built</h1>
     <p class="lede">
       Three systems, three dispositions &mdash; inline, out-of-band, and governed-adversary &mdash; wired
-      so that detection, containment and proof stay in separate blast radii. The arrangement is driven
-      by a single core invariant, stated first because everything else follows from it.
+      so that detection, containment and proof stay in separate blast radii, and a fault in any one of them
+      can never take the protected origin down.
     </p>
   </section>
-
-  <div class="callout stop">
-    <h4>Core invariant &mdash; GTFO never sits inline</h4>
-    <p>ANTEX owns client state. GTFO acts <em>only</em> on ANTEX signals, out of band. Nothing in the
-    containment path sits between a real client and the protected service, so a fault, a flood, or a bad
-    rule in the response system can never take the origin down. Detection is inline; action is beside the
-    road, reading a feed. This separation is the reason the apparatus can be aggressive about containment
-    without risking availability.</p>
-  </div>
 
   <div class="callout">
     <h4>Read the internals in depth</h4>
@@ -62,7 +53,7 @@
     and GTFO's two-speed fence and synthesizer &mdash; is in
     <a href="paper/morrigan-apparatus-internals.pdf"><strong>Inside the Morrigan Apparatus</strong> (PDF)</a>.
     For the strategy it serves, see
-    <a href="paper/morrigan-aofd-defense-strategy.pdf">Morrigan &amp; the AOF-D program</a>.</p>
+    <a href="four-prongs.html">the four prongs of AOF-D</a>.</p>
   </div>
 
   <!-- ===================== TOPOLOGY ===================== -->
@@ -176,7 +167,7 @@
   </section>
 
   <section id="artrekha">
-    <h2><span class="kicker">System 1 &middot; red, governed</span>ARTREKHA &mdash; governed fleet &amp; harness</h2>
+    <h2><img class="sysmark" src="assets/logo/artrekha-white-256.png" alt="" width="54" height="54"><span class="kicker">System 1 &middot; red, governed</span>ARTREKHA &mdash; governed fleet &amp; harness</h2>
     <p>ARTREKHA is how the defense is proven. It drives <span class="chip artex">ARTEX</span>, the attack
     agent, against the apparatus continuously &mdash; but every action is bounded by signed authorization, so
     the adversary is real without being a liability.</p>
@@ -201,7 +192,7 @@
   </section>
 
   <section id="antex">
-    <h2><span class="kicker">System 2 &middot; blue, inline</span>ANTEX &mdash; deception &amp; edge inspection</h2>
+    <h2><img class="sysmark" src="assets/logo/antex-white-256.png" alt="" width="54" height="54"><span class="kicker">System 2 &middot; blue, inline</span>ANTEX &mdash; deception &amp; edge inspection</h2>
     <p>ANTEX is the only thing that touches live traffic to the protected surface. It is a layer-7
     reverse layer that inspects every request, decides the caller's state, and serves accordingly.</p>
     <div class="grid c2">
@@ -223,7 +214,7 @@
   </section>
 
   <section id="gtfo">
-    <h2><span class="kicker">System 3 &middot; purple, out of band</span>GTFO &mdash; governed threat fence orchestrator</h2>
+    <h2><img class="sysmark" src="assets/logo/gtfo-white-256.png" alt="" width="54" height="54"><span class="kicker">System 3 &middot; purple, out of band</span>GTFO &mdash; governed threat fence orchestrator</h2>
     <p>GTFO is the response system, and it is deliberately boring by design: it never sits inline, it holds
     no opinion of its own about who is bad, and it acts only on an ANTEX verdict.</p>
     <div class="grid c2">
@@ -380,8 +371,8 @@
 
 <footer>
   <div class="wrap">
+    <span class="foot-brand">MORRIGAN &mdash; the glue that carries ARTREKHA, ANTEX and GTFO.</span>
     <span class="toc"><a href="why.html">Why</a> &middot; <a href="architecture.html">Architecture</a> &middot; <a href="threat-landscape.html">Threat landscape</a></span>
-    <span>Inline detection &bull; out-of-band action &bull; governed proof</span>
   </div>
 </footer>
 

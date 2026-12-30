@@ -1,0 +1,28 @@
+[
+  {
+    "id": "D1",
+    "source": "wiki",
+    "operation": "search pages",
+    "query": "title contains \"SaaS Integration\"",
+    "count": 1,
+    "truncated": false,
+    "total": 1,
+    "observedAt": "2026-12-17T14:02:11Z",
+    "error": null,
+    "note": "Existing standards that set vendor requirements",
+    "finding": "The SaaS Integration standard sets the vendor requirements."
+  },
+  {
+    "id": "D2",
+    "source": "identity provider",
+    "operation": "list guest accounts",
+    "query": "",
+    "count": 50,
+    "truncated": false,
+    "total": 50,
+    "observedAt": "2026-12-17T15:10:40Z",
+    "error": null,
+    "note": "Guest accounts and their MFA state",
+    "finding": "40 enabled guests, 30 without MFA. 10 disabled guests keep permissions."
+  }
+]
