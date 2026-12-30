@@ -238,6 +238,18 @@
   </section>
 
 </div>
+
+  <section class="frieze-wrap">
+    <div class="frieze" data-lens>
+      <img class="base" src="assets/engraving/frieze.jpg" alt="Panoramic engraved frieze of figures and creatures emerging from smoke">
+      <img class="reveal" src="assets/engraving/frieze.jpg" alt="" aria-hidden="true">
+    </div>
+    <div class="endnote">
+      <p class="q">&ldquo;We choose to go to the moon in this decade and do the other things, not because they are easy, but because they are hard, because that goal will serve to organize and measure the best of our energies and skills, because that challenge is one that we are willing to accept, one we are unwilling to postpone, and one which we intend to win, and the others, too.&rdquo;</p>
+      <p class="by">John F. Kennedy &middot; 1962</p>
+      <p class="sys">Morrigan &middot; ARTREKHA &middot; ANTEX &middot; GTFO</p>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -247,5 +259,6 @@
   </div>
 </footer>
 
+<script>document.querySelectorAll('.frieze[data-lens]').forEach(function(l){l.addEventListener('mousemove',function(e){var r=l.getBoundingClientRect();l.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');l.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%');});});</script>
 </body>
 </html>
