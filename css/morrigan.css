@@ -121,6 +121,7 @@ code{font-family:var(--mono); font-size:.82em; background:rgba(216,208,197,.07);
 .card.antex{border-top:2px solid var(--antex)} .card.gtfo{border-top:2px solid var(--gtfo)}
 .card.artrekha{border-top:2px solid var(--artrekha)} .card.artex{border-top:2px solid var(--artex)}
 .card.morrigan{border-top:2px solid var(--bone-dim)}
+.card.base{border-top:2px solid var(--bone-dim)}
 .card .seq{font-family:var(--mono); font-size:11px; letter-spacing:.14em; color:var(--faint); display:block; margin-bottom:4px}
 .card .role{font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--faint)}
 

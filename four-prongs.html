@@ -96,7 +96,7 @@
         passive discovery from DNS, WHOIS and certificate-transparency; reconcile the outside view (EASM) against an
         internal inventory (CAASM/CMDB); retire shadow and legacy assets; validate which exposures are actually
         reachable and hand those to Prong II.<br><strong>Cadence:</strong> discovery continuous, reconciliation weekly.</p></div>
-      <div class="card"><h3>2 &middot; SaaS exposure &amp; risk management</h3>
+      <div class="card base"><h3>2 &middot; SaaS exposure &amp; risk management</h3>
         <p>Watch SaaS configuration and the third-party apps bolted onto it.<br><strong>Steps:</strong> connect
         <strong>SSPM</strong> through vendor APIs; baseline settings against CIS/vendor benchmarks; review OAuth grants
         and revoke over-broad scopes; alert on every new integration; carry vendor risk (TPRM) and identity threat
@@ -119,7 +119,7 @@
     unpatched service. This prong controls what enters the build and compresses the time between "a vulnerability
     exists" and "it no longer matters."</p>
     <div class="grid c2">
-      <div class="card"><h3>3 &middot; Third-party dependency ingress</h3>
+      <div class="card base"><h3>3 &middot; Third-party dependency ingress</h3>
         <p>Govern libraries and container images at the door.<br><strong>Steps:</strong> generate an <strong>SBOM</strong>
         (SPDX/CycloneDX) at build time rather than scanning the finished image &mdash; build-time capture catches
         transitive and multi-stage dependencies a post-hoc scan misses; run SCA on dependencies and images; pin to
@@ -150,7 +150,7 @@
     Revision&nbsp;3</strong> (2025), which organizes incident response around the CSF&nbsp;2.0 functions
     (Govern, Identify, Protect, Detect, Respond, Recover) rather than the old four-phase lifecycle.</p>
     <div class="grid c2">
-      <div class="card"><h3>5 &middot; Time to analysis</h3>
+      <div class="card antex"><h3>5 &middot; Time to analysis</h3>
         <p>Shorten "what is happening."<br><strong>Steps:</strong> pre-stage detections and runbooks; centralize
         telemetry; triage against known-good baselines; enrich with ANTEX verdicts so an alert carries intent, not just
         a signature. <em>Detect &rarr; Respond (NIST 800-61r3).</em></p></div>
@@ -158,11 +158,11 @@
         <p>Shorten "make it stop."<br><strong>Steps:</strong> pre-authorize reversible containment; automate on a confirmed
         verdict. GTFO opens an out-of-band fence and publishes it to a feed the perimeter polls &mdash; sub-minute, and
         never in the live request path. <em>Respond (NIST 800-61r3).</em></p></div>
-      <div class="card"><h3>7 &middot; Time to eradication</h3>
+      <div class="card artrekha"><h3>7 &middot; Time to eradication</h3>
         <p>Shorten "get it out, for good."<br><strong>Steps:</strong> use attacker profiles from the synthesizer to find
         every foothold; eradicate; then re-run ARTREKHA to <em>verify</em> the path is closed before you call it done.
         <em>Respond &rarr; Recover (NIST 800-61r3).</em></p></div>
-      <div class="card"><h3>8 &middot; Hunting preparedness &amp; observability</h3>
+      <div class="card gtfo"><h3>8 &middot; Hunting preparedness &amp; observability</h3>
         <p>Be ready before the alert.<br><strong>Steps:</strong> build baselines and run hypothesis-driven, baseline and
         model-assisted hunts (<strong>PEAK</strong>: Prepare, Execute, Act with Knowledge); fold threat intelligence into
         scoping (<strong>TaHiTI</strong>); instrument with <strong>OpenTelemetry</strong> so traces and metrics are
