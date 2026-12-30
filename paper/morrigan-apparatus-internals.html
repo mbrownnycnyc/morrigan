@@ -134,6 +134,10 @@
     <li class="secn">6&ensp;How the triad closes the loop</li>
     <li class="secn">7&ensp;Properties that hold across the apparatus</li>
     <li class="secn">8&ensp;Conclusion</li>
+    <li class="secn">A&ensp;Feature inventory by service</li>
+    <li class="sub">A.1&ensp;ARTREKHA</li>
+    <li class="sub">A.2&ensp;ANTEX</li>
+    <li class="sub">A.3&ensp;GTFO</li>
     <li class="secn">References</li>
   </ol>
   <div class="figs"><b>Figures.</b> 1 Triad data-flow &middot; 2 Enforcement layers &middot; 3 Scope lifecycle &middot; 4 Published results &middot; 5 Client-population sankey</div>
@@ -634,6 +638,79 @@ security boundary by argument alone. Each places its real boundary at a layer th
 matter with two people, and leaves everything reversible. That is the whole apparatus: not a smarter agent, but a
 contained, deceiving, and accountable one &mdash; measured against governed offense so that the claims in this report can
 be checked rather than asserted.</p>
+
+<h2>A&ensp;Feature inventory by service</h2>
+<p>The narrative above follows the triad's argument rather than each service's full surface. This appendix lists, per
+service, the implemented feature sets a reader may otherwise not meet. Every one is governed by the same rules as the
+rest of the apparatus: the real boundary sits at a layer the model cannot move, the acts that matter are signed by two
+people, and nothing is irreversible. Fuller detail lives in each service's system document.</p>
+
+<h3>A.1&ensp;ARTREKHA</h3>
+<dl>
+  <dt>Egress router</dt>
+  <dd>Operator-defined egress <em>paths</em> &mdash; direct, VPN (WireGuard), Tor, I2P, Lokinet, Nym mixnet, or a SOCKS
+  proxy &mdash; bound <em>per tool</em> (nmap, nuclei, httpx, ffuf, gobuster, bbot, curl, SpiderFoot) and selected by
+  health-checked rotation strategies (single, waterfall, round-robin, random, timed). Egress is operator infrastructure,
+  not an agent capability: the ARTEX agent never chooses or sees the path; a path set takes effect only once an approver
+  signs its snapshot; and the kernel nftables policy enforces that a tool reaches the network only through its bound path.
+  This lets an authorized test exercise the network vantage a real adversary would use, and run from a non-attributable
+  path when the engagement's rules of engagement call for it &mdash; the richer realization of the attribution-hiding
+  infrastructure (redirectors, domain hygiene) that ARTREKHA adopts for its own operation.</dd>
+  <dt>Private / fallback model endpoint</dt>
+  <dd>An optional OpenAI-compatible fallback model (the <span class="mono">artex-private</span> alias) the operator can
+  enable for engagements that must keep target data off public providers. Its health is tracked, and the OPSEC engine
+  raises third-party transit &mdash; for example a self-hosted model reached over a hosted-notebook tunnel &mdash; as a
+  finding the operator must treat before the path is used.</dd>
+  <dt>OPSEC remediation drafting</dt>
+  <dd>The OPSEC engine enumerates operational-security findings for a cell; an optional model-backed drafter proposes
+  compensating controls. The output is a <em>draft only</em>: the operator edits it and marks each control applied,
+  nothing changes a policy automatically, and engagement contacts are never sent to the model.</dd>
+  <dt>Decision log</dt>
+  <dd>Every operator course-correction against the harness is recorded as an allowed, denied or escalated decision row
+  &mdash; with the host, tool and reason &mdash; so an after-action review can reconstruct who constrained what and why.</dd>
+  <dt>AI bill of materials</dt>
+  <dd>A digest-verified inventory of the models, tools and policy artifacts present in a cell, exportable alongside the
+  signed evidence bundle.</dd>
+</dl>
+
+<h3>A.2&ensp;ANTEX</h3>
+<p>These two engines realize the hardened emulator of &sect;4.4 &mdash; cheap, consistent, model-free answers in
+milliseconds, with the language model reserved for heavy or interactive cases.</p>
+<dl>
+  <dt>Interactive database decoy</dt>
+  <dd>The PostgreSQL, MySQL and MSSQL decoys (and the Elasticsearch and MCP ones) answer real queries from the generated
+  world: version and identity banners, database, table and column introspection, and <span class="mono">SELECT</span>s
+  over hydrated rows. Harmless writes "succeed" as a locked-down service account would report them; destructive DDL
+  (<span class="mono">DROP</span>, <span class="mono">TRUNCATE</span>, <span class="mono">ALTER</span> &mdash; the
+  extortion step) is refused as not the owner; and server-side execution requests
+  (<span class="mono">COPY ... FROM PROGRAM</span>, <span class="mono">xp_cmdshell</span>) are recorded as the exploit
+  attempt they are.</dd>
+  <dt>Shell-command emulator</dt>
+  <dd>Common builtins and text filters &mdash; <span class="mono">echo</span>, <span class="mono">cat</span>,
+  <span class="mono">grep</span>, <span class="mono">head</span>/<span class="mono">tail</span>,
+  <span class="mono">wc</span>, <span class="mono">sort</span>, <span class="mono">uniq</span>,
+  <span class="mono">cut</span>, pipes and redirection &mdash; are answered deterministically from the same world with no
+  model in the loop. Nothing is executed, and the first unknown command ("command not found") ends the illusion cleanly
+  rather than guessing.</dd>
+</dl>
+
+<h3>A.3&ensp;GTFO</h3>
+<p>GTFO's feature sets are covered in &sect;5 and its specification; they are gathered here for completeness.</p>
+<dl>
+  <dt>Two-stage signaling</dt>
+  <dd>A proposed fence that a second authority confirms before any block reaches the perimeter (&sect;5.1).</dd>
+  <dt>Telemetry and sensor relay</dt>
+  <dd>Out-of-band collection of confirmations and sensor events, decoupled from the inline path (&sect;5.2).</dd>
+  <dt>Two-speed fence</dt>
+  <dd>A fast reversible block and a slower durable one, so containment never waits on the slower path and never strands a
+  real user (&sect;5.3).</dd>
+  <dt>History to detection</dt>
+  <dd>Synthesis of confirmed intrusions into detections that make the next encounter start from detection rather than
+  discovery (&sect;5.4).</dd>
+  <dt>Blocklist IaC emitter</dt>
+  <dd>Rendering of the signed blocklist feed into perimeter configuration (nftables, pfSense, Cloudflare) with a dry-run
+  and a reviewed push path, so the fence is applied as version-controlled infrastructure rather than by hand.</dd>
+</dl>
 
 <section class="refs">
 <h2>References</h2>
