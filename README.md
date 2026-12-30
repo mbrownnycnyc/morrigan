@@ -72,3 +72,13 @@ as‑is from any static host (GitHub Pages included; `.nojekyll` keeps every fil
 python3 -m http.server -d . 8000
 # open http://localhost:8000
 ```
+
+---
+
+## Contributing
+
+Contributions are welcome on GitHub &mdash; open an issue or a pull request. See **[CONTRIB.md](CONTRIB.md)**.
+
+## License
+
+Released under the **[WTFPL](LICENSE)** (Do What The Fuck You Want To Public License, Version 2).
