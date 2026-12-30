@@ -106,47 +106,53 @@
       .engraving-base { transition: none; }
     }
   </style>
+<style>
+/* Shared Morrigan nav (matches architecture.html / four-prongs.html) */
+.nav{position:fixed; top:0; left:0; right:0; z-index:40; display:flex; align-items:center; gap:4px; flex-wrap:wrap; padding:12px clamp(16px,4vw,46px); background:rgba(19,19,21,.82); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-bottom:1px solid rgba(216,208,197,.14)}
+.nav .brand{display:flex; align-items:center; gap:10px; margin-right:20px; text-decoration:none; font-family:"Bodoni Moda",Georgia,"Times New Roman",serif; font-size:22px; font-weight:500; letter-spacing:.14em; color:#f5ece1; white-space:nowrap; text-transform:uppercase; font-variation-settings:"opsz" 18,"wght" 550}
+.nav .brandmark{width:24px; height:24px; object-fit:contain; display:block}
+.nav .spacer{flex:1}
+.nav a.lnk{margin-left:18px; color:#969087; text-decoration:none; padding:6px 10px; white-space:nowrap; font-family:"JetBrains Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace; font-size:11px; letter-spacing:.16em; text-transform:uppercase; transition:color .25s}
+.nav a.lnk:hover{color:#f5ece1}
+.nav a.lnk.active{color:#f5ece1; border-bottom:1px solid #f5ece1; padding-bottom:5px}
+.nav .menu{display:none; position:relative}
+.nav .menu>summary{list-style:none; cursor:pointer; color:#969087; padding:4px; display:flex; align-items:center; transition:color .25s}
+.nav .menu>summary::-webkit-details-marker{display:none}
+.nav .menu>summary:hover{color:#f5ece1}
+.nav .menu .ico-x{display:none}
+.nav .menu[open] .ico-bars{display:none}
+.nav .menu[open] .ico-x{display:block}
+.nav .menu .sheet{position:absolute; right:0; top:calc(100% + 12px); min-width:220px; background:#1c1b1e; border:1px solid rgba(216,208,197,.32); box-shadow:0 18px 50px rgba(0,0,0,.55); display:flex; flex-direction:column; padding:6px 0}
+.nav .menu .sheet a{color:#969087; text-decoration:none; padding:12px 22px; font-family:"JetBrains Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace; font-size:11px; letter-spacing:.16em; text-transform:uppercase; transition:color .2s, background .2s}
+.nav .menu .sheet a:hover{color:#f5ece1; background:rgba(245,236,225,.05)}
+.nav .menu .sheet a.active{color:#f5ece1}
+@media (max-width:760px){ .nav{flex-wrap:nowrap} .nav a.lnk{display:none} .nav .menu{display:block} }
+</style>
 </head>
 <body class="bg-surface-container-lowest text-on-surface font-body-lg text-body-lg antialiased selection:bg-primary-container selection:text-on-primary-fixed overflow-x-hidden">
 <canvas aria-hidden="true" class="fixed inset-0 pointer-events-none z-30 opacity-45" id="ash-canvas"></canvas>
 <div aria-hidden="true" class="fixed inset-0 pointer-events-none z-30 film-grain"></div>
 <div aria-hidden="true" class="fixed inset-0 pointer-events-none z-20 vignette-overlay"></div>
 
-<header class="fixed top-0 left-0 right-0 z-40 bg-surface/80 backdrop-blur-sm border-b border-outline-variant">
-<nav aria-label="Primary Navigation" class="flex justify-between items-center w-full max-w-7xl mx-auto px-8 py-4">
-<a class="flex items-center gap-3 font-headline-sm text-headline-sm tracking-widest text-primary transition-opacity duration-200 hover:opacity-80" href="#enter">
-<img src="assets/logo/morrigan-white.png" alt="" class="w-6 h-6"/>MORRIGAN</a>
-<div class="hidden md:flex items-center gap-10">
-<a class="font-label-md text-label-md uppercase tracking-widest text-primary border-b border-primary pb-1 transition-colors duration-300" href="#the-threefold">The Three</a>
-<a class="font-label-md text-label-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="architecture.html">The Architecture</a>
-<a class="font-label-md text-label-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="four-prongs.html">Four Prongs of AOF-D</a>
-</div>
-<details class="group md:hidden relative z-50" id="mobile-menu">
-<summary class="list-none [&amp;::-webkit-details-marker]:hidden cursor-pointer text-on-surface-variant hover:text-primary transition-colors duration-300 p-1 -mr-1" aria-label="Open menu">
-<svg class="block group-open:hidden w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5"/></svg>
-<svg class="hidden group-open:block w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
-</summary>
-<div class="absolute right-0 top-full mt-3 w-56 bg-surface border border-outline-variant shadow-2xl flex flex-col py-2">
-<a class="font-label-md text-label-md uppercase tracking-widest text-on-surface-variant hover:text-primary hover:bg-surface-container-lowest transition-colors duration-200 px-5 py-3" href="#the-threefold">The Three</a>
-<a class="font-label-md text-label-md uppercase tracking-widest text-on-surface-variant hover:text-primary hover:bg-surface-container-lowest transition-colors duration-200 px-5 py-3" href="architecture.html">The Architecture</a>
-<a class="font-label-md text-label-md uppercase tracking-widest text-on-surface-variant hover:text-primary hover:bg-surface-container-lowest transition-colors duration-200 px-5 py-3" href="four-prongs.html">Four Prongs of AOF-D</a>
-</div>
-</details>
+<nav class="nav" aria-label="Primary Navigation">
+  <a class="brand" href="#enter"><img class="brandmark" src="assets/logo/morrigan-white.png" alt="" width="26" height="26"> MORRIGAN</a>
+  <span class="spacer"></span>
+  <a class="lnk active" href="#the-threefold">The Three</a>
+  <a class="lnk" href="architecture.html">The Architecture</a>
+  <a class="lnk" href="four-prongs.html">Four Prongs of AOF-D</a>
+  <details class="menu">
+    <summary aria-label="Open menu">
+      <svg class="ico-bars" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5"/></svg>
+      <svg class="ico-x" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+    </summary>
+    <div class="sheet">
+      <a class="active" href="#the-threefold">The Three</a>
+      <a href="architecture.html">The Architecture</a>
+      <a href="four-prongs.html">Four Prongs of AOF-D</a>
+    </div>
+  </details>
 </nav>
-</header>
-<script>
-  (function () {
-    var m = document.getElementById('mobile-menu');
-    if (!m) return;
-    m.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('click', function () { m.removeAttribute('open'); });
-    });
-    document.addEventListener('click', function (e) {
-      if (m.open && !m.contains(e.target)) m.removeAttribute('open');
-    });
-  })();
-</script>
-
+<script>(function(){var m=document.querySelector('.nav .menu');if(!m)return;m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.removeAttribute('open')})});document.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.removeAttribute('open')})})();</script>
 <main class="relative z-10">
 <!-- 1. ENTER (Hero) -->
 <section class="relative min-h-screen flex flex-col items-center justify-center px-8 pt-24 pb-16 overflow-hidden" id="enter">
