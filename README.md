@@ -15,7 +15,7 @@
 lifecycle — and the glue that ties their rationale together. It is named for the Celtic
 triple war‑goddess: three aspects, one will. This repository is that glue: the public
 architecture site, the deployment **[QUICKSTART](QUICKSTART.md)**, and the operator persona
-(**[AGENTS.md](AGENTS.md)**) an LLM coding agent adopts to stand the triad up as Infrastructure‑as‑Code.
+(**[the Morrigan Deployment Operator persona](.claude/agents/morrigan-deployment-operator.md)**) an LLM coding agent adopts to stand the triad up as Infrastructure‑as‑Code.
 
 The three systems live in their own repositories; Morrigan explains how they interlock and
 scripts their deployment. It deliberately contains **no internal IPs, hostnames, or
@@ -50,7 +50,7 @@ cd morrigan
 #   MORRIGAN_REMOTE_BASE=https://<your-gitlab-host>/<group> ./bootstrap.sh
 ```
 
-Then open your agent with `morrigan/` as its working directory and have it read `AGENTS.md`.
+Then open your agent with `morrigan/` as its working directory and adopt the `morrigan-deployment-operator` subagent (`.claude/agents/morrigan-deployment-operator.md`).
 Each product repo ships the skills (`.claude/skills/`) and first‑class Terraform IaC the
 QUICKSTART drives. TLS is on by default — every console self‑signs on first run.
 

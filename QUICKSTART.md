@@ -5,7 +5,7 @@ This is a stepped sequence for an **LLM coding agent** (e.g. Claude Code) whose 
 
 ```
 morrigan/
-  AGENTS.md            <- the operator persona the agent adopts (read it first)
+  .claude/agents/      <- morrigan-deployment-operator.md (the operator persona; read it first)
   QUICKSTART.md        <- this file
   artrekha/            <- Red: governed ARTEX fleet + evaluation harness
   antex/               <- Blue: inline L7 deception that fronts the protected service
@@ -34,7 +34,7 @@ cd morrigan
 #   MORRIGAN_REMOTE_BASE=https://<your-gitlab-host>/<group> ./bootstrap.sh
 ```
 
-Then open your agent with `morrigan/` as its working directory and have it read `AGENTS.md`.
+Then open your agent with `morrigan/` as its working directory and adopt the `morrigan-deployment-operator` subagent (`.claude/agents/morrigan-deployment-operator.md`).
 
 ## 1. Discover the environment (read-only)
 Run the **`analyze-service-architecture`** skill (shared by all three repos). It inventories what is

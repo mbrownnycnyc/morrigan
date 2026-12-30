@@ -24,4 +24,4 @@ done
 echo
 echo "Workspace ready:"
 echo "  $HERE/{artrekha,antex,gtfo}"
-echo "Open your agent with this directory as its working dir and have it read AGENTS.md."
+echo "Open your agent with this directory as its working dir and adopt the morrigan-deployment-operator subagent (.claude/agents/morrigan-deployment-operator.md)."
