@@ -65,8 +65,6 @@ as‑is from any static host (GitHub Pages included; `.nojekyll` keeps every fil
 | `threat-landscape.html` | The *threat* — what an AOF is, the mapped frameworks, real campaigns, and how the triad answers each property |
 | `four-prongs.html` | The *what* — the four‑pronged framework and how the prongs relate |
 | `architecture.html` | The *how* — components of each system, topology, one attack end to end |
-| `dependencies.html` | External dependencies, trust boundaries and failure modes |
-| `attacker-governance.html` | The governed model layer, and the decision record rejecting an abliterated model |
 
 ### Local preview
 
