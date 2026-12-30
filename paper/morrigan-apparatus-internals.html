@@ -150,6 +150,12 @@ makes an internal clearer, it is named as an example of the integration point, n
 the telemetry store that ANTEX and GTFO write to; firewalld and nftables for the host firewall that enforces a fence or
 a cell's egress; Cloudflare WAF and pfSense for the perimeter that polls GTFO's feed; LiteLLM for the model gateway in
 front of every ARTEX call; GitLab for the review system that lands durable change. Each is replaceable at its contract.</p>
+<p>ANTEX classifies only the clients that reach the door it fronts. Traffic that reaches an origin directly, services and
+ports the policy does not front, east&ndash;west movement between internal hosts, and anything that never speaks HTTP
+absent a network sensor feeding GTFO are all outside its view. A low count of confirmed attackers therefore means either
+few attackers or an uncovered ingress; the apparatus does not distinguish the two. The
+<span class="tag">analyze-service-architecture</span> skill enumerates the fronted and the uncovered doors for a given
+environment, so the other-ingress inventory is a stated risk, not an assumption.</p>
 
 <h3>1.1&ensp;The triad and the persona</h3>
 <p>Morrigan is not a fourth system. It is the operator persona and the set of skills through which the three systems are
@@ -550,8 +556,12 @@ ANTEX's inline block holds the attacker while the review lands.</p>
 &mdash; if the target overlaps an allowlisted CIDR, a management or console VLAN, DNS, NTP, a secrets store, the model
 gateway, or an RFC1918 peer gateway, unless that address is explicitly marked fenceable. A target on a shared CDN or
 cloud ASN is never blocked at L3 or L4; GTFO downgrades to an L7 scoped rule keyed on JA4, path, and a header or cookie
-fingerprint, so one tenant's fence never takes a shared address offline. A circuit breaker caps fences and merge
-requests per hour. Anything the rails refuse escalates to a human approver rather than failing silently.</p>
+fingerprint, so one tenant's fence never takes a shared address offline. The same reasoning covers carrier-grade NAT
+and link-local ranges, which sit behind a crowd rather than one actor: they stay in the protected set even when an
+operator supplies their own, so blocking one needs an explicit marking and a human. A circuit breaker caps fences and
+merge requests per hour, and a blast-radius governor refuses any single verdict that would push the live fence count or
+the total blocked address space past a configured ceiling. Anything the rails refuse escalates to a human approver
+rather than failing silently.</p>
 
 <h3>5.4&ensp;From history to detection</h3>
 <p>The synthesizer turns recorded behavior into detections that catch the same actor on request number one next time. A

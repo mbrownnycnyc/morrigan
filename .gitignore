@@ -9,3 +9,6 @@ Thumbs.db
 
 # stitch design scratch
 .stitch/
+
+# Internal planning notes (blind-spots, tradecraft plan) - keep off both mirrors
+/notes/
