@@ -144,12 +144,6 @@ truth (what is actually exploitable), reversible response (containment that cann
 prongs and strategies with concrete steps and timelines; Section&nbsp;4 relates the whole to MITRE's active-defense
 model; Sections&nbsp;5&ndash;7 give a project plan, measurement, and execution aids.</p>
 
-<div class="callout"><strong>Scope and handling.</strong> This is an unclassified strategy working paper intended for
-open sharing (<span class="tag">TLP:CLEAR</span>; equivalent to <span class="tag">TLP:CLEAR</span> under FIRST TLP&nbsp;2.0).
-It contains no environment-specific values, credentials, or network details. Operational scopes, targets, and
-infrastructure belong only in private, access-controlled infrastructure-as-code, never in this document or in any
-public repository.</p></div>
-
 <h2>2&ensp;Definitions</h2>
 <dl>
   <dt>Agentic Offensive Framework (AOF)</dt><dd>An autonomous or semi-autonomous LLM-driven system that conducts
@@ -186,28 +180,27 @@ public repository.</p></div>
   maps to ATT&amp;CK.</dd>
   <dt>SSPM</dt><dd>SaaS Security Posture Management: continuous assessment of SaaS configuration and of the third-party
   applications connected to it.</dd>
-  <dt>TLP</dt><dd>Traffic Light Protocol, a set of sharing designations maintained by FIRST. <span class="tag">TLP:CLEAR</span>
-  (now <span class="tag">TLP:CLEAR</span>) permits unrestricted disclosure.</dd>
+  <dt>TLP</dt><dd>Traffic Light Protocol, a set of sharing designations maintained by FIRST. <span class="tag">TLP:CLEAR</span> permits unrestricted disclosure.</dd>
 </dl>
 
 <h2>3&ensp;The four prongs and eight strategies</h2>
-<p>Table&nbsp;1 summarizes the eight strategies, their posture, the prong they populate, the governing framework, and
+<p>Table&nbsp;1 summarizes the eight strategies, their posture, the prong they populate, and
 Morrigan's contribution. The subsections give concrete steps and expected timelines. Timelines are expressed as a
 <em>stand-up</em> window (to reach a first working iteration) and a <em>steady-state</em> cadence (how often the work
 recurs once established); both are planning estimates for a small team and should be tuned to local capacity.</p>
 
 <table>
   <caption>Table 1. Eight strategies across four prongs.</caption>
-  <thead><tr><th>#</th><th>Strategy</th><th>Posture</th><th>Prong</th><th>Framework</th><th>Morrigan's part</th></tr></thead>
+  <thead><tr><th>#</th><th>Strategy</th><th>Posture</th><th>Prong</th><th>Morrigan's part</th></tr></thead>
   <tbody>
-    <tr><td>1</td><td>External attack-surface knowledge &amp; reduction</td><td>Proactive</td><td>I</td><td>EASM, CAASM, CTEM</td><td>ARTREKHA proves reachability</td></tr>
-    <tr><td>2</td><td>SaaS exposure &amp; risk management</td><td>Proactive</td><td>I</td><td>SSPM</td><td>&mdash;</td></tr>
-    <tr><td>3</td><td>Appsec third-party dependency ingress (libraries, container images)</td><td>Proactive</td><td>II</td><td>SBOM, SLSA, SCA</td><td>&mdash;</td></tr>
-    <tr><td>4</td><td>Time to vulnerability mitigation &amp; remediation</td><td>Reactive</td><td>II</td><td>KEV, EPSS, SSVC</td><td>Ranks by exploitability</td></tr>
-    <tr><td>5</td><td>Time to incident-response analysis</td><td>Reactive</td><td>III</td><td>NIST SP 800-61r3</td><td>ANTEX verdicts (ground truth)</td></tr>
-    <tr><td>6</td><td>Time to incident-response containment</td><td>Reactive</td><td>III</td><td>NIST SP 800-61r3</td><td>GTFO reversible fence</td></tr>
-    <tr><td>7</td><td>Time to incident-response eradication</td><td>Reactive</td><td>III</td><td>NIST SP 800-61r3</td><td>Profiles + re-verification</td></tr>
-    <tr><td>8</td><td>Threat-hunting preparedness &amp; observability</td><td>Proactive</td><td>III</td><td>PEAK, TaHiTI, OpenTelemetry</td><td>Synthesizer feeds the hunt</td></tr>
+    <tr><td>1</td><td>External attack-surface knowledge &amp; reduction</td><td>Proactive</td><td>I</td><td>ARTREKHA proves reachability</td></tr>
+    <tr><td>2</td><td>SaaS exposure &amp; risk management</td><td>Proactive</td><td>I</td><td>&mdash;</td></tr>
+    <tr><td>3</td><td>Appsec third-party dependency ingress (libraries, container images)</td><td>Proactive</td><td>II</td><td>&mdash;</td></tr>
+    <tr><td>4</td><td>Time to vulnerability mitigation &amp; remediation</td><td>Reactive</td><td>II</td><td>Ranks by exploitability</td></tr>
+    <tr><td>5</td><td>Time to incident-response analysis</td><td>Reactive</td><td>III</td><td>ANTEX verdicts (ground truth)</td></tr>
+    <tr><td>6</td><td>Time to incident-response containment</td><td>Reactive</td><td>III</td><td>GTFO reversible fence</td></tr>
+    <tr><td>7</td><td>Time to incident-response eradication</td><td>Reactive</td><td>III</td><td>Profiles + re-verification</td></tr>
+    <tr><td>8</td><td>Threat-hunting preparedness &amp; observability</td><td>Proactive</td><td>III</td><td>Synthesizer feeds the hunt</td></tr>
   </tbody>
 </table>
 
