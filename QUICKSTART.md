@@ -34,7 +34,16 @@ cd morrigan
 #   MORRIGAN_REMOTE_BASE=https://<your-gitlab-host>/<group> ./bootstrap.sh
 ```
 
-Then open your agent with `morrigan/` as its working directory and adopt the `morrigan-deployment-operator` subagent (`.claude/agents/morrigan-deployment-operator.md`).
+Then open your agent with `morrigan/` as its working directory and give it this prompt, exactly:
+
+```
+invoke morrigan-deployment-operator in this agent, not a subagent
+```
+
+The wording matters. Claude Code spawns agents as subagents by default, and a subagent cannot
+interview you: the `AskUserQuestion` tool is only available in the main session. The prompt above
+makes the main session itself adopt the persona in
+`.claude/agents/morrigan-deployment-operator.md`, so it can put its questions to you directly.
 
 ## 1. Discover the environment (read-only)
 Run the **`analyze-service-architecture`** skill (shared by all three repos). It inventories what is
