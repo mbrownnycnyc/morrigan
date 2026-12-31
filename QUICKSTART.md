@@ -1,11 +1,11 @@
 # Morrigan QUICKSTART — deploy ANTEX + GTFO + ARTREKHA with an agent
 
-This is a stepped sequence for an **LLM coding agent** (e.g. Claude Code) whose working directory is
+This is the deployment entry point for an **LLM coding agent** (e.g. Claude Code) whose working directory is
 `./morrigan/` with the three repositories checked out beneath it:
 
 ```
 morrigan/
-  .claude/agents/      <- morrigan-deployment-operator.md (the operator persona; read it first)
+  .claude/agents/      <- morrigan-deployment-operator.md (the operator persona; it runs the sequence)
   QUICKSTART.md        <- this file
   artrekha/            <- Red: governed ARTEX fleet + evaluation harness
   antex/               <- Blue: inline L7 deception that fronts the protected service
@@ -17,7 +17,7 @@ values live in these repositories.** Everything specific to your environment is 
 interview skills at run time and written only into **build-time IaC** you keep private — never
 committed to the public repos.
 
-> Prerequisites: Docker (or a NixOS/Terraform target), git, Node 26, `openssl`, and an agent with the
+> Prerequisites: Docker (on this machine or on the host you deploy to), git, Node 26, `openssl`, and an agent with the
 > repos' bundled skills available (they live in each repo under `.claude/skills/`).
 
 ---
@@ -45,59 +45,86 @@ interview you: the `AskUserQuestion` tool is only available in the main session.
 makes the main session itself adopt the persona in
 `.claude/agents/morrigan-deployment-operator.md`, so it can put its questions to you directly.
 
-## 1. Discover the environment (read-only)
-Run the **`analyze-service-architecture`** skill (shared by all three repos). It inventories what is
-reachable — containers, any existing consoles, infrastructure code, candidate targets — and reports
-which controls apply, which are excluded, which sensors are missing, and what blocks a deployment.
-Nothing is changed. This report feeds every step below.
+That is the only prompt you need. The agent works through this sequence, invoking each
+skill itself:
 
-## 2. Scope the Blue side — what you are protecting (ANTEX)
-Run **`antex-protected-services`**. It interviews you for each service ANTEX will front: name,
-upstream address + port, protocol, which paths are fronted, the companion auth service, and the
-allowlist of legitimate clients / monitors / crawlers. Output: an ANTEX protected-services scope.
+1. **Discover** the environment: `analyze-service-architecture`
+2. **Choose the delivery path:** your existing IaC or CI/CD, or a direct deployment
+3. **Scope Blue**, what you are protecting: `antex-protected-services`
+4. **Scope Purple**, the perimeter: `gtfo-firewall-integration`
+5. **Scope Red**, the engagement: `artrekha-engagement-scope`
+6. **Configure** each service
+7. **Generate and apply** the IaC
+8. **Verify** the result
 
-## 3. Scope the Purple side — perimeter integration (GTFO)
-Run **`gtfo-firewall-integration`**. It interviews you about the perimeter — firewall type (pfSense
-native / REST API / nftables / Cloudflare), how it polls GTFO's blocklist feed, the management CIDRs
-to never fence (the RFC1918 safe set), interfaces, and feed auth. Output: the firewall-side
-integration config/IaC stub.
+Every question, follow-up, challenge and confirmation reaches you through `AskUserQuestion`. To give a
+value that is not among the options, such as an address, choose "Other" and type it. Never type a
+password, token or key there; the agent asks where the secret is kept instead.
 
-## 4. Scope the Red side — the engagement (ARTREKHA)
-Run **`artrekha-engagement-scope`**. It interviews you to define an engagement: authorized target
-endpoints/CIDRs, allowed techniques, time window / TTL, egress mode, and the operator + approver.
-Output: the inputs to ARTREKHA's scope wizard. Scopes require **two-person signing** (the drafter
-never signs).
+### Notes on the sequence
+Background on what the agent does at each point, and what it will ask you for. These are not commands
+to run yourself.
 
-## 5. Configure each service
-The agent walks each service's first-run wizard using the scopes from steps 2-4.
-**TLS is on by default:** each console generates its own self-signed certificate on first start and
-serves HTTPS out of the box. To use your own CA-issued certificate instead, set `<SVC>_TLS_CERT` and
-`<SVC>_TLS_KEY`; to run plain HTTP behind a terminating reverse proxy, set `<SVC>_TLS_DISABLE=1`
-(and `<SVC>_TLS_COOKIE`/`GTFO_COOKIE_SECURE` as documented).
+#### Discover
+Discovery is read-only. It inventories what is reachable (containers, existing consoles,
+infrastructure code, CI/CD, candidate targets) and reports which controls apply, which are excluded,
+which sensors are missing, and what blocks a deployment. The later steps build on this report.
 
-## 6. Generate and apply the IaC (all three services + the cells)
-Each repo ships a first-class Terraform module; the agent fills a per-environment `terraform.tfvars`
-(from the checked-in `terraform.tfvars.example`) for each:
+#### Choose the delivery path
+The agent always asks whether to integrate with IaC patterns and CI/CD workflows you already have, even
+if discovery finds none. If you do, it follows your conventions and proposes the change through your
+normal review. Deploying straight to a Docker host or another host remains an option.
+
+#### Scope Blue (ANTEX)
+For each service ANTEX will front, you are asked for its name, upstream address and port, protocol,
+fronted paths, companion auth service, and the legitimate clients, monitors and crawlers to allowlist.
+The result is an ANTEX protected-services scope.
+
+#### Scope Purple (GTFO)
+You are asked for the firewall type (pfSense native, REST API, nftables or Cloudflare), how it polls
+GTFO's blocklist feed, the management CIDRs that must never be fenced (the RFC1918 safe set), the
+interfaces, and where the feed credentials are kept. The result is the firewall-side integration
+config/IaC stub.
+
+#### Scope Red (ARTREKHA)
+You are asked for the authorized target endpoints/CIDRs, allowed techniques, time window / TTL, egress
+mode, and the operator and approver. The result feeds ARTREKHA's scope wizard. Scopes require
+**two-person signing**: the drafter never signs, so have a second person available.
+
+#### Configure
+The agent walks each service's first-run wizard using the scopes. **TLS is on by default:** each
+console generates its own self-signed certificate on first start and serves HTTPS out of the box. To
+use your own CA-issued certificate, set `<SVC>_TLS_CERT` and `<SVC>_TLS_KEY`; to run plain HTTP behind
+a terminating reverse proxy, set `<SVC>_TLS_DISABLE=1` (and `<SVC>_TLS_COOKIE`/`GTFO_COOKIE_SECURE` as
+documented).
+
+#### Generate and apply the IaC
+Each repo ships a first-class Terraform module:
 - `artrekha/deploy/iac/terraform/` — ARTREKHA plus the **ARTEX cells** (egress gateway + ARTEX,
   optional HexStrike kit).
 - `antex/deploy/iac/terraform/docker/` — ANTEX (multi-role; shared data volume).
 - `gtfo/deploy/iac/terraform/docker/` — GTFO (console + loki).
 
-Keep the filled tfvars/secrets in a **private** location (e.g. your deploy repo) — that is the only
-place real addressing lives, never these repos. Apply with Terraform (Docker Compose and the NixOS
-modules remain supported alternatives).
+The agent fills in the values for your environment (for Terraform, a `terraform.tfvars` made from the
+checked-in `terraform.tfvars.example`) and applies them through the delivery path you chose. Filled
+values and secrets stay in a **private** location, such as your deploy repo or secret store; real
+addressing never goes into these repos. The Docker modules must run on the machine that hosts the
+Docker engine, or on a CI runner there. Docker Compose is a supported alternative. No NixOS module
+ships in these repos; the agent can write one in your private configuration.
 
-## 7. Verify
+#### Verify
+The deployment is done when:
 - All three consoles answer over **HTTPS**.
-- ANTEX fronts the protected service; a normal client still gets the real application.
+- ANTEX fronts the protected service, and a normal client still gets the real application.
 - GTFO's blocklist feed is reachable and the perimeter polls it.
-- Drive the purple-team loop once as a smoke test: an ARTREKHA cell reaches the ANTEX test path →
-  ANTEX detects and classifies → GTFO opens a fence and publishes the blocklist → release.
+- The purple-team loop completes once: an ARTREKHA cell reaches the ANTEX test path → ANTEX detects and
+  classifies → GTFO opens a fence and publishes the blocklist → release.
 
-## 8. Teardown (clean)
-Everything is declarative: `terraform destroy` (or `docker compose down -v`, or revert the NixOS
-pin) removes the services and the cells cleanly. The protected service itself is untouched — the
-apparatus is always additive.
+## 1. Teardown (clean)
+Ask the agent to tear the deployment down. Everything is declarative, so it reverses the delivery path
+you chose: `terraform destroy`, `docker compose down -v`, or a revert through your pipeline. This
+removes the services and the cells cleanly. The protected service itself is untouched — the apparatus
+is always additive.
 
 ---
 
