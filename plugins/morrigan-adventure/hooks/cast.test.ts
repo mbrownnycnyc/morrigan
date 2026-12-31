@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'claude-code/testing'
 
 import { CAST, COLUMNS, MORPH_TICKS, ROWS, SHADES, between, frame, idlePatch, morph, morphColor, swayOf, talkPatch } from './art'
-import { CYCLE, START, castQuestions, parseLedger, spoken, topicOf } from './cast'
+import { CYCLE, START, castQuestions, parseLedger, spoken, askerOf } from './cast'
 
 describe('art', () => {
   test('every frame is 20 rows and fits, and each character has idle and talking loops', () => {
@@ -78,26 +78,23 @@ test('a color change passes through eight others while the character changes', (
 })
 
 describe('casting', () => {
-  test('subjects choose their character', () => {
-    expect(topicOf('Which Terraform repo and CI/CD pipeline?')).toBe('woman')
-    expect(topicOf('Which ARTREKHA engagement targets?')).toBe('warrior')
-    expect(topicOf('Which service should ANTEX front with decoys?')).toBe('mask')
-    expect(topicOf('How does pfSense poll the GTFO blocklist?')).toBe('crow')
-    expect(topicOf('Continue?')).toBe(undefined)
-    expect(topicOf('ANTEX, GTFO and ARTREKHA?')).toBe(undefined)
+  test('Morrigan asks unless the question is about one service', () => {
+    expect(askerOf('Which Terraform repo and CI/CD pipeline?')).toBe('woman')
+    expect(askerOf('Which hosts may ARTREKHA test?')).toBe('warrior')
+    expect(askerOf('Which service should ANTEX front with decoys?')).toBe('mask')
+    expect(askerOf('How does pfSense poll the GTFO blocklist?')).toBe('crow')
+    expect(askerOf('Continue?')).toBe('woman')
+    expect(askerOf('Which firewall do you run?')).toBe('woman')
+    expect(askerOf('ANTEX, GTFO and ARTREKHA?')).toBe('woman')
+    expect(askerOf('Ledger Where should the GTFO ledger be stored? The services config could mean either of two private GitLab repos.')).toBe('woman')
   })
-  test('no character ever asks more than three questions in a row', () => {
-    const texts = ['ANTEX decoys', 'GTFO firewall', 'terraform', 'ARTREKHA', 'yes?']
-    let seed = 7
-    const pick = (n: number) => (seed = (seed * 1103515245 + 12345) % 2147483648) % n
-    let scene = START
-    let run = { who: 'none', n: 0 }
-    for (let i = 0; i < 5000; i++) {
-      const n = 1 + pick(3)
-      scene = castQuestions(scene, n, texts[i % 3 === 0 ? pick(5) : 0] ?? '')
-      run = scene.who === run.who ? { who: run.who, n: run.n + n } : { who: scene.who, n }
-      expect(run.n <= 3).toBe(true)
+  test('Morrigan never has to step aside; a service does after three in a row', () => {
+    const cast = (texts: string[]) => {
+      let scene = START
+      return texts.map(text => (scene = castQuestions(scene, 1, text)).who)
     }
+    expect(new Set(cast(Array.from({ length: 12 }, () => 'yes?')))).toEqual(new Set(['woman']))
+    expect(cast(['ANTEX', 'ANTEX', 'ANTEX', 'ANTEX', 'ANTEX', 'why?', 'GTFO'])).toEqual(['mask', 'mask', 'mask', 'woman', 'mask', 'woman', 'crow'])
   })
 })
 

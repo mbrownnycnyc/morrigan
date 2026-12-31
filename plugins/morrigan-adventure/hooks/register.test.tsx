@@ -5,7 +5,7 @@ const ask = (id: string, questions: string[]) => ({
   questions: questions.map(question => ({ question, header: 'H', multiSelect: false, options: [{ label: 'Yes', description: '' }, { label: 'No', description: '' }] })),
 })
 
-test('two asks sent at once are presented one at a time; four in one are refused', async ($, on) => {
+test('two asks sent at once are presented one at a time, each by its own speaker', async ($, on) => {
   const release: Record<string, () => void> = {}
   let row = ''
   let now = 1000
@@ -29,8 +29,11 @@ test('two asks sent at once are presented one at a time; four in one are refused
   }
 
   await $.prompt.submit({ text: 'invoke morrigan-deployment-operator in this agent, not a subagent', wait: false, origin: { kind: 'composer' } })
-  const refused = await $.tool.call(ask('z', ['a?', 'b?', 'c?', 'd?']))
-  expect('deny' in refused).toBe(true)
+  const four = $.tool.call(ask('z', ['a?', 'b?', 'c?', 'd?']))
+  await settle()
+  expect(await said()).toBe('MORRIGAN: a? b? c? d?')
+  release.z?.()
+  await four
 
   const one = $.tool.call(ask('a', ['ANTEX first?']))
   await settle()

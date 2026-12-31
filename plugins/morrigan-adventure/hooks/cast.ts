@@ -16,28 +16,26 @@ export const START: Scene = {
   total: 0,
 }
 
-const TOPICS: Record<Who, RegExp> = {
-  woman: /\b(iac|infrastructure[- ]as[- ]code|terraform|opentofu|nixos|flakes?|ansible|helm|pipelines?|ci\/cd|gitops|delivery path)\b/gi,
-  warrior: /\b(artrekha|artex|hexstrike|red (?:team|fleet|scope)|engagement)\b/gi,
-  mask: /\b(antex|decept\w+|decoys?|honey\w+|canar(?:y|ies)|blue scope)\b/gi,
-  crow: /\b(gtfo|fences?|blocklists?|firewalls?|pfsense|nftables|purple scope)\b/gi,
+const SERVICES: readonly (readonly [Who, RegExp])[] = [
+  ['warrior', /\b(artrekha|artex|hexstrike|rules of engagement|engagement scope)\b/i],
+  ['mask', /\b(antex|decoys?|honey(?:pots?|tokens?))\b/i],
+  ['crow', /\b(gtfo|governed threat fence orchestrator|blocklists?)\b/i],
+]
+/** How the deployment is delivered and recorded is Morrigan's to ask, whichever service it names. */
+const DELIVERY = /\b(iac|infrastructure[- ]as[- ]code|terraform|opentofu|nixos|flakes?|ansible|helm|pipelines?|ci\/cd|gitops|delivery path|repo(?:s|sitor(?:y|ies))?|merge requests?|pull requests?|ledger|roll(?:ed)?[- ]?back)\b/i
+
+/** Morrigan asks, unless the question is about exactly one service. */
+export function askerOf(text: string): Who {
+  if (DELIVERY.test(text)) return 'woman'
+  const [only, another] = SERVICES.filter(([, words]) => words.test(text))
+  return only && !another ? only[0] : 'woman'
 }
 
-/** The character whose subject this text is about, or undefined when none leads. */
-export function topicOf(text: string): Who | undefined {
-  const scores = CYCLE.map(who => ({ who, n: (text.match(TOPICS[who]) ?? []).length }))
-  scores.sort((a, b) => b.n - a.n)
-  const [first, second] = scores
-  return first && second && first.n > second.n ? first.who : undefined
-}
-
-export const after = (who: Who): Who => CYCLE[(CYCLE.indexOf(who) + 1) % CYCLE.length] ?? 'woman'
-
-/** Casts the next `count` questions (at most three), never four in a row for one character. */
+/** Casts the next questions. After three in a row a service hands back to Morrigan, who has no limit. */
 export function castQuestions(scene: Scene, count: number, text: string): Scene {
-  const wanted = topicOf(text) ?? scene.who
-  const isWornOut = wanted === scene.asker && scene.asked + count > MAX_QUESTIONS
-  const who = isWornOut ? after(wanted) : wanted
+  const wanted = askerOf(text)
+  const run = (wanted === scene.asker ? scene.asked : 0) + count
+  const who = wanted !== 'woman' && run > MAX_QUESTIONS ? 'woman' : wanted
   return {
     ...scene,
     who,

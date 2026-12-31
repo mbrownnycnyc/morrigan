@@ -25,3 +25,15 @@ test('the stage draws every tick of a change, at one height, ending in the new c
   }
   expect([...seen]).toEqual([CAST.woman.color, ...between(CAST.woman.color, CAST.warrior.color), CAST.warrior.color])
 })
+
+test('a question of six lines is shown whole', () => {
+  const lines = Array.from({ length: 6 }, (_, i) => `line${i} ${'word '.repeat(13).trim()}`)
+  const make = (type: string) => (props: object) => ({ type, props })
+  const surface = {
+    elements: { Box: make('Box'), Text: make('Text') },
+    state: undefined, columns: 80, rows: STAGE_ROWS, isMotionReduced: true, isWindowFocused: true, beneath: [],
+    setState: () => {}, post: () => {}, onKey: () => () => {}, onPointer: () => () => {}, every: () => () => {},
+  } as unknown as ClientSurface<number>
+  const tree = JSON.stringify(Stage({ who: 'woman', from: 'woman', text: lines.join(' '), isBubble: true }, surface))
+  for (let i = 0; i < 6; i++) expect(tree.includes(`line${i}`)).toBe(true)
+})

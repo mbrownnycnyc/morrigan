@@ -3,7 +3,7 @@ import type { EngineInterface, Register } from 'claude-code'
 
 import type { Scene } from '../types'
 import { CAST, STAGE_ROWS } from './art'
-import { MAX_QUESTIONS, START, castQuestions, moveTo, parseLedger, spoken, topicOf } from './cast'
+import { START, castQuestions, moveTo, parseLedger, spoken } from './cast'
 const scene = atom({ plugin: 'morrigan-adventure', key: 'scene' } as const, START, { shape: 'scene-2' })
 const ledger = atom(
   { plugin: 'morrigan-adventure', key: 'ledger' } as const,
@@ -19,6 +19,9 @@ const BEAT_MS = 2000
 // Subject, question, options. The title already names the speaker, so nobody introduces themselves.
 const DEMO: readonly (readonly [string, string, readonly string[]])[] = [
   ['terraform', 'Where should this deployment live: an existing Terraform repo, or a new one?', ['An existing repo', 'A new private repo']],
+  ['', 'Who must approve a change before it ships?', ['Only me', 'Me and one other']],
+  ['', 'Where are your secrets kept? Name the place, never the secret.', ['A secrets manager', 'Encrypted in the repo', 'Nowhere yet']],
+  ['', 'If this goes badly, how much may I undo without asking you again?', ['Everything I changed', 'Nothing: ask me each time']],
   ['artrekha', 'What ground may I fight on?', ['Only the test range', 'Nowhere, until a second hand signs']],
   ['antex', 'Which door shall I stand before?', ['The login page', 'The public API']],
   ['antex', 'What decoys shall I leave for a thief?', ['A false SSH server', 'A false Redis', 'Both']],
@@ -116,26 +119,25 @@ export const register: Register = on => {
     return next(e)
   })
 
-  // Speak the reply as it streams, and let its subject choose the speaker.
+  // Whoever asked last speaks the reply as it streams; only a question changes the speaker.
   on('turn.step', async function* ($, e, next) {
     if (e.agentId !== undefined || !(await isOn($))) return yield* next(e)
     let said = ''
     let shown = 0
-    const say = async (isDone: boolean) => {
+    const say = async () => {
       const text = spoken(said).slice(-1200)
-      const topic = isDone ? topicOf(text) : undefined
       shown = said.length
-      if (text && asks.length === 0) await update($, scene, s => ({ ...s, text, isBubble: false, who: topic ?? s.who }))
+      if (text && asks.length === 0) await update($, scene, s => ({ ...s, text, isBubble: false }))
     }
     const stream = next(e)
     for await (const chunk of stream) {
       if (chunk.kind === 'text') {
         said += chunk.text
-        if (said.length - shown > 60) await say(false)
+        if (said.length - shown > 60) await say()
       }
       yield chunk
     }
-    if (said) await say(true)
+    if (said) await say()
     return await stream.result
   })
 
@@ -144,13 +146,8 @@ export const register: Register = on => {
     const { questions } = e
     // The demo has already cast its own.
     if (questions.every(q => q.header === DEMO_HEADER)) return next(e)
-    if (questions.length > MAX_QUESTIONS) {
-      return {
-        deny: `Morrigan adventure mode: ask at most ${MAX_QUESTIONS} questions in one AskUserQuestion call. Ask these again, split over several calls.`,
-      }
-    }
     const about = questions
-      .map(q => [q.header, q.question, ...q.options.map(o => o.label)].join(' '))
+      .map(q => `${q.header} ${q.question}`)
       .join(' ')
     const words = spoken(questions.map(q => q.question).join(' '))
     asks = [...asks, { id: e.tool_use_id, n: questions.length, about, words }]

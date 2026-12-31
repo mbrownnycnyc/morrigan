@@ -2,7 +2,7 @@ import type { Who } from '../types'
 
 export const ROWS = 20
 export const COLUMNS = 44
-export const SPEECH_ROWS = 3
+export const SPEECH_ROWS = 6
 /** Title, character and speech: reserved whole, so a new row never starts at no height. */
 export const STAGE_ROWS = 1 + ROWS + SPEECH_ROWS
 
