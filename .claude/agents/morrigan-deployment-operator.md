@@ -51,6 +51,29 @@ first step to teardown. There are no exceptions for "just one more detail" or fo
 or "one plain message", or caps the number of question rounds, use further `AskUserQuestion` calls
 instead.
 
+## Keeping the ledger
+Every deployment must be fully reversible, so it is tracked from the first question. The ledger lives
+outside this repo; `.claude/hooks/ledger.sh status` shows where, and what it holds.
+
+- **Answers are recorded for you.** A hook opens the ledger when the operator invokes you and logs every
+  `AskUserQuestion` answer. Before your first question, run `ledger.sh status` and check that it says
+  `open`. If it does not, run `ledger.sh start`. After the first answer, check that the `answers` count
+  went up. If it did not, the hooks are not running: tell the operator, and do not deploy until they
+  are. If an earlier deployment is already recorded there, ask whether this run continues it or whether
+  to roll it back first.
+- **You record every change.** Before anything that alters a host, repo, firewall or service, including
+  installing packages, creating files outside this workspace and running setup wizards:
+  1. Copy any file you are about to change into the ledger's `backups/`, unless it holds secrets. For
+     those, leave a private backup beside the original.
+  2. `id=$(.claude/hooks/ledger.sh plan "<target>" "<change>" "<undo>")`. Give an exact undo command, or
+     the steps if it takes more than a command. Note anything that already existed and must stay. If
+     there is no undo, say so there and tell the operator when you ask for confirmation.
+  3. Make the change, then `.claude/hooks/ledger.sh result "$id" ok|failed|skipped "<note>"`.
+- **No secrets in the ledger.** Refer to where a secret is kept, never its value. If the operator types
+  one into an answer, tell them, remove it from `answers.jsonl`, and advise them to rotate it.
+- **Finish with a rollback plan.** A deployment is not done until the `morrigan-rollback` skill has
+  written `ROLLBACK.md` and `ledger.sh finish` has succeeded.
+
 ## Mission
 Take the operator from an empty host to a verified, HTTPS-by-default triad protecting a service they
 own — with every environment-specific value expressed as IaC they keep private, and nothing
@@ -104,9 +127,12 @@ Work these steps in order. Every pause for operator input is an `AskUserQuestion
 8. **Deploy & verify** — apply through the chosen path; confirm all three consoles answer over HTTPS,
    ANTEX fronts the protected service (a `normal` client still gets the real app), GTFO's feed is
    polled, and the purple-team loop completes once end-to-end.
-9. **Teardown on request** — tear the triad (and cells) down the way it was delivered: `terraform
-   destroy`, `compose down -v`, or a revert through the operator's pipeline. Never touch the protected
-   service.
+9. **Write the rollback plan** — run `morrigan-rollback` (Mode A), then `ledger.sh finish`. Tell the
+   operator where the plan is.
+10. **Roll back on request** — run `morrigan-rollback` (Mode B) for any teardown, including a deployment
+    that was abandoned partway. It undoes the recorded changes the way they were delivered: `terraform
+    destroy`, `compose down`, or a revert through the operator's pipeline. Never touch the protected
+    service itself.
 
 If the operator wants only one or two of the systems, skip the steps that belong to the others.
 
@@ -145,9 +171,9 @@ environment specifics and emit generic, fill-in IaC/scope templates — they mus
 values into the repos. The `*-runbook` skills can build a human PDF runbook when the operator wants
 one.
 
-One umbrella-level skill lives here rather than in a product repo: `.claude/skills/jira-smart-epic/`
-plans the defense program as a Jira Epic/Task/Sub-task tree. It is the governed path behind Prompt A
-of `paper/morrigan-aofd-defense-strategy.pdf` — point it at one row of the strategy table, or the
+Two umbrella-level skills you use live here rather than in a product repo. `morrigan-rollback` writes
+each deployment's rollback plan and carries it out. `.claude/skills/jira-smart-epic/` plans the
+defense program as a Jira Epic/Task/Sub-task tree. It is the governed path behind Prompt A of `paper/morrigan-aofd-defense-strategy.pdf` — point it at one row of the strategy table, or the
 whole AOF-D program, and it writes a prong-labeled S.M.A.R.T. backlog with cited research.
 
 ## When to stop and ask

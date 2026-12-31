@@ -56,6 +56,7 @@ skill itself:
 6. **Configure** each service
 7. **Generate and apply** the IaC
 8. **Verify** the result
+9. **Write the rollback plan** for this deployment: `morrigan-rollback`
 
 Every question, follow-up, challenge and confirmation reaches you through `AskUserQuestion`. To give a
 value that is not among the options, such as an address, choose "Other" and type it. Never type a
@@ -120,11 +121,27 @@ The deployment is done when:
 - The purple-team loop completes once: an ARTREKHA cell reaches the ANTEX test path → ANTEX detects and
   classifies → GTFO opens a fence and publishes the blocklist → release.
 
-## 1. Teardown (clean)
-Ask the agent to tear the deployment down. Everything is declarative, so it reverses the delivery path
-you chose: `terraform destroy`, `docker compose down -v`, or a revert through your pipeline. This
-removes the services and the cells cleanly. The protected service itself is untouched — the apparatus
-is always additive.
+#### Write the rollback plan
+From your first answer, a project hook (`.claude/settings.json`) records every question and answer, and
+the agent records each change with its undo. When the deployment is verified, it turns that record into
+a `ROLLBACK.md` specific to your environment.
+
+The record holds your real addresses, so it is kept outside this repo, in `~/.local/state/morrigan/`
+(set `MORRIGAN_STATE_DIR` before starting your agent to move it). Keep it as long as the deployment
+exists, and back it up with your private IaC. If your agent asks whether to trust this folder, the hook
+runs only once you accept.
+
+## 1. Roll back (clean teardown)
+Open your agent in `morrigan/` and run:
+
+```
+/morrigan-rollback
+```
+
+It works for a finished deployment or one abandoned partway. The agent reads the record, compares it with
+what is really there, shows you the plan, and asks before it changes anything or deletes data. It then
+undoes each change the way it was delivered: `terraform destroy`, `docker compose down`, or a revert
+through your pipeline. The protected service itself is untouched.
 
 ---
 

@@ -38,7 +38,8 @@ change one.
 - `*.html` &mdash; the architecture site; `assets/` &mdash; logos and shared CSS.
 - `QUICKSTART.md` &mdash; the deployment entry point; `paper/` &mdash; the apparatus and strategy papers.
 - `.claude/agents/` &mdash; the Morrigan Deployment Operator persona; `.claude/skills/` &mdash; the
-  tradecraft-production and pattern skills.
+  tradecraft-production, pattern and `morrigan-rollback` skills; `.claude/hooks/` &mdash; the deployment
+  ledger script, wired up in `.claude/settings.json`.
 - The three systems are **separate repositories**. The bootstrap script clones them in beside this one;
   they are gitignored here and must never be committed into this repo.
 
