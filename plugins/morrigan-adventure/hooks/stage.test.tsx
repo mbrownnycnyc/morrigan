@@ -1,8 +1,8 @@
 import type { ClientSurface } from 'claude-code'
 import { expect, test } from 'claude-code/testing'
 
-import { CAST, MORPH_TICKS, STAGE_ROWS, between } from './art'
-import { Stage } from './stage'
+import { CAST, MORPH_TICKS, SPEECH_ROWS, STAGE_ROWS, between } from './art'
+import { Stage, fitSpeech, speechWidth, wrapWords } from './stage'
 
 test('the stage draws every tick of a change, at one height, ending in the new color', () => {
   let tick = () => {}
@@ -36,4 +36,21 @@ test('a question of six lines is shown whole', () => {
   } as unknown as ClientSurface<number>
   const tree = JSON.stringify(Stage({ who: 'woman', from: 'woman', text: lines.join(' '), isBubble: true }, surface))
   for (let i = 0; i < 6; i++) expect(tree.includes(`line${i}`)).toBe(true)
+})
+
+test('speech is wide, but never the full width', () => {
+  expect([40, 80, 120, 200].map(speechWidth)).toEqual([38, 76, 96, 120])
+})
+
+test('speech too long for its rows keeps the questions, and always its start', () => {
+  const aside = 'This is background that the dialog below shows in full anyway. '.repeat(3)
+  const four = ['Which systems?', 'Existing IaC?', 'How is it applied?', 'Which host?']
+  expect(fitSpeech(four.map(q => `${q} ${aside}`).join(''), 76)).toBe(four.join(' '))
+
+  for (const long of ['statement '.repeat(100).trim(), `First ${'word '.repeat(150)}last?`]) {
+    const lines = wrapWords(fitSpeech(long, 76), 76)
+    expect(lines.length).toBe(SPEECH_ROWS)
+    expect(lines[0]).toBe(wrapWords(long, 76)[0])
+    expect(lines[5]?.endsWith('…')).toBe(true)
+  }
 })

@@ -56,10 +56,10 @@ async function count($: EngineInterface) {
 }
 
 // Claude may send several asks at once; their dialogs show one at a time, in order.
-type Ask = { id: string; n: number; about: string; words: string }
+type Ask = { id: string; n: number; about: string[]; words: string }
 
 async function present($: EngineInterface, ask: Ask | undefined) {
-  if (ask) await enter($, s => ({ ...castQuestions(s, ask.n, ask.about), text: ask.words }))
+  if (ask) await enter($, s => ({ ...castQuestions(s, ask.n, ...ask.about), text: ask.words }))
 }
 
 async function playDemo($: EngineInterface, isCurrent: () => boolean) {
@@ -146,9 +146,7 @@ export const register: Register = on => {
     const { questions } = e
     // The demo has already cast its own.
     if (questions.every(q => q.header === DEMO_HEADER)) return next(e)
-    const about = questions
-      .map(q => `${q.header} ${q.question}`)
-      .join(' ')
+    const about = questions.map(q => `${q.header}: ${q.question}`)
     const words = spoken(questions.map(q => q.question).join(' '))
     asks = [...asks, { id: e.tool_use_id, n: questions.length, about, words }]
     if (asks.length === 1) await present($, asks[0])

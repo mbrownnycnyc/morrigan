@@ -2,10 +2,13 @@ import type { ClientSurface } from 'claude-code'
 
 import type { Who } from '../types'
 import { CAST, COLUMNS, MORPH_TICKS, ROWS, SPEECH_ROWS, frame, idlePatch, morph, morphColor, swayOf, talkPatch } from './art'
+import { questionsIn } from './cast'
 
 type Props = { who: Who; from: Who; text: string; isBubble: boolean }
 type Live = {
   props: Props
+  /** What is spoken: the text, shortened to fit. */
+  speech: string
   shown: Who
   /** The color on screen, and the one the transition set out from. */
   color: string
@@ -17,7 +20,9 @@ type Live = {
   drawn: string[]
 }
 
-const SPEECH_COLUMNS = 76
+/** Speech fills most of a wide terminal, never all of it. */
+export const speechWidth = (columns: number) =>
+  Math.max(16, Math.min(columns - 2, 120, Math.max(76, Math.floor(columns * 0.8))))
 const CHARACTERS_A_TICK = 4
 const lives = new WeakMap<object, Live>()
 
@@ -40,13 +45,29 @@ export function wrapWords(text: string, width: number): string[] {
   return lines
 }
 
+/**
+ * Fits speech into the rows it has. Too long, it keeps only the questions, since the dialog below
+ * shows each one in full; still too long, it ends in an ellipsis. The start is never lost.
+ */
+export function fitSpeech(text: string, width: number): string {
+  if (wrapWords(text, width).length <= SPEECH_ROWS) return text
+  const asked = questionsIn(text)
+  const lines = wrapWords(asked || text, width)
+  if (lines.length <= SPEECH_ROWS) return lines.join(' ')
+  const kept = lines.slice(0, SPEECH_ROWS)
+  kept.push(`${(kept.pop() ?? '').slice(0, width - 1)}…`)
+  return kept.join(' ')
+}
+
 export function Stage(props: Props, surface: ClientSurface<number>) {
   const { Box, Text } = surface.elements
   let live = lives.get(surface)
+  const width = speechWidth(surface.columns || COLUMNS)
+  const text = props.isBubble ? fitSpeech(props.text, width) : props.text
 
   if (!live) {
     const first: Live = {
-      props, shown: props.who,
+      props, speech: text, shown: props.who,
       color: CAST[props.from ?? props.who].color, fromColor: CAST[props.from ?? props.who].color,
       from: props.from ? frame(props.from) : Array.from({ length: ROWS }, () => ' '.repeat(COLUMNS)),
       morphAt: props.from === props.who ? MORPH_TICKS : 0, revealed: 0, tick: 0, drawn: [],
@@ -56,9 +77,9 @@ export function Stage(props: Props, surface: ClientSurface<number>) {
     surface.every(80, () => {
       first.tick += 1
       if (first.morphAt < MORPH_TICKS) first.morphAt += 1
-      else if (first.revealed < first.props.text.length) {
+      else if (first.revealed < first.speech.length) {
         // Catch up when far behind, so speech never trails the reply by much.
-        const behind = first.props.text.length - first.revealed
+        const behind = first.speech.length - first.revealed
         first.revealed += Math.max(CHARACTERS_A_TICK, Math.ceil(behind / 40))
       }
       surface.setState(first.tick)
@@ -68,6 +89,7 @@ export function Stage(props: Props, surface: ClientSurface<number>) {
   // Text that grew is the same speech; anything else starts over.
   if (!props.text.startsWith(live.props.text)) live.revealed = 0
   live.props = props
+  live.speech = text
   if (props.who !== live.shown) {
     live.from = live.drawn.length ? live.drawn : live.from
     live.fromColor = live.color
@@ -77,7 +99,7 @@ export function Stage(props: Props, surface: ClientSurface<number>) {
 
   const isStill = surface.isMotionReduced
   const isMorphing = !isStill && live.morphAt < MORPH_TICKS
-  const isTalking = !isStill && !isMorphing && live.revealed < props.text.length
+  const isTalking = !isStill && !isMorphing && live.revealed < text.length
   const own = CAST[live.shown].color
   live.color = isMorphing ? morphColor(live.fromColor, own, live.morphAt) : own
   const patch = isStill
@@ -86,8 +108,7 @@ export function Stage(props: Props, surface: ClientSurface<number>) {
   const target = frame(live.shown, patch, isStill ? 0 : swayOf(live.shown, live.tick))
   live.drawn = isMorphing ? morph(live.from, target, live.morphAt) : target
 
-  const width = Math.min(SPEECH_COLUMNS, Math.max(16, (surface.columns || COLUMNS) - 2))
-  const said = isStill ? props.text : props.text.slice(0, live.revealed)
+  const said = isStill ? text : text.slice(0, live.revealed)
   const speech = wrapWords(said, width).slice(-SPEECH_ROWS)
   while (speech.length < SPEECH_ROWS) speech.push('')
   const { title } = CAST[live.shown]

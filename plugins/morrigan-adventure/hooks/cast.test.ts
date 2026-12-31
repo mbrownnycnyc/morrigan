@@ -104,3 +104,17 @@ test('words and ledger are read', () => {
     status: 'open', answers: 4, changes: 2, undone: 1,
   })
 })
+
+test('a dialog is cast by its first telling question, not by every word in it', () => {
+  const antex = [
+    'Service: Which service should ANTEX protect first? It must be HTTP-based and yours to defend. The options come from the current proxy configuration.',
+    'Exposure: Who can reach that service today?',
+    'Allowlist: Which legitimate clients must always get the real application, never a decoy?',
+    'Old data: What is the state of the old data directories on that host?',
+  ]
+  expect(castQuestions(START, 4, ...antex).who).toBe('mask')
+  expect(askerOf('Window: How long?', 'Feed: How does the firewall poll GTFO?')).toBe('crow')
+  expect(askerOf('Systems: Which of ANTEX, GTFO and ARTREKHA?', 'Decoys: Which decoys?')).toBe('woman')
+  expect(askerOf('IaC: Which repo holds it?', 'Decoys: Which decoys?')).toBe('woman')
+  expect(askerOf('Window: How long? GTFO closes the fence after this.')).toBe('crow')
+})

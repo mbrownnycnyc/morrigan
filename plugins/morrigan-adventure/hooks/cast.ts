@@ -24,18 +24,38 @@ const SERVICES: readonly (readonly [Who, RegExp])[] = [
 /** How the deployment is delivered and recorded is Morrigan's to ask, whichever service it names. */
 const DELIVERY = /\b(iac|infrastructure[- ]as[- ]code|terraform|opentofu|nixos|flakes?|ansible|helm|pipelines?|ci\/cd|gitops|delivery path|repo(?:s|sitor(?:y|ies))?|merge requests?|pull requests?|ledger|roll(?:ed)?[- ]?back)\b/i
 
-/** Morrigan asks, unless the question is about exactly one service. */
-export function askerOf(text: string): Who {
+/** The sentences of a text that ask something, without the background around them. */
+export const questionsIn = (text: string): string =>
+  text.split(/(?<=[.?!])\s+/).filter(sentence => sentence.endsWith('?')).join(' ')
+
+/** Who a text calls for, or undefined when it names neither a service nor the delivery. */
+function calledBy(text: string): Who | undefined {
   if (DELIVERY.test(text)) return 'woman'
   const [only, another] = SERVICES.filter(([, words]) => words.test(text))
-  return only && !another ? only[0] : 'woman'
+  return another ? 'woman' : only?.[0]
 }
 
-/** Casts the next questions. After three in a row a service hands back to Morrigan, who has no limit. */
-export function castQuestions(scene: Scene, count: number, text: string): Scene {
-  const wanted = askerOf(text)
-  const run = (wanted === scene.asker ? scene.asked : 0) + count
-  const who = wanted !== 'woman' && run > MAX_QUESTIONS ? 'woman' : wanted
+/**
+ * One speaker for a dialog of one or more questions: the first question that calls for someone
+ * decides, as it is the one on screen. Background counts only when no question does.
+ */
+export function askerOf(...questions: string[]): Who {
+  for (const text of [...questions.map(questionsIn), ...questions]) {
+    const who = calledBy(text)
+    if (who) return who
+  }
+  return 'woman'
+}
+
+/**
+ * Casts the next questions. After three in a row a service hands back to Morrigan, who has no
+ * limit. A dialog cannot change speaker midway, so a service may open with a longer one.
+ */
+export function castQuestions(scene: Scene, count: number, ...questions: string[]): Scene {
+  const wanted = askerOf(...questions)
+  const before = wanted === scene.asker ? scene.asked : 0
+  const isSpent = before > 0 && before + count > MAX_QUESTIONS
+  const who = wanted !== 'woman' && isSpent ? 'woman' : wanted
   return {
     ...scene,
     who,
