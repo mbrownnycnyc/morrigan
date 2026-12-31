@@ -50,7 +50,15 @@ cd morrigan
 #   MORRIGAN_REMOTE_BASE=https://<your-gitlab-host>/<group> ./bootstrap.sh
 ```
 
-Then open your agent with `morrigan/` as its working directory and adopt the `morrigan-deployment-operator` subagent (`.claude/agents/morrigan-deployment-operator.md`).
+Then open your agent with `morrigan/` as its working directory and give it this prompt, exactly:
+
+```
+invoke morrigan-deployment-operator in this agent, not a subagent
+```
+
+The persona (`.claude/agents/morrigan-deployment-operator.md`) must run in the main session, because a
+subagent cannot ask you questions; see [QUICKSTART step 0](QUICKSTART.md#0-get-the-workspace).
+
 Each product repo ships the skills (`.claude/skills/`) and first‑class Terraform IaC the
 QUICKSTART drives. TLS is on by default — every console self‑signs on first run.
 
