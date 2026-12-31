@@ -1,0 +1,1 @@
+{ "name": "morrigan-adventure", "version": "0.1.0", "description": "Plays the Morrigan deployment operator as a text adventure, with animated, talking ASCII characters", "types": "./types/index.d.ts" }

@@ -45,6 +45,15 @@ interview you: the `AskUserQuestion` tool is only available in the main session.
 makes the main session itself adopt the persona in
 `.claude/agents/morrigan-deployment-operator.md`, so it can put its questions to you directly.
 
+In Claude Code the deployment plays as a text adventure: Morrigan, ARTREKHA, ANTEX and GTFO appear in
+the conversation and put the questions to you. The plugin that draws them is in this repo
+(`plugins/morrigan-adventure`), and `.claude/settings.json` turns it on once you trust the folder, so
+there is nothing to install. It only changes what you see; the deployment is the same without it.
+
+- Dismiss the characters: `/morrigan-adventure off`
+- Practice first, with nothing built or changed: `/morrigan-adventure demo`
+- Turn the plugin off for yourself: `claude plugin disable morrigan-adventure@morrigan --scope local`
+
 That is the only prompt you need. The agent works through this sequence, invoking each
 skill itself:
 

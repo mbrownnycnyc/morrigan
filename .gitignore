@@ -30,3 +30,6 @@ build/
 .idea/
 *.swp
 *~
+
+# Editor types Claude Code generates for the plugin
+/plugins/*/.claude-plugin/types/

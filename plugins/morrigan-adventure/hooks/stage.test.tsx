@@ -1,0 +1,27 @@
+import type { ClientSurface } from 'claude-code'
+import { expect, test } from 'claude-code/testing'
+
+import { CAST, MORPH_TICKS, STAGE_ROWS, between } from './art'
+import { Stage } from './stage'
+
+test('the stage draws every tick of a change, at one height, ending in the new color', () => {
+  let tick = () => {}
+  const make = (type: string) => (props: object) => ({ type, props })
+  const surface = {
+    elements: { Box: make('Box'), Text: make('Text') },
+    state: undefined, columns: 80, rows: STAGE_ROWS, isMotionReduced: false, isWindowFocused: true, beneath: [],
+    setState: () => {}, post: () => {}, onKey: () => () => {}, onPointer: () => () => {},
+    every: (_: number, fn: () => void) => { tick = fn; return () => {} },
+  } as unknown as ClientSurface<number>
+  const draw = (who: 'woman' | 'warrior') =>
+    JSON.stringify(Stage({ who, from: 'woman', text: 'What ground?', isBubble: true }, surface))
+  const colorOf = (tree: string) => /"color":"(#[0-9a-f]+)"/.exec(tree)?.[1]
+
+  expect(colorOf(draw('woman'))).toBe(CAST.woman.color)
+  const seen = new Set<string | undefined>()
+  for (let i = 0; i <= MORPH_TICKS; i++) {
+    seen.add(colorOf(draw('warrior')))
+    tick()
+  }
+  expect([...seen]).toEqual([CAST.woman.color, ...between(CAST.woman.color, CAST.warrior.color), CAST.warrior.color])
+})

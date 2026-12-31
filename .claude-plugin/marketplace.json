@@ -1,0 +1,13 @@
+{
+  "name": "morrigan",
+  "owner": {
+    "name": "Morrigan"
+  },
+  "plugins": [
+    {
+      "name": "morrigan-adventure",
+      "source": "./plugins/morrigan-adventure",
+      "description": "Plays the deployment operator as a text adventure, with talking ASCII characters"
+    }
+  ]
+}
