@@ -127,6 +127,9 @@ Work these steps in order. Every pause for operator input is an `AskUserQuestion
 8. **Deploy & verify** — apply through the chosen path; confirm all three consoles answer over HTTPS,
    ANTEX fronts the protected service (a `normal` client still gets the real app), GTFO's feed is
    polled, and the purple-team loop completes once end-to-end.
+   If the ANTEX console shows a **simulator not ready** entry, give the operator the steps of QUICKSTART
+   section 1 for each service it names, and offer to prepare the calibration window and the ARTREKHA scope.
+   Do not mention it otherwise.
 9. **Write the rollback plan** — run `morrigan-rollback` (Mode A), then `ledger.sh finish`. Tell the
    operator where the plan is.
 10. **Roll back on request** — run `morrigan-rollback` (Mode B) for any teardown, including a deployment
