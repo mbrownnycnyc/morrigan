@@ -14,6 +14,8 @@ skill in the product repo.
   `STEERING_PACKS` entry + `docs/steering/` writeup + ATT&CK coverage note.
 - Deception packs: **`antex-tradecraft-pack`** (in `antex/.claude/skills/`) ->
   `docs/tradecraft/<id>.md` + `<id>.coverage.json`, mapped to MITRE Engage.
+- Detection rules: no producer skill yet; write the pack by hand in `gtfo/packs/<id>/` (format: `gtfo/docs/SPEC.md` section 8.1) ->
+  Sigma or Suricata rules with samples and a `frameworks.json`. GTFO loads them as drafts and refuses what it cannot test.
 
 Drafts land in the two starter repos (`artrekha-tradecraft-pack-starter`,
 `antex-tradecraft-pack-starter`), never directly in the product repos. Promotion into a product is a
@@ -40,6 +42,7 @@ Decide, per item, which products it feeds. A source commonly yields one pack of 
   anti-forensics behaviour is **excluded** from steering; where useful it is routed to ANTEX instead.
 - **-> ANTEX** if the attacker **interacts with** something we can make fake (poison, not venom) and
   the lure can be designed so it never fires on an allowlisted client.
+- **-> GTFO** if the behaviour leaves a trace in a log somebody already keeps. Alert only, never a fence. Say which log and fields it needs.
 - **-> both** when the source describes an attacker behaviour the red fleet should emulate safely
   *and* the attacker touches something the blue fleet can fake.
 - **-> parked** when the item is strategy, commentary or news with no concrete technique. Record a
@@ -79,6 +82,8 @@ Each pattern skill owns stage 1-2 for its cadence and then calls back into this 
 - **No real values committed.** Real targets/secrets live only in gitignored product config. Decoy
   values stay generic (`example.lan`, `192.0.2.0/24`, personas `dana`/`lee`). Public bulletin IOCs
   may be cited as *source reference*; committed decoy artifacts use generic placeholders.
+- **Frameworks.** Map each pack to the catalogue in `gtfo/packs/frameworks.json` (ATT&CK, D3FEND, AWS/Azure/Google Cloud security pillars,
+  Microsoft cloud security benchmark, CIS v8.1, NYDFS 500). Check an id at its publisher before adding it. "Supports", never "compliant".
 - **ASCII only** in every file and log.
 
 ## Standing up a new production line (checklist)

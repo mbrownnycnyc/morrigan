@@ -19,7 +19,7 @@ export const START: Scene = {
 const SERVICES: readonly (readonly [Who, RegExp])[] = [
   ['warrior', /\b(artrekha|artex|hexstrike|rules of engagement|engagement scope)\b/i],
   ['mask', /\b(antex|decoys?|honey(?:pots?|tokens?))\b/i],
-  ['crow', /\b(gtfo|governed threat fence orchestrator|blocklists?)\b/i],
+  ['crow', /\b(gtfo|governed threat fence orchestrator|blocklists?|detection (?:engine|rules?)|log sources?|loki|elastic(?:search)?|kibana|siem)\b/i],
 ]
 /** How the deployment is delivered and recorded is Morrigan's to ask, whichever service it names. */
 const DELIVERY = /\b(iac|infrastructure[- ]as[- ]code|terraform|opentofu|nixos|flakes?|ansible|helm|pipelines?|ci\/cd|gitops|delivery path|repo(?:s|sitor(?:y|ies))?|merge requests?|pull requests?|ledger|roll(?:ed)?[- ]?back)\b/i

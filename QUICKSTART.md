@@ -89,6 +89,15 @@ GTFO's blocklist feed, the management CIDRs that must never be fenced (the RFC19
 interfaces, and where the feed credentials are kept. The result is the firewall-side integration
 config/IaC stub.
 
+You are also asked about **detections**. GTFO manages the rules (versions, tests, a second person's approval) and pushes them to the
+system that reads your logs: the bundled Loki, your own Loki, or Elastic. Have these answers ready:
+- Which logs already reach that system? ANTEX sends its own events, but only about suspected clients. Rules about all visitors need the
+  access log of your front proxy; rules about sign-ins, cloud accounts and servers need those logs (Entra ID, AWS, Azure, Google Cloud, hosts).
+- Who receives an alert, and how?
+- How long are logs kept, and may visitor addresses be stored?
+- Which frameworks do you report against? Rules are mapped to ATT&CK, D3FEND, the AWS, Azure and Google Cloud security pillars, the
+  Microsoft cloud security benchmark (Entra ID), CIS v8.1 and NYDFS Part 500. The mapping shows support, not compliance.
+
 #### Scope Red (ARTREKHA)
 You are asked for the authorized target endpoints/CIDRs, allowed techniques, time window / TTL, egress
 mode, and the operator and approver. The result feeds ARTREKHA's scope wizard. Scopes require
@@ -120,6 +129,8 @@ The deployment is done when:
 - All three consoles answer over **HTTPS**.
 - ANTEX fronts the protected service, and a normal client still gets the real application.
 - GTFO's blocklist feed is reachable and the perimeter polls it.
+- ANTEX's events arrive in the log store, each agreed log source shows events in GTFO under Detections, and one approved rule
+  fires on a test request and reaches the person who should get it.
 - ANTEX shows no **simulator not ready** entry, or you have the steps in section 1 for each one.
 - The purple-team loop completes once: an ARTREKHA cell reaches the ANTEX test path → ANTEX detects and
   classifies → GTFO opens a fence and publishes the blocklist → release.
