@@ -79,6 +79,8 @@ normal review. Deploying straight to a Docker host or another host remains an op
 #### Scope Blue (ANTEX)
 For each service ANTEX will front, you are asked for its name, upstream address and port, protocol,
 fronted paths, companion auth service, and the legitimate clients, monitors and crawlers to allowlist.
+ANTEX fronts HTTP, SSH/SFTP, RDP, SMTP, IMAP and SIP. Databases, Redis, SMB, MQTT, Telnet and FTP have no
+reason to face the internet: close them, and put a decoy on the port if you want one.
 The result is an ANTEX protected-services scope.
 
 #### Scope Purple (GTFO)
@@ -86,6 +88,15 @@ You are asked for the firewall type (pfSense native, REST API, nftables or Cloud
 GTFO's blocklist feed, the management CIDRs that must never be fenced (the RFC1918 safe set), the
 interfaces, and where the feed credentials are kept. The result is the firewall-side integration
 config/IaC stub.
+
+You are also asked about **detections**. GTFO manages the rules (versions, tests, a second person's approval) and pushes them to the
+system that reads your logs: the bundled Loki, your own Loki, or Elastic. Have these answers ready:
+- Which logs already reach that system? ANTEX sends its own events, but only about suspected clients. Rules about all visitors need the
+  access log of your front proxy; rules about sign-ins, cloud accounts and servers need those logs (Entra ID, AWS, Azure, Google Cloud, hosts).
+- Who receives an alert, and how?
+- How long are logs kept, and may visitor addresses be stored?
+- Which frameworks do you report against? Rules are mapped to ATT&CK, D3FEND, the AWS, Azure and Google Cloud security pillars, the
+  Microsoft cloud security benchmark (Entra ID), CIS v8.1 and NYDFS Part 500. The mapping shows support, not compliance.
 
 #### Scope Red (ARTREKHA)
 You are asked for the authorized target endpoints/CIDRs, allowed techniques, time window / TTL, egress
@@ -118,6 +129,9 @@ The deployment is done when:
 - All three consoles answer over **HTTPS**.
 - ANTEX fronts the protected service, and a normal client still gets the real application.
 - GTFO's blocklist feed is reachable and the perimeter polls it.
+- ANTEX's events arrive in the log store, each agreed log source shows events in GTFO under Detections, and one approved rule
+  fires on a test request and reaches the person who should get it.
+- ANTEX shows no **simulator not ready** entry, or you have the steps in section 1 for each one.
 - The purple-team loop completes once: an ARTREKHA cell reaches the ANTEX test path → ANTEX detects and
   classifies → GTFO opens a fence and publishes the blocklist → release.
 
@@ -131,7 +145,36 @@ The record holds your real addresses, so it is kept outside this repo, in `~/.lo
 exists, and back it up with your private IaC. If your agent asks whether to trust this folder, the hook
 runs only once you accept.
 
-## 1. Roll back (clean teardown)
+## 1. What to do next (only if needed)
+Skip this section if ANTEX fronts only HTTP services, or if its console shows no **simulator not ready**
+entry.
+
+For SSH, RDP, mail and SIP, ANTEX builds a simulator that behaves like *your* server. It questions the real
+service by itself, but it also has to see once how that service reacts to an attack. You provide that with
+one run of the ARTREKHA you control. Until then ANTEX disconnects confirmed attackers instead of deceiving
+them. Normal users are not affected either way.
+
+For each service the console lists:
+
+1. **Open a calibration window.** Add this to the service in the ANTEX policy, and have a second person sign
+   it. Use the single address your ARTREKHA cell attacks from, and a window of a few hours:
+   ```yaml
+   calibration: { cidrs: ["198.51.100.20/32"], until: "2027-01-31T18:00:00Z" }
+   ```
+2. **Scope the run.** In ARTREKHA, sign a scope for the ANTEX edge address and that service's port only, for
+   example `tcp/22`. Target the edge, not the real server behind it. The
+   edge passes this run on to the real service, so choose a quiet time and harmless techniques.
+3. **Run it once.** ANTEX needs at least three connections, and for SSH a refused login. It does not count
+   this attack against the address.
+4. **Check.** The console entry disappears, and the edge log says `simulator ready`.
+5. **Close the window.** Remove `calibration` from the policy, or let it expire. While it is open, ANTEX
+   ignores attacks from that address.
+
+ANTEX asks again only if its stored data is deleted.
+
+Or give your agent this prompt: `calibrate the ANTEX simulators that are not ready`.
+
+## 2. Roll back (clean teardown)
 Open your agent in `morrigan/` and run:
 
 ```

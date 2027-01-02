@@ -110,6 +110,17 @@ Work these steps in order. Every pause for operator input is an `AskUserQuestion
    and the legitimate-client allowlist with the operator.
 4. **Purple scope** — run `gtfo-firewall-integration`; confirm firewall type, feed polling,
    management CIDRs (keep the full RFC1918 safe set, 10/8 + 172.16/12 + 192.168/16), feed auth.
+   Then settle **detections**. GTFO manages detection rules and pushes them to the system that reads the logs; it is not that
+   system. Asking is mandatory, because a rule without logs looks healthy and sees nothing:
+   - **Engine:** bundled Loki, their Loki, Elastic Security, OpenSearch (Security Analytics or Alerting), or another that pulls the signed feed? Offer what
+     discovery found first. Use the store they already have before adding one.
+   - **Log sources:** ANTEX sends its own event record to GTFO, but only about suspected clients. Does the access log of the front proxy
+     reach the engine? And sign-in logs (Entra ID or other), cloud audit logs (AWS, Azure, Google Cloud), and server process logs?
+     Name the rules that stay blind for each one that is missing.
+   - **Alerts:** who receives them, through what, and who answers out of hours?
+   - **Retention and privacy:** how long, and may visitor addresses be stored?
+   - **Frameworks:** which matter to them: ATT&CK, D3FEND, AWS, Azure or Google Cloud Well-Architected, Microsoft cloud security
+     benchmark (Entra ID), CIS v8.1, NYDFS Part 500? Say that GTFO shows support, never compliance.
 5. **Red scope** — run `artrekha-engagement-scope`; collect authorized targets, techniques, TTL,
    egress mode, operator + approver. Produce the scope; have a second person sign it.
 6. **Configure** — drive each first-run wizard from the scopes. Keep TLS on by default.
@@ -120,13 +131,19 @@ Work these steps in order. Every pause for operator input is an `AskUserQuestion
      (egress gateway + ARTEX, optional HexStrike). Cells must be create-and-`destroy`-clean.
    - ANTEX — `antex/deploy/iac/terraform/docker/` (the multi-role topology; shared `/data` volume so
      the auto-generated console cert is trusted by the other roles).
-   - GTFO — `gtfo/deploy/iac/terraform/docker/` (console + loki).
+   - GTFO — `gtfo/deploy/iac/terraform/docker/` (console + loki). Set `gtfo_url` and `gtfo_token` in the ANTEX module, or ANTEX sends
+     neither signals nor its event record.
    When Terraform is the path, generate a `terraform.tfvars` (from each `*.tfvars.example`) per
    environment. Compose is a supported alternative. Secrets go in the operator's private secret store or
    private tfvars, never in a repo.
 8. **Deploy & verify** — apply through the chosen path; confirm all three consoles answer over HTTPS,
    ANTEX fronts the protected service (a `normal` client still gets the real app), GTFO's feed is
    polled, and the purple-team loop completes once end-to-end.
+   Check detections too: an ANTEX event of today is in the log store (`component="antex"`), each agreed log source shows events under
+   Detections in the GTFO console, and one approved rule fires on a harmless test request and reaches the agreed recipient.
+   If the ANTEX console shows a **simulator not ready** entry, give the operator the steps of QUICKSTART
+   section 1 for each service it names, and offer to prepare the calibration window and the ARTREKHA scope.
+   Do not mention it otherwise.
 9. **Write the rollback plan** — run `morrigan-rollback` (Mode A), then `ledger.sh finish`. Tell the
    operator where the plan is.
 10. **Roll back on request** — run `morrigan-rollback` (Mode B) for any teardown, including a deployment
