@@ -112,7 +112,7 @@ Work these steps in order. Every pause for operator input is an `AskUserQuestion
    management CIDRs (keep the full RFC1918 safe set, 10/8 + 172.16/12 + 192.168/16), feed auth.
    Then settle **detections**. GTFO manages detection rules and pushes them to the system that reads the logs; it is not that
    system. Asking is mandatory, because a rule without logs looks healthy and sees nothing:
-   - **Engine:** bundled Loki, their Loki, Elastic (Watcher or Security rules), or another that pulls the signed feed? Offer what
+   - **Engine:** bundled Loki, their Loki, Elastic Security, OpenSearch (Security Analytics or Alerting), or another that pulls the signed feed? Offer what
      discovery found first. Use the store they already have before adding one.
    - **Log sources:** ANTEX sends its own event record to GTFO, but only about suspected clients. Does the access log of the front proxy
      reach the engine? And sign-in logs (Entra ID or other), cloud audit logs (AWS, Azure, Google Cloud), and server process logs?
